@@ -35,7 +35,7 @@ function App() {
           </Routes>
         </main>
         
-        <VoiceAgent />
+        {/* <VoiceAgent /> */}
         
         <Footer />
       </div>
