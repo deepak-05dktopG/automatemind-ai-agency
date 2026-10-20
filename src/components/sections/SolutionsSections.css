@@ -2,7 +2,7 @@
 .solutions-page-types {
 	position: relative;
 	overflow: hidden;
-	color: #f3efe5;
+	color: #000000;
 }
 
 .solutions-blueprint-section--ai-agents .solutions-blueprint-section__head h2 em {
@@ -14,22 +14,6 @@
 	min-height: 82svh;
 	display: flex;
 	align-items: center;
-	background:
-		radial-gradient(ellipse 42% 58% at 8% 8%, rgba(198,161,91,.2), transparent 68%),
-		radial-gradient(ellipse 42% 70% at 100% 45%, rgba(23,69,158,.32), transparent 72%),
-		linear-gradient(135deg, #020617 0%, #071b50 56%, #0b245f 100%);
-}
-
-.solutions-page-hero::before,
-.solutions-page-types::before {
-	position: absolute;
-	inset: 0;
-	content: '';
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='solution-page-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23solution-page-grain)' opacity='.75'/%3E%3C/svg%3E");
-	background-size: 140px 140px;
-	mix-blend-mode: screen;
-	opacity: .13;
-	pointer-events: none;
 }
 
 .solutions-page-hero__inner,
@@ -57,7 +41,7 @@
 .solutions-page-hero h1 {
 	max-width: 820px;
 	margin: 24px 0;
-	color: #f3efe5;
+	color: #000000;
 	font-size: clamp(4rem, 8vw, 8.5rem);
 	line-height: .82;
 	letter-spacing: -.065em;
@@ -65,7 +49,7 @@
 
 .solutions-page-hero p {
 	max-width: 570px;
-	color: rgba(243,239,229,.7);
+	color: #000000;
 	font-size: clamp(1rem, 1.5vw, 1.2rem);
 	line-height: 1.6;
 }
@@ -78,20 +62,16 @@
 }
 
 .solutions-page-hero .primary-button {
-	background: var(--color-gold);
 	color: #071522;
 }
 
 .solutions-page-hero .secondary-button {
 	border-color: rgba(243,239,229,.42);
-	color: #f3efe5;
+	color: #000000;
 }
 
 .solutions-page-types {
 	padding: 112px 0 124px;
-	background:
-		radial-gradient(ellipse 38% 60% at 92% 12%, rgba(198,161,91,.16), transparent 72%),
-		linear-gradient(118deg, #071522 0%, #0b245f 48%, #03091d 100%);
 }
 
 .solutions-page-types__intro {
@@ -105,7 +85,7 @@
 .solutions-page-types h2 {
 	max-width: 760px;
 	margin: 20px 0 0;
-	color: #f3efe5;
+	color: #000000;
 	font-size: clamp(3rem, 5.8vw, 6.4rem);
 	line-height: .86;
 	letter-spacing: -.06em;
@@ -113,7 +93,7 @@
 
 .solutions-page-types__intro p {
 	margin: 0 0 5px;
-	color: rgba(243,239,229,.64);
+	color: #000000;
 	font-size: 1rem;
 	line-height: 1.65;
 }
@@ -132,15 +112,13 @@
 	gap: 18px;
 	padding: 17px 18px;
 	border: 1px solid rgba(243,239,229,.17);
-	background: linear-gradient(145deg, rgba(23,69,158,.22), rgba(3,9,29,.68));
-	color: #f3efe5;
+	color: #000000;
 	transition: transform .3s ease, border-color .3s ease, background .3s ease;
 }
 
 .solution-type-card:hover,
 .solution-type-card:focus-visible {
 	border-color: rgba(216,182,106,.7);
-	background: linear-gradient(145deg, rgba(23,69,158,.35), rgba(3,9,29,.74));
 	transform: translateY(-5px);
 }
 
@@ -153,7 +131,7 @@
 
 .solution-type-card h3 {
 	margin: 7px 0 0;
-	color: #f3efe5;
+	color: #000000;
 	font-family: var(--font-display);
 	font-size: clamp(1.7rem, 2.5vw, 2.45rem);
 	font-weight: 500;
@@ -162,7 +140,7 @@
 
 .solution-type-card__link {
 	display: inline-block;
-	color: rgba(243,239,229,.66);
+	color: #000000;
 	font-size: .72rem;
 	line-height: 1.2;
 	letter-spacing: .04em;
@@ -175,37 +153,17 @@
 	line-height: 0;
 }
 
-.solutions-blueprints {
-	background: #03091d;
-}
+
 
 .solutions-blueprint-section {
 	position: relative;
 	overflow: hidden;
 	padding: 112px 0;
 	border-top: 1px solid rgba(243,239,229,.1);
-	background:
-		radial-gradient(ellipse 38% 70% at 92% 50%, rgba(23,69,158,.18), transparent 72%),
-		linear-gradient(138deg, #071522 0%, #0a205c 56%, #03091d 100%);
-	color: #f3efe5;
+	color: #000000;
 }
 
-.solutions-blueprint-section:nth-child(even) {
-	background:
-		radial-gradient(ellipse 35% 65% at 8% 44%, rgba(198,161,91,.13), transparent 72%),
-		linear-gradient(222deg, #071522 0%, #102f32 48%, #03091d 100%);
-}
 
-.solutions-blueprint-section::before {
-	position: absolute;
-	inset: 0;
-	content: '';
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='blueprint-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23blueprint-grain)' opacity='.7'/%3E%3C/svg%3E");
-	background-size: 140px 140px;
-	mix-blend-mode: screen;
-	opacity: .1;
-	pointer-events: none;
-}
 
 .solutions-blueprint-section .container {
 	position: relative;
@@ -228,7 +186,7 @@
 
 .solutions-blueprint-section h2 {
 	margin: 18px 0 18px;
-	color: #f3efe5;
+	color: #000000;
 	font-size: clamp(3rem, 5.8vw, 6rem);
 	line-height: .84;
 	letter-spacing: -.06em;
@@ -237,7 +195,7 @@
 .solutions-blueprint-section__head p {
 	max-width: 560px;
 	margin: 0;
-	color: rgba(243,239,229,.65);
+	color: #000000;
 	font-size: 1rem;
 	line-height: 1.6;
 }
@@ -258,9 +216,6 @@
 	padding: 14px;
 	border: 1px solid rgba(216,182,106,.3);
 	border-radius: 4px;
-	background:
-		linear-gradient(135deg, rgba(23,69,158,.22), transparent 42%),
-		linear-gradient(180deg, rgba(7,21,34,.88), rgba(3,9,29,.72));
 	box-shadow: inset 0 0 0 1px rgba(243,239,229,.04), 0 18px 40px rgba(0,0,0,.18);
 	transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
@@ -289,7 +244,6 @@
 	margin-bottom: 18px;
 	overflow: hidden;
 	border: 1px solid rgba(243,239,229,.1);
-	background: rgba(2,6,23,.56);
 }
 
 .solution-blueprint-card__visual iframe {
@@ -297,7 +251,6 @@
 	width: 100%;
 	height: 132px;
 	border: 0;
-	background: transparent;
 	transform: scale(.88);
 	transform-origin: center;
 }
@@ -307,7 +260,6 @@
 	height: 118px;
 	aspect-ratio: auto;
 	border: 0;
-	background: transparent;
 }
 
 .solution-blueprint-card > span {
@@ -319,7 +271,7 @@
 
 .solution-blueprint-card h3 {
 	margin: 36px 0 12px;
-	color: #f3efe5;
+	color: #000000;
 	font-family: var(--font-display);
 	font-size: 1.55rem;
 	font-weight: 500;
@@ -328,7 +280,7 @@
 
 .solution-blueprint-card p {
 	margin: 0;
-	color: rgba(243,239,229,.52);
+	color: #000000;
 	font-size: .7rem;
 	line-height: 1.45;
 }
@@ -345,7 +297,6 @@
 	left: 16%;
 	width: 68%;
 	height: 1px;
-	background: linear-gradient(90deg, transparent, rgba(216,182,106,.8), transparent);
 	transform-origin: center;
 }
 
@@ -358,7 +309,6 @@
 	height: 9px;
 	border: 1px solid #f3efe5;
 	border-radius: 50%;
-	background: var(--color-gold-light);
 	box-shadow: 0 0 12px rgba(216,182,106,.65);
 }
 
@@ -372,7 +322,6 @@
 	place-items: center;
 	border: 1px solid rgba(255,248,223,.8);
 	border-radius: 50%;
-	background: #d8b66a;
 	box-shadow: 0 0 0 7px rgba(216,182,106,.08), 0 0 20px rgba(216,182,106,.35);
 	color: #071522;
 	font-size: .58rem;
@@ -520,14 +469,12 @@
 	padding-left: 3px;
 	border: 1px solid rgba(216,182,106,.72);
 	border-radius: 50%;
-	background: rgba(7,21,34,.76);
 	color: var(--color-gold-light);
 	font-size: .7rem;
 	transition: transform .3s ease, background .3s ease;
 }
 
 .solution-blueprint-card:hover .solution-motion-placeholder__play {
-	background: rgba(198,161,91,.18);
 	transform: scale(1.08);
 }
 
@@ -539,14 +486,12 @@
 	z-index: 2;
 	display: block;
 	height: 2px;
-	background: rgba(243,239,229,.22);
 }
 
 .solution-motion-placeholder__timeline i {
 	display: block;
 	width: 24%;
 	height: 100%;
-	background: var(--color-gold-light);
 }
 
 .solutions-blueprint-section--ai-agents .solution-blueprint-card__meta {
@@ -622,7 +567,6 @@
 	min-width: 0;
 	padding: 18px 20px 21px;
 	border-top: 1px solid rgba(198,161,91,.18);
-	background: #102238;
 }
 
 .solutions-blueprint-section--ai-agents .solution-blueprint-card h3,
@@ -636,7 +580,7 @@
 
 .solutions-blueprint-section--ai-agents .solution-blueprint-card h3 {
 	margin: 0 0 10px;
-	color: #f3f0e8;
+	color: #000000;
 	font-family: var(--font-ui);
 	font-size: clamp(1.2rem, 1.6vw, 1.55rem);
 	font-weight: 700;
@@ -918,9 +862,6 @@
 /* First detailed blueprint: the reserved frames can be replaced by supplied motion graphics. */
 .solutions-blueprint-section--ai-agents {
 	padding: 124px 0 132px;
-	background:
-		radial-gradient(ellipse 42% 55% at 88% 14%, rgba(198,161,91,.14), transparent 72%),
-		linear-gradient(135deg, #071522 0%, #0b1b2b 56%, #03091d 100%);
 }
 
 .solutions-blueprint-section--ai-agents .solutions-blueprint-section__head {
@@ -945,9 +886,6 @@
 	padding: 18px 18px 22px;
 	border-color: rgba(198,161,91,.2);
 	border-radius: 6px;
-	background:
-		linear-gradient(145deg, rgba(16,34,56,.96), rgba(7,21,34,.94)),
-		#102238;
 	box-shadow: 0 22px 55px rgba(0,0,0,.2);
 }
 
@@ -960,9 +898,6 @@
 	height: 174px;
 	margin-bottom: 22px;
 	border-color: rgba(198,161,91,.16);
-	background:
-		radial-gradient(circle at 50% 50%, rgba(23,69,158,.16), transparent 62%),
-		#071522;
 }
 
 .solution-motion-placeholder {
@@ -976,9 +911,6 @@
 	width: 100%;
 	min-height: 140px;
 	aspect-ratio: var(--solution-motion-aspect-ratio, 16 / 9);
-	background:
-		linear-gradient(90deg, transparent 49.8%, rgba(216,182,106,.08) 50%, transparent 50.2%),
-		linear-gradient(0deg, transparent 49.8%, rgba(216,182,106,.08) 50%, transparent 50.2%);
 }
 
 .solution-motion-placeholder__corner {
@@ -1024,7 +956,7 @@
 
 .solution-motion-placeholder__label {
 	margin-top: 14px;
-	color: rgba(243,239,229,.5);
+	color: #000000;
 }
 
 .solution-motion-placeholder__concept {
@@ -1112,10 +1044,6 @@
 /* Refined AI Agent Solutions composition */
 .solutions-blueprint-section--ai-agents {
 	padding: 136px 0 148px;
-	background:
-		linear-gradient(90deg, rgba(7,21,34,.96), rgba(7,21,34,.84)),
-		radial-gradient(circle at 86% 12%, rgba(23,69,158,.34), transparent 42%),
-		#071522;
 }
 
 .solutions-blueprint-section--ai-agents .solutions-blueprint-section__head {
@@ -1166,7 +1094,6 @@
 	padding: 0;
 	border: 1px solid rgba(198,161,91,.18);
 	border-radius: 10px;
-	background: #102238;
 	box-shadow: 0 16px 34px rgba(0,0,0,.16);
 	transition: border-color .3s ease, background .3s ease, transform .3s ease;
 }
@@ -1178,7 +1105,6 @@
 	width: 3px;
 	height: 100%;
 	content: '';
-	background: var(--color-gold);
 	opacity: .7;
 }
 
@@ -1188,7 +1114,6 @@
 
 .solutions-blueprint-section--ai-agents .solution-blueprint-card:hover {
 	border-color: rgba(216,182,106,.55);
-	background: #11263e;
 	box-shadow: 0 18px 36px rgba(0,0,0,.18);
 	transform: translateY(-4px);
 }
@@ -1203,7 +1128,6 @@
 	margin: 0;
 	border: 0;
 	border-radius: 9px 9px 4px 4px;
-	background: #071522;
 }
 
 .solutions-blueprint-section--ai-agents .solution-motion-placeholder {
@@ -1243,7 +1167,6 @@
 	z-index: 1;
 	width: 38px;
 	height: 38px;
-	background: rgba(216,182,106,.08);
 	font-size: 1.35rem;
 }
 
@@ -1269,13 +1192,12 @@
 	min-width: 0;
 	padding: 18px 20px 21px;
 	border-top: 1px solid rgba(198,161,91,.18);
-	background: #102238;
 }
 
 .solutions-blueprint-section--ai-agents .solution-blueprint-card h3 {
 	min-width: 0;
 	margin: 0 0 10px;
-	color: #f3f0e8;
+	color: #000000;
 	font-family: var(--font-ui);
 	font-size: clamp(1.2rem, 1.6vw, 1.55rem);
 	font-weight: 700;

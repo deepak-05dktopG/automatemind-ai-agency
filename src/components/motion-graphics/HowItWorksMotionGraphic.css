@@ -3,7 +3,7 @@
   max-width: 1200px;
   margin: 0 auto;
   container-type: inline-size;
-  color: #f5efe2;
+  color: #000000;
   font-family: Manrope, system-ui, sans-serif;
 }
 
@@ -45,7 +45,7 @@
   height: calc(var(--k) * 15.5);
   margin-left: calc(var(--k) * -7.75);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #efce85, #c49a4c);
+
   box-shadow: 0 0 0 calc(var(--k) * 5) #d1a85d22;
 }
 
@@ -58,7 +58,7 @@
 
 .how-it-works-motion .step h3 {
   margin: calc(var(--k) * 8) 0 calc(var(--k) * 9);
-  color: #f5efe2;
+  color: #000000;
   font: 600 calc(var(--k) * 21) / 1.1 'Cormorant Garamond', Georgia, serif;
 }
 
@@ -177,28 +177,28 @@
   gap: calc(var(--k) * 3);
   border: 1px solid #d1a85d99;
   border-radius: calc(var(--k) * 7) calc(var(--k) * 7) calc(var(--k) * 7) calc(var(--k) * 2);
-  background: #d1a85d1f;
+
 }
 
 .how-it-works-motion .bub b {
   width: calc(var(--k) * 3.2);
   height: calc(var(--k) * 3.2);
   border-radius: 50%;
-  background: #f0d594;
+
 }
 
 .how-it-works-motion .sig {
   width: calc(var(--k) * 6);
   height: calc(var(--k) * 6);
   border-radius: 50%;
-  background: radial-gradient(#fff3cf, #d1a85d);
+
 }
 
 .how-it-works-motion .gl {
   width: 1px;
   height: calc(var(--k) * 44);
   transform-origin: 50% 0;
-  background: linear-gradient(transparent, #d1a85d, transparent);
+
 }
 
 .how-it-works-motion .fr {
@@ -206,20 +206,20 @@
   height: calc(var(--k) * 6);
   border: 1px solid #d1a85d88;
   border-radius: calc(var(--k) * 2);
-  background: #d1a85d2a;
+
 }
 
 .how-it-works-motion .spot {
   width: calc(var(--k) * 76);
   height: calc(var(--k) * 76);
-  background: radial-gradient(circle, #d1a85d50, transparent 65%);
+
 }
 
 .how-it-works-motion .dm {
   width: calc(var(--k) * 13);
   height: calc(var(--k) * 13);
   border: 1.5px solid #ecc97c;
-  background: #d1a85d30;
+
 }
 
 .how-it-works-motion .pr,
@@ -238,13 +238,13 @@
   height: calc(var(--k) * 11);
   border: 1px solid #d1a85dcc;
   border-radius: calc(var(--k) * 3);
-  background: linear-gradient(135deg, #e8c47c55, #d1a85d22);
+
 }
 
 .how-it-works-motion .lk {
   width: calc(var(--k) * 3);
   height: calc(var(--k) * 1.2);
-  background: #d1a85d;
+
 }
 
 .how-it-works-motion .lk.v {
@@ -256,7 +256,7 @@
   width: calc(var(--k) * 46);
   height: calc(var(--k) * 1.6);
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #f0d594, transparent);
+
 }
 
 .how-it-works-motion .rg {
@@ -268,7 +268,7 @@
   width: calc(var(--k) * 9);
   height: calc(var(--k) * 9);
   border-radius: 50%;
-  background: radial-gradient(#fff3cf, #d1a85d 60%, transparent 72%);
+
 }
 
 .how-it-works-motion .go .bub {

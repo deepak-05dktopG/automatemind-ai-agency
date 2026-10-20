@@ -6,7 +6,7 @@
 <title>AutomateMind – AI Agent Workflow</title>
 <style>
   /* Page chrome for previewing only. The graphic itself is transparent. */
-  html,body{margin:0;background:transparent;}
+  html,body{margin:0;}
   body{min-height:100vh;display:grid;place-items:center;}
   .stage{width:min(100%,1600px);}
 </style>
@@ -20,7 +20,7 @@
  * no-preference)` and overrides these values frame by frame.
  *
  * All selectors are scoped under `.amw`, so nothing leaks into the page.
- * Background is intentionally transparent: the component has no outer panel.
+ * The component has no outer panel.
  */
 
 .amw-wrap {
@@ -28,7 +28,6 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   container-type: inline-size;
-  background: transparent;
 }
 
 .amw {

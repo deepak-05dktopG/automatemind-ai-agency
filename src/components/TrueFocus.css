@@ -22,7 +22,7 @@
   outline: none;
   user-select: none;
   display: inline-block;
-  color: var(--color-white, #ffffff);
+  color: #000000;
 }
 
 .focus-word.highlight {

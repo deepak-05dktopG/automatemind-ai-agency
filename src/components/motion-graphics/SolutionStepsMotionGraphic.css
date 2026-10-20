@@ -9,7 +9,6 @@
   padding: 18px 18px 24px;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 20px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .012) 72%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
 }
 
@@ -21,7 +20,6 @@
   container-type: inline-size;
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 14px;
-  background: radial-gradient(ellipse at 50% 48%, rgba(209, 168, 93, .1), transparent 66%), #0a1724;
   isolation: isolate;
 }
 
@@ -56,7 +54,7 @@
   height: 12cqw;
   border: .6cqw solid rgba(209, 168, 93, .8);
   border-radius: 50%;
-  background: #10161f;
+
 }
 
 .solution-steps__clock--one { left: 6cqw; top: 6cqw; }
@@ -69,7 +67,7 @@
   width: .6cqw;
   height: 4.6cqw;
   border-radius: 2px;
-  background: #f0d594;
+
   transform-origin: 50% 100%;
 }
 
@@ -89,7 +87,7 @@
   height: 32%;
   border: 1px solid rgba(255, 255, 255, .15);
   border-radius: 1.5cqw;
-  background: #1a2230;
+
   box-shadow: 0 1cqw 2cqw #0008;
 }
 
@@ -104,7 +102,7 @@
   height: 5cqw;
   place-items: center;
   border-radius: 99px;
-  background: #d1a85d;
+
   box-shadow: 0 0 2cqw #d1a85d66;
   color: #1a1405;
   font: 800 2.6cqw/1 Manrope, sans-serif;
@@ -198,7 +196,7 @@
   display: flex;
   align-items: center;
   border: 1px solid rgba(209, 168, 93, .4);
-  background: #1c2634;
+
   box-shadow: 0 1cqw 2cqw #0008;
 }
 
@@ -219,7 +217,7 @@
   width: 4.4cqw;
   height: 4.4cqw;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #aef0ff, #2b6fe0);
+
 }
 
 .solution-steps__app span,
@@ -227,7 +225,7 @@
   flex: 1;
   height: 1cqw;
   border-radius: 9px;
-  background: rgba(217, 213, 203, .35);
+
 }
 
 .solution-steps__checklist {
@@ -237,7 +235,7 @@
   gap: 1.6cqw;
   padding: 0 1.2cqw;
   border-radius: 99px;
-  background: rgba(255, 255, 255, .06);
+
   border-color: rgba(255, 255, 255, .12);
 }
 
@@ -251,7 +249,7 @@
   height: 3.6cqw;
   place-items: center;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f4d58c, #b98a38);
+
   color: #1a1405;
   font: 800 2.2cqw/1 Manrope, sans-serif;
   font-style: normal;
@@ -276,7 +274,7 @@
 
 .solution-steps__copy h3 {
   margin: 0 0 14px;
-  color: #f3efe5;
+  color: #000000;
   font-family: var(--font-display, 'Cormorant Garamond'), Georgia, serif;
   font-size: clamp(1.8rem, 2.6vw, 2.8rem);
   line-height: .92;
@@ -284,7 +282,7 @@
 
 .solution-steps__copy p {
   margin: 0;
-  color: rgba(243, 239, 229, .68);
+  color: #000000;
   font-size: .94rem;
   line-height: 1.6;
 }

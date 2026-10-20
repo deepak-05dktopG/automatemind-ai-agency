@@ -9,7 +9,6 @@
   width: 100%;
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  background: transparent;
 }
 
 .problem-motion__camera {
@@ -60,7 +59,7 @@
   padding: 1cqw;
   border: 1px solid #ffffff18;
   border-radius: 1cqw;
-  background: #1a2230e6;
+
   box-shadow: 0 1cqw 2cqw #000a;
 }
 
@@ -111,7 +110,7 @@
   display: block;
   height: .5cqw;
   border-radius: 9px;
-  background: #d9d5cb44;
+
 }
 
 .problem-motion__skeleton.is-short {
@@ -131,7 +130,7 @@
   height: .7cqw;
   overflow: hidden;
   border-radius: 9px;
-  background: #ffffff14;
+
 }
 
 .problem-motion__progress i {
@@ -139,7 +138,7 @@
   width: 100%;
   height: 100%;
   border-radius: 9px;
-  background: #c98a84;
+
   transform: scaleX(.08);
   transform-origin: left center;
   animation: problem-motion-stall 5s linear infinite;
@@ -153,9 +152,9 @@
   height: 2.3cqw;
   padding: 0 .5cqw;
   border-radius: 99px;
-  background: #d8453b;
+
   box-shadow: 0 0 1cqw #d8453b66;
-  color: #fff;
+  color: #000000;
   font: 800 1.1cqw/2.3cqw Manrope, sans-serif;
   text-align: center;
   text-decoration: none;
@@ -182,7 +181,7 @@
   padding: 1.1cqw 1.4cqw 1.2cqw;
   border: 1px solid #ffffff1c;
   border-radius: 1.2cqw;
-  background: linear-gradient(#1b2330, #131a25);
+
   box-shadow: 0 1.2cqw 2.5cqw #000b;
   transform: rotate(0deg);
   animation: problem-motion-node-jitter var(--node-jitter) steps(1) calc(var(--node-delay) + 1s) infinite;
@@ -208,7 +207,7 @@
   left: 1.4cqw;
   height: 1px;
   content: '';
-  background: linear-gradient(90deg, transparent, #c9a45c, transparent);
+
   opacity: .7;
 }
 
@@ -227,7 +226,7 @@
   height: .7cqw;
   margin-left: auto;
   border-radius: 50%;
-  background: #d8453b;
+
   box-shadow: 0 0 .8cqw #d8453b;
   content: '';
 }
@@ -235,7 +234,7 @@
 .problem-motion__title {
   display: inline-block;
   margin-top: .5cqw;
-  color: #dcd8cd;
+  color: #000000;
   font-size: 1.75cqw;
   font-weight: 700;
   line-height: 1.25;
@@ -308,9 +307,9 @@
   align-items: center;
   justify-content: center;
   border: 1px solid #d8453b99;
-  background: radial-gradient(circle at 40% 30%, #222b39, #10161f 70%);
+
   box-shadow: 0 1.5cqw 3cqw #000c, inset 0 0 3cqw #d8453b22;
-  color: #ece8de;
+  color: #000000;
   font-size: 2cqw;
   font-weight: 800;
   letter-spacing: .09em;
@@ -393,7 +392,7 @@
   padding: .7cqw;
   border: 1px solid #ffffff18;
   border-radius: .8cqw;
-  background: #1a2230e6;
+
   box-shadow: 0 .6cqw 1.2cqw #000a;
   transform: rotate(0deg);
   animation: problem-motion-spin-reverse 8s linear infinite;
@@ -403,7 +402,7 @@
   display: block;
   height: .5cqw;
   border-radius: 9px;
-  background: #d9d5cb44;
+
 }
 
 .problem-motion__orbit-item i + i {

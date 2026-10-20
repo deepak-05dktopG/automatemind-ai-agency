@@ -1,22 +1,19 @@
 .homepage-final-cta {
-	background:
-		radial-gradient(ellipse at 30% 40%, #14223a 0, transparent 60%),
-		linear-gradient(160deg, #0b1424, #0f1c30 60%, #101d2c);
-	color: #f5efe2;
+	color: #000000;
 }
 
 .homepage-final-cta::before { display: none; }
 .homepage-final-cta__inner { z-index: 2; }
-.homepage-final-cta__copy .eyebrow { color: rgba(245, 239, 226, .7); }
-.homepage-final-cta__copy h2 { color: #f5efe2; }
+.homepage-final-cta__copy .eyebrow { color: #000000; }
+.homepage-final-cta__copy h2 { color: #000000; }
 .homepage-final-cta__copy p { color: #aab1bd; }
 .homepage-final-cta__action > span { color: #aab1bd; }
 .homepage-final-cta__action .primary-button {
-	background: linear-gradient(180deg, #e6c47a, #c49a4c);
+
 	color: #1a1405;
 }
 .homepage-final-cta__action .primary-button:hover {
-	background: linear-gradient(180deg, #f0d594, #d1a85d);
+
 	color: #1a1405;
 }
 
@@ -32,9 +29,7 @@
 .cta-motion__grid {
 	position: absolute;
 	inset: -48px;
-	background:
-		linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 48px 48px,
-		linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 48px 48px;
+
 	-webkit-mask: radial-gradient(ellipse at 40% 50%, #000 20%, transparent 75%);
 	mask: radial-gradient(ellipse at 40% 50%, #000 20%, transparent 75%);
 	opacity: 0;
@@ -64,9 +59,7 @@
 	bottom: 0;
 	width: 46%;
 	overflow: hidden;
-	background:
-		repeating-linear-gradient(115deg, #ffffff12 0 1px, transparent 1px 26px),
-		linear-gradient(135deg, #ecca82, #c9a051 55%, #a97f35);
+
 	clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
 	filter: drop-shadow(-24px 0 36px #000a);
 }
@@ -75,7 +68,7 @@
 	position: absolute;
 	inset: 0;
 	content: '';
-	background: linear-gradient(105deg, transparent 35%, #fff6 50%, transparent 65%);
+
 	translate: -130% 0;
 }
 
@@ -130,8 +123,8 @@
 
 @media (max-width: 767.98px) {
 	.homepage-final-cta { min-height: 0; }
-	.homepage-final-cta__copy .eyebrow { color: rgba(245, 239, 226, .7); }
-	.homepage-final-cta__copy h2 { color: #f5efe2; }
+	.homepage-final-cta__copy .eyebrow { color: #000000; }
+	.homepage-final-cta__copy h2 { color: #000000; }
 	.homepage-final-cta__inner { padding-bottom: 250px; }
 	.cta-motion__gold-panel {
 		top: auto;
