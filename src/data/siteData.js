@@ -5,7 +5,6 @@ export const navItems = [
   { label: 'Industries', path: '/industries' },
   { label: 'How We Work', path: '/how-we-work' },
   { label: 'About', path: '/about' },
-  { label: 'Careers', path: '/careers' },
 ]
 
 export const serviceData = [
@@ -172,17 +171,6 @@ export const principles = [
   'Keep Systems Simple',
   'Design for Scale',
   'Measure Real Outcomes',
-]
-
-export const roleOptions = [
-  'AI Engineer',
-  'Automation Engineer',
-  'Software Engineer',
-  'AI/ML Engineer',
-  'Frontend Developer',
-  'Backend Developer',
-  'Business Automation Specialist',
-  'Product/UX Designer',
 ]
 
 export const industryOptions = [

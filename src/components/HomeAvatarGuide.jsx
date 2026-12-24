@@ -33,14 +33,25 @@ function speedUpDefinition(definition) {
 }
 
 const fastFreddyDefinition = speedUpDefinition(freddyDefinition)
-const FreddyAvatar = createAvatar(fastFreddyDefinition)
-const AngryFreddyAvatar = createAvatar({
+const orangeFreddyDefinition = {
   ...fastFreddyDefinition,
   colors: {
     ...fastFreddyDefinition.colors,
-    body: '#c53535',
+    body: '#b8863b',
   },
-})
+  expressions: Object.fromEntries(Object.entries(fastFreddyDefinition.expressions).map(([key, expression]) => [
+    key,
+    {
+      ...expression,
+      colors: {
+        ...expression.colors,
+        body: '#b8863b',
+      },
+    },
+  ])),
+}
+const FreddyAvatar = createAvatar(orangeFreddyDefinition)
+const AngryFreddyAvatar = createAvatar(orangeFreddyDefinition)
 
 export function HomeAvatarGuide({ as: Element = 'span', children, animation, side = 'right' }) {
   const guideRef = useRef(null)
@@ -81,7 +92,7 @@ export function HomeAvatarGuide({ as: Element = 'span', children, animation, sid
             autoplay={false}
             size="var(--home-avatar-size)"
             className="home-avatar-guide__robot"
-            ariaLabel="Red Freddy avatar"
+            ariaLabel="Freddy avatar"
           />
         ) : (
           <FreddyAvatar

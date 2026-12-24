@@ -4,14 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFEFDB" />
-    <script>document.documentElement.classList.add('am-boot')</script>
+    <meta name="theme-color" content="#E8D2C4" />
     <style id="am-loader-critical">
-      #am-loader { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background-color: #FFEFDB; overflow: hidden; }
-      html.am-boot #root { visibility: hidden; }
-      #am-loader + #root { min-height: 100vh; }
+      #am-loader { display: none !important; }
     </style>
-    <noscript><style>#am-loader{display:none!important}html.am-boot #root{visibility:visible}</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,14 +25,14 @@
       <div class="am-stage">
         <svg class="am-svg" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
           <defs>
-            <radialGradient id="am-gBody" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#FF9F89"/><stop offset=".5" stop-color="#F8725A"/><stop offset="1" stop-color="#DD4E3E"/></radialGradient>
-            <linearGradient id="am-gEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7705A"/><stop offset="1" stop-color="#D9473A"/></linearGradient>
-            <radialGradient id="am-gGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFEBA8"/><stop offset=".55" stop-color="#F2C14E"/><stop offset="1" stop-color="#C99530"/></radialGradient>
-            <linearGradient id="am-gVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#04060b"/></linearGradient>
-            <linearGradient id="am-gEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4F7FF"/><stop offset="1" stop-color="#63D8F2"/></linearGradient>
-            <radialGradient id="am-gShine" cx=".3" cy=".18" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            <linearGradient id="am-gWipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".06" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
-            <linearGradient id="am-gLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B66A" stop-opacity="0"/><stop offset=".5" stop-color="#FFE9A8"/><stop offset="1" stop-color="#D8B66A" stop-opacity="0"/></linearGradient>
+            <radialGradient id="am-gBody" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#C7A9A3"/><stop offset=".5" stop-color="#9E8189"/><stop offset="1" stop-color="#6B5560"/></radialGradient>
+            <linearGradient id="am-gEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7A9A3"/><stop offset="1" stop-color="#9E8189"/></linearGradient>
+            <radialGradient id="am-gGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F7EFE7"/><stop offset=".55" stop-color="#C7A9A3"/><stop offset="1" stop-color="#9E8189"/></radialGradient>
+            <linearGradient id="am-gVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E3239"/><stop offset="1" stop-color="#6B5560"/></linearGradient>
+            <linearGradient id="am-gEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFE7"/><stop offset="1" stop-color="#C7A9A3"/></linearGradient>
+            <radialGradient id="am-gShine" cx=".3" cy=".18" r=".62"><stop offset="0" stop-color="#F7EFE7" stop-opacity=".42"/><stop offset="1" stop-color="#F7EFE7" stop-opacity="0"/></radialGradient>
+            <linearGradient id="am-gWipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7EFE7" stop-opacity="0"/><stop offset=".06" stop-color="#F7EFE7"/><stop offset="1" stop-color="#F7EFE7"/></linearGradient>
+            <linearGradient id="am-gLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7A9A3" stop-opacity="0"/><stop offset=".5" stop-color="#F7EFE7"/><stop offset="1" stop-color="#C7A9A3" stop-opacity="0"/></linearGradient>
             <mask id="am-mWipe" maskUnits="userSpaceOnUse" x="-100" y="-40" width="600" height="540"><rect class="am-wipe" x="0" y="-40" width="700" height="540" fill="url(#am-gWipe)"/></mask>
             <mask id="am-mHead" maskUnits="userSpaceOnUse" x="-100" y="-40" width="600" height="540"><rect x="-100" y="-40" width="600" height="540" fill="#fff"/><path d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z" fill="#000"/></mask>
             <mask id="am-mBody" maskUnits="userSpaceOnUse" x="-100" y="-40" width="600" height="540"><rect x="-100" y="-40" width="600" height="540" fill="#fff"/><path d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z" fill="#000"/><path d="M128 327A72 72 0 1 1 272 327A72 72 0 1 1 128 327Z" fill="#000"/></mask>
@@ -44,28 +40,28 @@
 
           <!-- COLOUR LAYER: same geometry as the line art, revealed by a soft right-to-left wipe -->
           <g class="am-fill" mask="url(#am-mWipe)">
-            <ellipse cx="200" cy="421" rx="92" ry="9" fill="rgba(0,0,0,.38)"/>
+            <ellipse cx="200" cy="421" rx="92" ry="9" fill="rgba(62,50,57,.38)"/>
             <g class="p-bounce">
               <path d="M131 398A27 14 0 1 1 185 398A27 14 0 1 1 131 398Z" fill="url(#am-gEar)"/><path d="M215 398A27 14 0 1 1 269 398A27 14 0 1 1 215 398Z" fill="url(#am-gEar)"/>
               <g transform="translate(97 322) rotate(25)"><g class="arm arm-l"><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gBody)"/><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gShine)"/></g></g>
               <g transform="translate(303 322) rotate(-25)"><g class="arm arm-r"><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gBody)"/><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gShine)"/></g></g>
               <path d="M128 327A72 72 0 1 1 272 327A72 72 0 1 1 128 327Z" fill="url(#am-gBody)"/><path d="M128 327A72 72 0 1 1 272 327A72 72 0 1 1 128 327Z" fill="url(#am-gShine)"/>
-              <path d="M187 330A13 13 0 1 1 213 330A13 13 0 1 1 187 330Z" fill="#0B0F18" stroke="#D8B66A" stroke-width="2"/>
+              <path d="M187 330A13 13 0 1 1 213 330A13 13 0 1 1 187 330Z" fill="#3E3239" stroke="#C7A9A3" stroke-width="2"/>
               <path class="chest-dot" d="M194 330A6 6 0 1 1 206 330A6 6 0 1 1 194 330Z" fill="url(#am-gGold)"/>
               <g class="p-head">
                 <path d="M66 201A18 18 0 1 1 102 201A18 18 0 1 1 66 201Z" fill="url(#am-gEar)"/><path d="M298 201A18 18 0 1 1 334 201A18 18 0 1 1 298 201Z" fill="url(#am-gEar)"/>
-                <g class="p-ant"><path d="M200 104V73" stroke="#E4503F" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="200" cy="62" r="11" fill="url(#am-gGold)"/></g>
+                <g class="p-ant"><path d="M200 104V73" stroke="#9E8189" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="200" cy="62" r="11" fill="url(#am-gGold)"/></g>
                 <path d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z" fill="url(#am-gBody)"/><path d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z" fill="url(#am-gShine)"/>
                 <path d="M160 156H240A43 43 0 0 1 240 242H160A43 43 0 0 1 160 156Z" fill="url(#am-gVisor)"/>
                 <ellipse cx="170" cy="168" rx="34" ry="5" fill="#fff" opacity=".07" transform="rotate(-6 170 168)"/>
                 <g class="eyes-g"><path d="M152 192A14 19 0 1 1 180 192A14 19 0 1 1 152 192Z" fill="url(#am-gEye)"/><path d="M220 192A14 19 0 1 1 248 192A14 19 0 1 1 220 192Z" fill="url(#am-gEye)"/></g>
-                <path d="M186 216Q200 230 214 216" fill="none" stroke="#8DEBFF" stroke-width="5" stroke-linecap="round"/>
+                <path d="M186 216Q200 230 214 216" fill="none" stroke="#C7A9A3" stroke-width="5" stroke-linecap="round"/>
               </g>
             </g>
           </g>
 
           <!-- LINE ART: drawn first, then fades out once the colour has taken over -->
-          <g class="lines" fill="none" stroke="#C6A15B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="lines" fill="none" stroke="#9E8189" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path class="seg" pathLength="1" style="--d:0.05s;--t:0.45s" d="M200 100V73A11 11 0 1 1 200 51A11 11 0 1 1 200 73"/><circle class="am-tip" r="3.4" style="--d:0.05s;--t:0.45s;offset-path:path('M200 100V73A11 11 0 1 1 200 51A11 11 0 1 1 200 73')"/>
             <path class="seg" pathLength="1" style="--d:0.5s;--t:0.85s" d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z"/><circle class="am-tip" r="3.4" style="--d:0.5s;--t:0.85s;offset-path:path('M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z')"/>
             <g mask="url(#am-mHead)">
@@ -85,10 +81,10 @@
             <path class="seg2 cy" pathLength="1" style="--d:0.15s;--t:0.45s" d="M152 192A14 19 0 1 1 180 192A14 19 0 1 1 152 192Z"/><path class="seg2 cy" pathLength="1" style="--d:0.3s;--t:0.45s" d="M220 192A14 19 0 1 1 248 192A14 19 0 1 1 220 192Z"/><path class="seg2 cy" pathLength="1" style="--d:0.5s;--t:0.4s" d="M186 216Q200 230 214 216"/><path class="seg2 " pathLength="1" style="--d:0.7s;--t:0.3s" d="M194 330A6 6 0 1 1 206 330A6 6 0 1 1 194 330Z"/>
           </g>
 
-          <g class="signal" fill="none" stroke="#D8B66A" stroke-width="2.4" stroke-linecap="round"><path d="M193.6 33.6A9 9 0 0 1 206.4 33.6"/><path d="M188 28A17 17 0 0 1 212 28"/><path d="M182.3 22.3A25 25 0 0 1 217.7 22.3"/></g>
+          <g class="signal" fill="none" stroke="#C7A9A3" stroke-width="2.4" stroke-linecap="round"><path d="M193.6 33.6A9 9 0 0 1 206.4 33.6"/><path d="M188 28A17 17 0 0 1 212 28"/><path d="M182.3 22.3A25 25 0 0 1 217.7 22.3"/></g>
           <rect class="am-wline" x="21" y="-20" width="2" height="500" fill="url(#am-gLine)"/>
-          <path class="sparkle" d="M352 98l4.5 15.5L372 118l-15.5 4.5L352 138l-4.5-15.5L332 118l15.5-4.5z" fill="#F5D27A"/>
-          <path class="sparkle sparkle--2" d="M376 150l2.6 8.4 8.4 2.6-8.4 2.6-2.6 8.4-2.6-8.4-8.4-2.6 8.4-2.6z" fill="#F5D27A"/>
+          <path class="sparkle" d="M352 98l4.5 15.5L372 118l-15.5 4.5L352 138l-4.5-15.5L332 118l15.5-4.5z" fill="#C7A9A3"/>
+          <path class="sparkle sparkle--2" d="M376 150l2.6 8.4 8.4 2.6-8.4 2.6-2.6 8.4-2.6-8.4-8.4-2.6 8.4-2.6z" fill="#C7A9A3"/>
         </svg>
         <div class="am-text">
           <div class="am-welcome">
@@ -115,7 +111,7 @@
       'use strict';
       var html = document.documentElement;
       var root = document.getElementById('am-loader');
-      if (!root) { html.classList.remove('am-boot'); return; }
+      if (!root || window.getComputedStyle(root).display === 'none') return;
 
       /* ---- tuning (override with window.AM_LOADER_CONFIG before this script) ---- */
       var cfg = {
@@ -359,7 +355,6 @@
 <script
   src="https://automatemind-real-time-ai-voice-engine.ai.studio/widget/embed.js"
   data-site-id="default"
-  data-auto-render="true"
 ></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>

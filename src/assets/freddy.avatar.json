@@ -72,8 +72,8 @@
     ]
   },
   "colors": {
-    "body": "#e6855c",
-    "eyes": "#ffffff"
+    "body": "#9e8189",
+    "eyes": "#f7efe7"
   },
   "expressions": {
     "neutral": {
@@ -859,8 +859,8 @@
         "body": "shake"
       },
       "colors": {
-        "body": "#ba3636",
-        "eyes": "#610000"
+        "body": "#6b5560",
+        "eyes": "#f7efe7"
       }
     },
     "uneasy-left": {
@@ -892,7 +892,7 @@
         "body": "slowDrift"
       },
       "colors": {
-        "body": "#adc3ff"
+        "body": "#c7a9a3"
       }
     }
   },

@@ -5,7 +5,7 @@ const robotLooks = [
   { color: '#e0553f', light: '#ffa58e', mouth: 'M43 55 Q50 62 57 55' },
   { color: '#2b6fe0', light: '#8fd0ff', mouth: 'M43 55 Q50 62 57 55' },
   { color: '#2a9d8f', light: '#7fe0c8', mouth: 'M45 57 Q50 59 55 57' },
-  { color: '#9fb52a', light: '#f4e27a', mouth: 'M43 55 Q50 62 57 55' },
+  { color: '#B8863B', light: '#D5B878', mouth: 'M43 55 Q50 62 57 55' },
 ]
 
 function Robot({ look, className = '', style }) {

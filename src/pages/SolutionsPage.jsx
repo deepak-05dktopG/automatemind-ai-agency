@@ -6,10 +6,10 @@ import {
 
 export function SolutionsPage() {
   return (
-    <>
+    <div className="solutions-page">
       <SolutionsHeroSection />
       <SolutionsGridSection />
       <SolutionsBlueprintSections />
-    </>
+    </div>
   )
 }

@@ -1,84 +1,81 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { AgenticAiMotionGraphic } from '../motion-graphics/AgenticAiMotionGraphic'
-import { AiAgentMotionGraphic } from '../motion-graphics/AiAgentMotionGraphic'
-import { AiAssistantsMotionGraphic } from '../motion-graphics/AiAssistantsMotionGraphic'
-import { SmartWorkflowsMotionGraphic } from '../motion-graphics/SmartWorkflowsMotionGraphic'
-import { ServicesMotionGraphic } from '../motion-graphics/ServicesMotionGraphic'
+import { Link, useLocation } from 'react-router-dom'
+import { ServiceDetailMotionGraphic } from '../motion-graphics/ServiceDetailMotionGraphic'
+import { ServicesMotion } from '../motion-graphics/ServicesMotion'
 import './ServicesSections.css'
 
 const serviceSpecs = [
   {
     number: '01',
     title: 'AI Agents',
+    motion: 'agents',
     headline: 'AI Agents That Move Work Forward.',
     description: 'Build intelligent agents that understand requests, retrieve relevant information, and carry out useful tasks with less manual intervention.',
     capabilities: ['Customer support agents', 'Lead qualification and follow-ups', 'Knowledge retrieval', 'Task execution and routing'],
-    visual: 'command-center',
   },
   {
     number: '02',
     title: 'Agentic AI',
+    motion: 'agentic',
     headline: 'Systems That Can Reason Through the Work.',
     description: 'Design goal-oriented AI systems that plan multi-step tasks, use connected tools, and adapt their actions within defined boundaries.',
     capabilities: ['Multi-step task planning', 'Tool and API orchestration', 'Goal-oriented workflows', 'Human approval and control'],
-    visual: 'system-map',
   },
   {
     number: '03',
     title: 'AI Assistants',
+    motion: 'assistants',
     headline: 'Give Your Team a Smarter Way to Work.',
     description: 'Create AI assistants that help employees and customers find information, answer questions, and complete everyday work using relevant business context.',
     capabilities: ['Internal knowledge assistants', 'Customer-facing assistants', 'Document question answering', 'Context-aware guidance'],
-    visual: 'conversation',
   },
   {
     number: '04',
     title: 'Smart Workflows',
+    motion: 'workflows',
     headline: 'Connect the Work. Not Just the Tools.',
     description: 'Connect the apps, teams, and processes your business already relies on so information moves smoothly from one step to the next.',
     capabilities: ['Cross-platform integrations', 'Event-based workflows', 'Data synchronization', 'Notifications and routing'],
-    visual: 'operations-rail',
   },
   {
     number: '05',
     title: 'Process Automation',
+    motion: 'automation',
     headline: 'Remove the Repetition. Keep the Control.',
     description: 'Automate recurring business processes with clear rules, dependable handoffs, error handling, and visibility into what happens at every stage.',
     capabilities: ['Repetitive process automation', 'Approvals and handoffs', 'Data entry and updates', 'Exception handling'],
-    visual: 'before-after',
   },
   {
     number: '06',
     title: 'Intelligent Tasks',
+    motion: 'intelligent-tasks',
     headline: 'Small Tasks. Meaningful Time Back.',
     description: 'Use AI to handle defined, repetitive tasks such as extracting information, categorizing requests, summarizing documents, and preparing structured outputs.',
     capabilities: ['Document extraction', 'Data classification', 'Content summarization', 'Repetitive task assistance'],
-    visual: 'task-studio',
   },
   {
     number: '07',
     title: 'Business Systems',
+    motion: 'business-systems',
     headline: 'A Better Foundation for Everyday Operations.',
     description: 'Build connected business systems that bring important information, internal processes, and team activities into a more organized working environment.',
     capabilities: ['Internal management systems', 'Operational dashboards', 'Data and process organization', 'Role-based workflows'],
-    visual: 'architecture',
   },
   {
     number: '08',
     title: 'Custom Platforms',
+    motion: 'custom-platforms',
     headline: 'Software Designed Around Your Business.',
     description: 'Create purpose-built platforms that match your business model, customer experience, and operational requirements instead of forcing your processes into a generic tool.',
     capabilities: ['Customer and membership portals', 'Admin and management platforms', 'Booking and service platforms', 'Business-specific applications'],
-    visual: 'blueprint',
   },
   {
     number: '09',
     title: 'AI-Powered Apps',
+    motion: 'ai-apps',
     headline: 'Turn Useful AI Into Something People Can Use.',
     description: 'Build practical applications that combine intuitive interfaces, business data, AI capabilities, and integrations to solve specific real-world problems.',
     capabilities: ['AI-powered web applications', 'AI features in existing products', 'Intelligent search and recommendations', 'Connected application experiences'],
-    visual: 'product-motion',
   },
 ]
 
@@ -102,58 +99,47 @@ function useReveal() {
   }, [])
 }
 
-function ServiceVisual({ service }) {
-  const labels = service.visual === 'operations-rail'
-    ? ['CRM', 'Communication', 'Business Data', 'Team Action']
-    : service.visual === 'system-map'
-      ? ['Plan', 'Tools', 'Execute', 'Verify']
-      : service.visual === 'task-studio'
-        ? ['Raw input', 'AI processing', 'Structured output', 'Human review']
-        : ['Understand', 'Decide', 'Act']
-
-  return (
-    <div className={`service-visual service-visual--${service.visual}`} aria-label={`${service.title} visual`}>
-      {service.visual === 'command-center' && <AiAgentMotionGraphic />}
-      {service.visual === 'system-map' && <AgenticAiMotionGraphic />}
-      {service.visual === 'conversation' && <AiAssistantsMotionGraphic />}
-      {service.visual === 'operations-rail' && <SmartWorkflowsMotionGraphic />}
-      <div className="service-visual__grid" aria-hidden="true" />
-      {service.visual !== 'command-center' && service.visual !== 'system-map' && service.visual !== 'conversation' && service.visual !== 'operations-rail' && <div className="service-visual__core">{service.number}</div>}
-      <div className="service-visual__path" aria-hidden="true" />
-      <div className="service-visual__nodes">
-        {labels.map((label, index) => <span key={label} style={{ '--node-index': index }}>{label}</span>)}
-      </div>
-      {service.visual === 'before-after' && (
-        <div className="service-visual__compare"><span>FRAGMENTED</span><b>→</b><span>CONNECTED</span></div>
-      )}
-      {service.visual === 'architecture' && (
-        <div className="service-visual__layers"><span>INFORMATION</span><span>PROCESSES</span><span>PEOPLE</span></div>
-      )}
-      {service.visual === 'blueprint' && (
-        <div className="service-visual__modules"><span>EXPERIENCE</span><span>DATA</span><span>INTEGRATIONS</span></div>
-      )}
-    </div>
-  )
-}
-
 function ServiceDetail({ service }) {
   return (
-    <article className={`service-detail service-detail--${service.visual}`} id={`service-${service.number}`} data-reveal>
-      <div className="service-detail__top"><span>{service.number}</span><span>{service.title}</span></div>
-      <div className="service-detail__layout">
-        <div className="service-detail__copy">
-          <h2>{service.headline}</h2>
-          <p className="service-detail__summary">{service.description}</p>
-          <Link to="/contact">Discuss {service.title} <b aria-hidden="true">↗</b></Link>
+    <article className="service-entry" id={`service-${service.number}`} aria-labelledby={`service-${service.number}-title`} data-reveal>
+      <div className="service-entry__copy">
+        <div className="service-entry__eyebrow">
+          <span className="service-entry__number">{service.number}</span>
+          <span>{service.title}</span>
         </div>
-        <ServiceVisual service={service} />
+        <h2 id={`service-${service.number}-title`}>{service.headline}</h2>
+        <p className="service-entry__intro">{service.description}</p>
+        <div className="service-entry__capabilities">
+          <h3>What this includes</h3>
+          <ul>{service.capabilities.map((capability) => <li key={capability}>{capability}</li>)}</ul>
+        </div>
+        <Link className="services-text-link" to="/contact">
+          Discuss {service.title} <span aria-hidden="true">↗</span>
+        </Link>
       </div>
+      <ServiceDetailMotionGraphic service={service.motion} serviceName={service.title} />
     </article>
   )
 }
 
 export function ServicesPageContent() {
   useReveal()
+  const { hash } = useLocation()
+
+  useEffect(() => {
+    if (!hash) return undefined
+
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (!target) return undefined
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const frame = window.requestAnimationFrame(() => {
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - 96
+      window.scrollTo({ top: targetTop, behavior: reduceMotion ? 'auto' : 'smooth' })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [hash])
 
   return (
     <div className="services-page">
@@ -165,8 +151,8 @@ export function ServicesPageContent() {
             <p>Practical AI, automation, and software services for businesses ready to work better.</p>
             <a className="services-mobile-action" href="#services-catalogue">See all services <span>↓</span></a>
           </div>
-          <div className="services-hero__visual">
-            <ServicesMotionGraphic />
+          <div className="services-hero__visual capability-section__visual">
+            <ServicesMotion />
           </div>
         </div>
         <div className="services-marquee"><div>{[...finalServices, ...finalServices].map((service, index) => <a href={`#service-${service.displayNumber}`} key={`${service.title}-${index}`}><span>{service.displayNumber}</span>{service.title} <b aria-hidden="true">↗</b></a>)}</div></div>

@@ -1,0 +1,843 @@
+.solutions-page {
+  --solutions-ink: #172a35;
+  --solutions-muted: #626b6d;
+  --solutions-gold: #a97931;
+  --solutions-paper: #f8f5ef;
+  --solutions-white: #fffdfa;
+  --solutions-line: rgb(23 42 53 / 13%);
+  overflow: clip;
+  background: var(--solutions-paper);
+  color: var(--solutions-ink);
+}
+
+.solutions-page :where(section) {
+  scroll-margin-top: 88px;
+}
+
+.solutions-page .solutions-page-hero {
+  position: relative;
+  min-height: min(790px, 94svh);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 48%, rgb(184 134 59 / 10%), transparent 34%),
+    linear-gradient(115deg, #fbf9f4 0%, #f5f0e7 100%);
+  color: var(--solutions-ink);
+}
+
+.solutions-page .solutions-page-hero::before {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  content: "";
+  opacity: .14;
+  pointer-events: none;
+}
+
+.solutions-page .solutions-page-hero__inner {
+  display: grid;
+  width: min(var(--container), calc(100% - 80px));
+  min-height: min(790px, 94svh);
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .8fr);
+  gap: clamp(44px, 7vw, 100px);
+  align-items: center;
+  padding: 126px 0 82px;
+}
+
+.solutions-page .solutions-page-hero__content {
+  max-width: 700px;
+}
+
+.solutions-page .solutions-page-hero .home-avatar-guide {
+  margin-bottom: 28px;
+}
+
+.solutions-page .solutions-page-hero .eyebrow,
+.solutions-page .solutions-page-types .eyebrow,
+.solutions-page .solutions-blueprint-section .eyebrow {
+  color: var(--solutions-gold);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.solutions-page .solutions-page-hero h1 {
+  max-width: 710px;
+  margin: 0;
+  color: var(--solutions-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 6.35vw, 6.7rem);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .91;
+}
+
+.solutions-page .solutions-page-hero h1 em {
+  color: var(--solutions-gold);
+  font-style: italic;
+}
+
+.solutions-page .solutions-page-hero p {
+  max-width: 520px;
+  margin: 28px 0 0;
+  color: var(--solutions-muted);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.solutions-page .solutions-page-hero__actions {
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.solutions-page .solutions-page-hero__actions .secondary-button {
+  border-color: rgb(23 42 53 / 24%);
+  color: var(--solutions-ink);
+}
+
+.solutions-page .solutions-page-hero__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 43px;
+  color: #77786f;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.solutions-page .solutions-page-hero__note i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--solutions-gold);
+}
+
+.solutions-page .solutions-page-hero__visual {
+  position: relative;
+  display: block;
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid rgb(23 42 53 / 14%);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgb(184 134 59 / 13%), transparent 56%),
+    linear-gradient(145deg, rgb(255 254 251 / 95%), rgb(239 232 219 / 88%));
+  box-shadow: 0 28px 70px rgb(34 38 34 / 10%), inset 0 1px 0 rgb(255 255 255 / 90%);
+}
+
+.solutions-page .solutions-page-hero__visual::after {
+  position: absolute;
+  inset: 14px;
+  content: "";
+  border: 1px solid rgb(23 42 53 / 7%);
+  pointer-events: none;
+}
+
+.solutions-page .solutions-page-types {
+  padding: 100px 0 108px;
+  background: var(--solutions-paper);
+  color: var(--solutions-ink);
+}
+
+.solutions-page .solutions-page-types .container,
+.solutions-page .solutions-blueprint-section .container {
+  width: min(var(--container), calc(100% - 80px));
+}
+
+.solutions-page .solutions-page-types__intro {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .58fr);
+  gap: 72px;
+  align-items: end;
+  margin-bottom: 38px;
+}
+
+.solutions-page .solutions-page-types h2 {
+  max-width: 760px;
+  margin-top: 17px;
+  color: var(--solutions-ink);
+  font-size: clamp(2.8rem, 4.5vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+.solutions-page .solutions-page-types__intro > p {
+  max-width: 390px;
+  padding: 8px 0 8px 22px;
+  border-left: 1px solid rgb(169 121 49 / 45%);
+  color: var(--solutions-muted);
+  line-height: 1.75;
+}
+
+.solutions-page .solutions-page-types__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.solutions-page .solution-type-card {
+  position: relative;
+  min-height: 168px;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 21px;
+  overflow: hidden;
+  border: 1px solid var(--solutions-line);
+  border-radius: 4px;
+  background: linear-gradient(145deg, #fffefa, #f4efe6);
+  box-shadow: 0 8px 22px rgb(23 42 53 / 4%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  color: var(--solutions-ink);
+  text-decoration: none;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.solutions-page .solution-type-card::after {
+  position: absolute;
+  right: -24px;
+  bottom: -44px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgb(169 121 49 / 12%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgb(169 121 49 / 4%), 0 0 0 26px rgb(169 121 49 / 3%);
+  content: "";
+  pointer-events: none;
+}
+
+.solutions-page .solution-type-card:hover,
+.solutions-page .solution-type-card:focus-visible {
+  border-color: rgb(169 121 49 / 55%);
+  box-shadow: 0 16px 34px rgb(23 42 53 / 9%), inset 0 1px 0 #fff;
+  transform: translateY(-4px);
+}
+
+.solutions-page .solution-type-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.solutions-page .solution-type-card__number {
+  color: var(--solutions-gold);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.solutions-page .solution-type-card__arrow {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgb(23 42 53 / 14%);
+  border-radius: 50%;
+  color: var(--solutions-gold);
+  font-size: .85rem;
+  transition: transform .24s ease, background .24s ease;
+}
+
+.solutions-page .solution-type-card:hover .solution-type-card__arrow {
+  background: rgb(169 121 49 / 9%);
+  transform: translate(2px, -2px);
+}
+
+.solutions-page .solution-type-card__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.solutions-page .solution-type-card h3 {
+  max-width: 260px;
+  margin: 0 0 10px;
+  color: var(--solutions-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.solutions-page .solution-type-card__link {
+  color: #77786f;
+  font-size: .65rem;
+  letter-spacing: .05em;
+}
+
+.solutions-page .solutions-blueprint-section {
+  padding: 94px 0 104px;
+  border-top: 1px solid rgb(23 42 53 / 8%);
+  background: #f1eee8;
+  color: var(--solutions-ink);
+}
+
+.solutions-page .solutions-blueprint-section:nth-child(even) {
+  background: #f8f5ef;
+}
+
+.solutions-page .solutions-blueprint-section__head {
+  position: relative;
+  grid-template-columns: 90px minmax(0, 760px) 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.solutions-page .solutions-blueprint-section__number {
+  padding-top: 8px;
+  color: rgb(169 121 49 / 75%);
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 500;
+  letter-spacing: -.07em;
+  line-height: .9;
+}
+
+.solutions-page .solutions-blueprint-section h2 {
+  max-width: 760px;
+  margin: 15px 0 17px;
+  color: var(--solutions-ink);
+  font-size: clamp(2.8rem, 4.6vw, 4.85rem);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: .96;
+}
+
+.solutions-page .solutions-blueprint-section__head p {
+  max-width: 590px;
+  color: var(--solutions-muted);
+  font-size: .98rem;
+  line-height: 1.75;
+}
+
+.solutions-page .solutions-blueprint-section__top-link {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 5px;
+  color: #77786f;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.solutions-page .solutions-blueprint-section__top-link:hover {
+  color: var(--solutions-gold);
+}
+
+.solutions-page .solutions-blueprint-section__top-link span {
+  color: var(--solutions-gold);
+  font-size: .85rem;
+}
+
+.solutions-page .solutions-blueprint-section__body {
+  margin-top: 48px;
+}
+
+.solutions-page .solutions-blueprint-section__cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.solutions-page .solution-blueprint-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgb(23 42 53 / 12%);
+  border-radius: 5px;
+  background: var(--solutions-white);
+  box-shadow: 0 10px 28px rgb(23 42 53 / 6%), inset 0 1px 0 #fff;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.solutions-page .solution-blueprint-card::after {
+  display: none;
+}
+
+.solutions-page .solution-blueprint-card:hover {
+  border-color: rgb(169 121 49 / 40%);
+  box-shadow: 0 18px 38px rgb(23 42 53 / 10%), inset 0 1px 0 #fff;
+  transform: translateY(-4px);
+}
+
+.solutions-page .solution-motion-placeholder {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid rgb(23 42 53 / 10%);
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(169 121 49 / 18%), transparent 56%),
+    linear-gradient(145deg, #f9f6f0, #e9e3d8);
+}
+
+.solutions-page .solution-motion-placeholder::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(23 42 53 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(23 42 53 / 5%) 1px, transparent 1px);
+  background-size: 25px 25px;
+  content: "";
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 76%);
+}
+
+.solutions-page .solution-motion-placeholder__corner {
+  position: absolute;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+  border-color: rgb(169 121 49 / 75%);
+}
+
+.solutions-page .solution-motion-placeholder__corner--top {
+  top: 14px;
+  left: 14px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.solutions-page .solution-motion-placeholder__corner--bottom {
+  right: 14px;
+  bottom: 14px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.solutions-page .solution-motion-placeholder__play {
+  width: 42px;
+  height: 42px;
+  border-color: rgb(169 121 49 / 55%);
+  background: rgb(255 253 250 / 76%);
+  color: var(--solutions-gold);
+  font-size: .65rem;
+}
+
+.solutions-page .solution-motion-placeholder__label,
+.solutions-page .solution-motion-placeholder__concept {
+  position: absolute;
+  z-index: 2;
+  color: #697176;
+  font-size: .52rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.solutions-page .solution-motion-placeholder__label {
+  top: 18px;
+  right: 18px;
+}
+
+.solutions-page .solution-motion-placeholder__concept {
+  right: 20px;
+  bottom: 18px;
+  color: #4b565a;
+}
+
+.solutions-page .solution-motion-placeholder__timeline {
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  height: 1px;
+  background: rgb(23 42 53 / 15%);
+}
+
+.solutions-page .solution-motion-placeholder__timeline i {
+  background: var(--solutions-gold);
+}
+
+.solutions-page .solution-blueprint-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px 20px 20px;
+  border: 0;
+}
+
+.solutions-page .solution-blueprint-card__index {
+  margin-bottom: 13px;
+  color: var(--solutions-gold);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.solutions-page .solution-blueprint-card h3 {
+  margin: 0 0 10px;
+  color: var(--solutions-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.55vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.solutions-page .solution-blueprint-card p {
+  margin: 0;
+  color: var(--solutions-muted);
+  font-size: .8rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.solutions-page .solution-blueprint-card__marker {
+  margin-top: auto;
+  padding-top: 18px;
+  color: #85847d;
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+@media (max-width: 960px) {
+  .solutions-page .solutions-page-hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+    gap: 35px;
+  }
+
+  .solutions-page .solutions-page-hero__visual {
+    min-height: 380px;
+    padding: 20px;
+  }
+
+  .solutions-page .solutions-page-types__intro {
+    gap: 36px;
+  }
+
+  .solutions-page .solutions-blueprint-section__head {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+
+  .solutions-page .solutions-blueprint-section__top-link {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 760px) {
+  .solutions-page .solutions-page-hero,
+  .solutions-page .solutions-page-hero__inner {
+    min-height: 0;
+  }
+
+  .solutions-page .solutions-page-hero__inner {
+    width: min(var(--container), calc(100% - 40px));
+    grid-template-columns: 1fr;
+    gap: 43px;
+    padding: 120px 0 64px;
+  }
+
+  .solutions-page .solutions-page-hero .home-avatar-guide {
+    margin-bottom: 23px;
+  }
+
+  .solutions-page .solutions-page-hero h1 {
+    font-size: clamp(3.45rem, 14vw, 5.4rem);
+  }
+
+  .solutions-page .solutions-page-hero p {
+    margin-top: 21px;
+    font-size: .96rem;
+  }
+
+  .solutions-page .solutions-page-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 260px;
+    margin-top: 26px;
+  }
+
+  .solutions-page .solutions-page-hero__actions .button {
+    width: 100%;
+  }
+
+  .solutions-page .solutions-page-hero__note {
+    gap: 9px;
+    margin-top: 30px;
+    font-size: .5rem;
+  }
+
+  .solutions-page .solutions-page-hero__visual {
+    min-height: 350px;
+  }
+
+  .solutions-page .solutions-page-types {
+    padding: 76px 0 80px;
+  }
+
+  .solutions-page .solutions-page-types .container,
+  .solutions-page .solutions-blueprint-section .container {
+    width: min(var(--container), calc(100% - 40px));
+  }
+
+  .solutions-page .solutions-page-types__intro {
+    display: block;
+    margin-bottom: 29px;
+  }
+
+  .solutions-page .solutions-page-types h2 {
+    font-size: clamp(2.7rem, 11vw, 4.1rem);
+  }
+
+  .solutions-page .solutions-page-types__intro > p {
+    margin-top: 22px;
+    padding-left: 16px;
+    font-size: .9rem;
+  }
+
+  .solutions-page .solutions-page-types__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .solutions-page .solution-type-card {
+    min-height: 145px;
+    padding: 15px;
+  }
+
+  .solutions-page .solution-type-card h3 {
+    font-size: clamp(1.15rem, 5vw, 1.55rem);
+  }
+
+  .solutions-page .solutions-blueprint-section {
+    padding: 74px 0 80px;
+  }
+
+  .solutions-page .solutions-blueprint-section__head {
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .solutions-page .solutions-blueprint-section__number {
+    padding-top: 5px;
+    font-size: 2.7rem;
+  }
+
+  .solutions-page .solutions-blueprint-section h2 {
+    margin: 12px 0;
+    font-size: clamp(2.5rem, 10.4vw, 3.9rem);
+  }
+
+  .solutions-page .solutions-blueprint-section__head p {
+    font-size: .9rem;
+  }
+
+  .solutions-page .solutions-blueprint-section__top-link {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .solutions-page .solutions-blueprint-section__body {
+    margin-top: 32px;
+  }
+
+  .solutions-page .solutions-blueprint-section__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .solutions-page .solution-blueprint-card__content {
+    padding: 15px;
+  }
+
+  .solutions-page .solution-blueprint-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .solutions-page .solution-blueprint-card p {
+    font-size: .75rem;
+  }
+
+  .solutions-page .solution-motion-placeholder__concept,
+  .solutions-page .solution-motion-placeholder__label {
+    font-size: .43rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .solutions-page .solutions-page-hero__visual {
+    min-height: 310px;
+    padding: 18px;
+  }
+
+  .solutions-page .solutions-page-types__grid,
+  .solutions-page .solutions-blueprint-section__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .solutions-page .solution-type-card {
+    min-height: 125px;
+  }
+
+  .solutions-page .solution-blueprint-card {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  }
+
+  .solutions-page .solution-motion-placeholder {
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: auto;
+    border-right: 1px solid rgb(23 42 53 / 10%);
+    border-bottom: 0;
+  }
+
+  .solutions-page .solution-motion-placeholder__label {
+    top: 12px;
+    right: 10px;
+    left: 10px;
+    font-size: .38rem;
+    text-align: center;
+  }
+
+  .solutions-page .solution-motion-placeholder__concept {
+    right: 9px;
+    bottom: 12px;
+    left: 9px;
+    font-size: .38rem;
+    text-align: center;
+  }
+
+  .solutions-page .solution-motion-placeholder__corner--top {
+    top: 9px;
+    left: 9px;
+  }
+
+  .solutions-page .solution-motion-placeholder__corner--bottom {
+    right: 9px;
+    bottom: 9px;
+  }
+
+  .solutions-page .solution-motion-placeholder__timeline {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .solutions-page .solution-blueprint-card__content {
+    padding: 15px 13px;
+  }
+
+  .solutions-page .solution-blueprint-card__index {
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-page *,
+  .solutions-page *::before,
+  .solutions-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.solutions-page .solution-type-card {
+  isolation: isolate;
+  animation: solutions-area-enter .55s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.solutions-page .solution-type-card:nth-child(2) { animation-delay: 55ms; }
+.solutions-page .solution-type-card:nth-child(3) { animation-delay: 110ms; }
+.solutions-page .solution-type-card:nth-child(4) { animation-delay: 165ms; }
+.solutions-page .solution-type-card:nth-child(5) { animation-delay: 220ms; }
+.solutions-page .solution-type-card:nth-child(6) { animation-delay: 275ms; }
+.solutions-page .solution-type-card:nth-child(7) { animation-delay: 330ms; }
+.solutions-page .solution-type-card:nth-child(8) { animation-delay: 385ms; }
+.solutions-page .solution-type-card:nth-child(9) { animation-delay: 440ms; }
+
+.solutions-page .solution-type-card::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 21px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--solutions-gold), rgb(169 121 49 / 12%));
+  content: "";
+  transition: width .32s ease;
+}
+
+.solutions-page .solution-type-card::after {
+  z-index: 0;
+  opacity: .8;
+  transition: transform .42s ease, opacity .3s ease;
+}
+
+.solutions-page .solution-type-card:hover::before,
+.solutions-page .solution-type-card:focus-visible::before {
+  width: calc(100% - 42px);
+}
+
+.solutions-page .solution-type-card:hover::after,
+.solutions-page .solution-type-card:focus-visible::after {
+  opacity: 1;
+  transform: scale(1.13);
+}
+
+.solutions-page .solution-type-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.solutions-page .solution-motion-placeholder {
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: var(--solution-motion-aspect-ratio, 16 / 9);
+  border: 0;
+  border-bottom: 1px solid rgb(23 42 53 / 10%);
+  background:
+    radial-gradient(ellipse at 50% 115%, rgb(169 121 49 / 10%), transparent 58%),
+    linear-gradient(145deg, #fbf9f5, #eee9e0);
+}
+
+.solutions-page .solution-motion-placeholder::before,
+.solutions-page .solution-motion-placeholder::after {
+  display: none;
+  content: none;
+}
+
+@keyframes solutions-area-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-page .solution-type-card {
+    animation: none;
+  }
+}
+
+#root .site-shell .solutions-page :where(
+  .solution-type-card__topline,
+  .solution-type-card__copy,
+  .solution-type-card__number,
+  .solution-type-card__link,
+  .solution-blueprint-card__content,
+  .solution-blueprint-card__index,
+  .solution-blueprint-card__marker
+) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+#root .site-shell .solutions-page .solution-type-card__arrow {
+  border-color: rgb(23 42 53 / 14%);
+  background: transparent;
+  box-shadow: none;
+}

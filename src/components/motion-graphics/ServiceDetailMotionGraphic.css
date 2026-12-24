@@ -1,0 +1,1393 @@
+.service-motion {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: clamp(280px, 30vw, 390px);
+  aspect-ratio: 1.34;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 16px;
+  padding: 4.2%;
+  isolation: isolate;
+  color: #f7f3e8;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 72%, rgb(33 70 88 / 68%), transparent 58%),
+    radial-gradient(ellipse at 82% 10%, var(--motion-glow, rgb(184 134 59 / 13%)), transparent 40%),
+    #102a3a;
+  box-shadow: 0 20px 46px rgb(7 21 34 / 15%), inset 0 1px rgb(255 255 255 / 5%);
+}
+
+.service-motion::before,
+.service-motion::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+}
+
+.service-motion::before {
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 23%) .55px, transparent .7px);
+  background-size: 15px 15px;
+  opacity: .14;
+}
+
+.service-motion::after {
+  right: -15%;
+  bottom: -62%;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 32%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px color-mix(in srgb, var(--motion-accent, #d7b36a) 4%, transparent),
+    0 0 0 48px color-mix(in srgb, var(--motion-accent, #d7b36a) 3%, transparent);
+}
+
+.service-motion__topbar,
+.service-motion__footer {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  font-size: clamp(5px, 1.28cqw, 8px);
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.service-motion__brand,
+.service-motion__status,
+.service-motion__footer-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.service-motion__brand {
+  color: rgb(247 243 232 / 68%);
+}
+
+.service-motion__brand i,
+.service-motion__status i,
+.service-motion__footer-signal i {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--motion-accent, #d7b36a);
+}
+
+.service-motion__topbar-label {
+  color: var(--motion-bright, #f1d48f);
+  text-align: center;
+}
+
+.service-motion__status {
+  color: var(--motion-bright, #b7d7bc);
+  font-size: .88em;
+}
+
+.service-motion__status i,
+.service-motion__footer-signal i {
+  background: var(--motion-accent, #84be91);
+}
+
+.service-motion__canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 3.2% 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 2.6%;
+  background: linear-gradient(145deg, rgb(255 255 255 / 3%), rgb(255 255 255 / 1%));
+}
+
+.service-motion--agents .service-motion__canvas {
+  background: radial-gradient(circle at 49% 48%, var(--motion-glow), transparent 36%), rgb(255 255 255 / 2%);
+}
+
+.service-motion--agentic .service-motion__canvas {
+  background:
+    radial-gradient(ellipse at 82% 45%, var(--motion-glow), transparent 36%),
+    repeating-radial-gradient(circle at 78% 47%, transparent 0 23px, rgb(255 255 255 / 4%) 24px 25px);
+}
+
+.service-motion--assistants .service-motion__canvas {
+  background:
+    radial-gradient(ellipse at 77% 52%, var(--motion-glow), transparent 36%),
+    linear-gradient(135deg, rgb(255 255 255 / 2%), transparent);
+}
+
+.service-motion--workflows .service-motion__canvas {
+  background:
+    radial-gradient(ellipse at 50% 50%, var(--motion-glow), transparent 40%),
+    linear-gradient(135deg, rgb(255 255 255 / 3%), transparent);
+}
+
+.service-motion--automation .service-motion__canvas {
+  background: repeating-linear-gradient(0deg, transparent 0 22px, rgb(255 255 255 / 3%) 23px 24px);
+}
+
+.service-motion--intelligent-tasks .service-motion__canvas {
+  background: radial-gradient(ellipse at 28% 50%, var(--motion-glow), transparent 42%);
+}
+
+.service-motion--business-systems .service-motion__canvas {
+  background:
+    linear-gradient(90deg, transparent 49.8%, rgb(255 255 255 / 5%) 50%, transparent 50.2%),
+    linear-gradient(0deg, transparent 49.8%, rgb(255 255 255 / 5%) 50%, transparent 50.2%);
+  background-size: 34px 34px;
+}
+
+.service-motion--custom-platforms .service-motion__canvas {
+  background: radial-gradient(ellipse at 72% 54%, var(--motion-glow), transparent 40%);
+}
+
+.service-motion--ai-apps .service-motion__canvas {
+  background:
+    radial-gradient(ellipse at 79% 53%, var(--motion-glow), transparent 39%),
+    linear-gradient(150deg, rgb(255 255 255 / 3%), transparent 58%);
+}
+
+.service-motion__grid {
+  position: absolute;
+  inset: 0;
+  opacity: .24;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 10% 18%;
+  mask-image: linear-gradient(180deg, #000, transparent 92%);
+}
+
+.service-motion__footer {
+  color: rgb(247 243 232 / 69%);
+  font-size: clamp(5px, 1.2cqw, 7px);
+  letter-spacing: .035em;
+}
+
+.service-motion__footer-signal {
+  color: var(--motion-bright, rgb(247 243 232 / 50%));
+  font-size: .86em;
+  letter-spacing: .08em;
+}
+
+.service-motion__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.service-motion__mascot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 20%;
+  max-width: 92px;
+  min-width: 54px;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 26%));
+}
+
+.service-motion__mascot-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.service-motion__mascot-mark {
+  position: absolute;
+  top: 5%;
+  right: -9%;
+  display: grid;
+  width: 25%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 72%, white);
+  border-radius: 50%;
+  background: #102a3a;
+  box-shadow: 0 0 15px var(--motion-glow, rgb(215 179 106 / 30%));
+  color: var(--motion-bright, #f1d48f);
+  font-size: clamp(8px, 2cqw, 13px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.service-motion__card {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgb(25 54 70 / 96%), rgb(16 42 58 / 95%));
+  box-shadow: 0 9px 22px rgb(0 0 0 / 16%), inset 0 1px rgb(255 255 255 / 5%);
+}
+
+.service-motion__mini-label {
+  display: block;
+  color: rgb(234 225 205 / 59%);
+  font-size: clamp(5px, 1.05cqw, 7px);
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.service-motion__signal {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 36%, transparent);
+  border-radius: 99px;
+  color: var(--motion-bright, #e6ca8b);
+  font-size: clamp(5px, 1.03cqw, 7px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.service-motion__signal--success {
+  border-color: rgb(132 190 145 / 34%);
+  color: #b8dfbe;
+}
+
+.service-motion__agent-orbit,
+.service-motion__agentic-loop,
+.service-motion__workflow-lines path,
+.service-motion__process-line,
+.service-motion__scan,
+.service-motion__chart b,
+.service-motion__platform-glow,
+.service-motion__app-answer {
+  animation-play-state: paused;
+}
+
+.service-motion.is-visible .service-motion__agent-orbit,
+.service-motion.is-visible .service-motion__agentic-loop,
+.service-motion.is-visible .service-motion__workflow-lines path,
+.service-motion.is-visible .service-motion__process-line,
+.service-motion.is-visible .service-motion__scan,
+.service-motion.is-visible .service-motion__chart b,
+.service-motion.is-visible .service-motion__platform-glow,
+.service-motion.is-visible .service-motion__app-answer {
+  animation-play-state: running;
+}
+
+.service-motion.is-visible .service-motion__agent-orbit,
+.service-motion.is-visible .service-motion__agentic-loop,
+.service-motion.is-visible .service-motion__workflow-lines path,
+.service-motion.is-visible .service-motion__process-line,
+.service-motion.is-visible .service-motion__scan,
+.service-motion.is-visible .service-motion__chart b,
+.service-motion.is-visible .service-motion__platform-glow,
+.service-motion.is-visible .service-motion__app-answer,
+.service-motion.is-visible .service-motion__document,
+.service-motion.is-visible .service-motion__dashboard,
+.service-motion.is-visible .service-motion__portal,
+.service-motion.is-visible .service-motion__app-phone {
+  animation-duration: var(--service-motion-duration, 3s);
+}
+
+.service-motion.is-visible.service-motion--agents .service-motion__mascot { animation: service-agent-leap 3.8s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--agentic .service-motion__mascot { animation: service-agentic-think 4.2s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--assistants .service-motion__mascot { animation: service-assistant-wave 2.8s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--workflows .service-motion__mascot { animation: service-workflow-travel 3.4s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--automation .service-motion__mascot { animation: service-automation-bounce 2.6s cubic-bezier(.36,.07,.19,.97) infinite; }
+.service-motion.is-visible.service-motion--intelligent-tasks .service-motion__mascot { animation: service-task-scan 3.6s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--business-systems .service-motion__mascot { animation: service-system-scan 4s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--custom-platforms .service-motion__mascot { animation: service-platform-build 3.7s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--ai-apps .service-motion__mascot { animation: service-app-launch 3.2s cubic-bezier(.2,.8,.2,1) infinite; }
+.service-motion.is-visible.service-motion--assistants .service-motion__mascot-art .amw-armR { animation: service-wave-arm .7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 10%; }
+.service-motion.is-visible.service-motion--automation .service-motion__mascot-art .amw-armL { animation: service-approve-arm .6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 10%; }
+
+.service-motion.is-visible .service-motion__agent-orbit { animation: service-orbit 8s linear infinite; }
+.service-motion.is-visible .service-motion__agentic-loop { animation: service-orbit 12s linear infinite reverse; }
+.service-motion.is-visible .service-motion__workflow-lines path { animation: service-flow-dash 3.2s linear infinite; }
+.service-motion.is-visible .service-motion__flow-pulse { animation: service-flow-pulse 2.7s ease-in-out infinite; }
+.service-motion.is-visible .service-motion__process-line::before { animation: service-process-progress 4.2s ease-in-out infinite; }
+.service-motion.is-visible .service-motion__scan { animation: service-scan 3.3s ease-in-out infinite; }
+.service-motion.is-visible .service-motion__chart b { animation: service-chart-draw 3.8s ease-in-out infinite; }
+.service-motion.is-visible .service-motion__platform-glow { animation: service-glow 3.1s ease-in-out infinite; }
+.service-motion.is-visible .service-motion__app-answer { animation: service-answer-in 3.2s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--intelligent-tasks .service-motion__document { animation: service-document-hover 4s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--business-systems .service-motion__dashboard { animation: service-dashboard-tilt 4.4s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--custom-platforms .service-motion__portal { animation: service-portal-reveal 3.7s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--ai-apps .service-motion__app-phone { animation: service-phone-lift 3.2s cubic-bezier(.2,.8,.2,1) infinite; }
+.service-motion.is-visible.service-motion--agents .service-motion__request { animation: service-request-in 3.8s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--agents .service-motion__result { animation: service-result-in 3.8s 1.1s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--agentic .service-motion__plan > div { animation: service-plan-step 3.6s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--agentic .service-motion__plan > div:nth-child(2) { animation-delay: .35s; }
+.service-motion.is-visible.service-motion--agentic .service-motion__plan > div:nth-child(3) { animation-delay: .7s; }
+.service-motion.is-visible.service-motion--assistants .service-motion__chat { animation: service-chat-arrive 3.4s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--assistants .service-motion__chat--answer { animation-delay: .65s; }
+.service-motion.is-visible.service-motion--workflows .service-motion__app-node { animation: service-node-pop 3.2s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--workflows .service-motion__app-node--crm { animation-delay: .3s; }
+.service-motion.is-visible.service-motion--workflows .service-motion__app-node--team { animation-delay: .6s; }
+.service-motion.is-visible.service-motion--automation .service-motion__process-human i { animation: service-human-check 2.7s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--intelligent-tasks .service-motion__extracted > div { animation: service-extract 3.6s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--intelligent-tasks .service-motion__extracted > div:nth-child(3) { animation-delay: .3s; }
+.service-motion.is-visible.service-motion--intelligent-tasks .service-motion__extracted > div:nth-child(4) { animation-delay: .6s; }
+.service-motion.is-visible.service-motion--business-systems .service-motion__metrics > div { animation: service-metric-glow 3.8s ease-in-out infinite; }
+.service-motion.is-visible.service-motion--business-systems .service-motion__metrics > div:nth-child(2) { animation-delay: .4s; }
+.service-motion.is-visible.service-motion--ai-apps .service-motion__app-prompt { animation: service-prompt-in 3.2s ease-in-out infinite; }
+
+.service-motion__scene--agents .service-motion__request {
+  top: 17%;
+  left: 3%;
+  display: grid;
+  width: 34%;
+  gap: 7px;
+  padding: 10px;
+}
+
+.service-motion__request-line {
+  width: 88%;
+  height: 3px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--motion-accent, #8fd0ff) 58%, transparent);
+}
+
+.service-motion__request-line--short { width: 60%; opacity: .6; }
+
+.service-motion__scene--agents .service-motion__request .service-motion__signal {
+  justify-self: start;
+  margin-top: 2px;
+}
+
+.service-motion__scene--agents .service-motion__mascot {
+  top: 31%;
+  left: 40%;
+}
+
+.service-motion__agent-orbit {
+  position: absolute;
+  top: 30%;
+  left: 36%;
+  width: 29%;
+  aspect-ratio: 1;
+  border: 1px dashed color-mix(in srgb, var(--motion-accent, #d7b36a) 50%, transparent);
+  border-radius: 50%;
+}
+
+.service-motion__agent-orbit i {
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--motion-bright, #f1d48f);
+  border-radius: 50%;
+  background: #102a3a;
+  box-shadow: 0 0 10px var(--motion-glow, transparent);
+}
+
+.service-motion__agent-orbit i:nth-child(2) { top: 6%; left: 76%; }
+.service-motion__agent-orbit i:nth-child(3) { top: 85%; left: 76%; }
+
+.service-motion__scene--agents .service-motion__result {
+  top: 38%;
+  right: 2%;
+  display: grid;
+  width: 32%;
+  gap: 8px;
+  padding: 10px;
+}
+
+.service-motion__result strong {
+  color: #f7f3e8;
+  font-size: clamp(7px, 1.65cqw, 10px);
+  line-height: 1.35;
+}
+
+.service-motion__scene--agents .service-motion__result .service-motion__signal { justify-self: start; }
+
+.service-motion__data-dot {
+  position: absolute;
+  top: 29%;
+  left: 27%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--motion-bright, #f1d48f);
+  box-shadow: 0 0 12px var(--motion-accent, #f1d48f);
+}
+
+.service-motion__scene--agentic .service-motion__plan {
+  position: absolute;
+  top: 17%;
+  left: 3%;
+  z-index: 2;
+  display: grid;
+  width: 43%;
+  gap: 6px;
+}
+
+.service-motion__plan > div {
+  display: grid;
+  grid-template-columns: 19px 1fr 10px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 6px;
+  background: rgb(16 42 58 / 88%);
+  color: rgb(247 243 232 / 77%);
+  font-size: clamp(5px, 1.1cqw, 7px);
+}
+
+.service-motion__plan i {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--motion-accent, #d7b36a) 18%, transparent);
+  color: var(--motion-bright, #f1d48f);
+  font-size: .8em;
+  font-style: normal;
+}
+
+.service-motion__plan b { color: #a7d7af; font-size: .9em; }
+.service-motion__plan b.service-motion__pending { color: var(--motion-bright, #e2bd73); }
+
+.service-motion__scene--agentic .service-motion__mascot {
+  top: 35%;
+  right: 14%;
+}
+
+.service-motion__agentic-loop {
+  position: absolute;
+  top: 18%;
+  right: 6%;
+  width: 37%;
+  aspect-ratio: 1;
+  border: 1px dashed color-mix(in srgb, var(--motion-accent, #8fd0ff) 56%, transparent);
+  border-radius: 50%;
+}
+
+.service-motion__agentic-loop i {
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--motion-bright, #8fd0ff);
+  box-shadow: 0 0 9px var(--motion-glow, rgb(143 208 255 / 65%));
+}
+
+.service-motion__agentic-loop i:nth-child(2) { top: -3px; left: 52%; }
+.service-motion__agentic-loop i:nth-child(3) { top: 82%; left: 90%; }
+
+.service-motion__scene--agentic .service-motion__agentic-tag {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+}
+
+.service-motion__scene--assistants .service-motion__knowledge {
+  top: 10%;
+  left: 3%;
+  width: 39%;
+  padding: 9px;
+}
+
+.service-motion__knowledge > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: rgb(247 243 232 / 78%);
+  font-size: clamp(5px, 1.05cqw, 7px);
+}
+
+.service-motion__knowledge > div i {
+  display: grid;
+  width: 22px;
+  height: 18px;
+  flex: 0 0 22px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 52%, transparent);
+  border-radius: 4px;
+  color: var(--motion-bright, #e2bd73);
+  font-size: .7em;
+  font-style: normal;
+}
+
+.service-motion__scene--assistants .service-motion__mascot--assistant {
+  top: 31%;
+  right: 7%;
+  width: 23%;
+}
+
+.service-motion__chat {
+  position: absolute;
+  z-index: 4;
+  max-width: 38%;
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 10px;
+  color: #f7f3e8;
+  font-size: clamp(6px, 1.28cqw, 8px);
+  line-height: 1.4;
+}
+
+.service-motion__chat--question {
+  top: 44%;
+  left: 10%;
+  border-bottom-left-radius: 2px;
+  background: #19394b;
+}
+
+.service-motion__chat--answer {
+  right: 29%;
+  bottom: 12%;
+  border-color: color-mix(in srgb, var(--motion-accent, #d7b36a) 42%, transparent);
+  border-bottom-right-radius: 2px;
+  background: rgb(184 134 59 / 15%);
+}
+
+.service-motion__chat-spark {
+  position: absolute;
+  top: 37%;
+  right: 25%;
+  color: var(--motion-bright, #f1d48f);
+  font-size: 16px;
+}
+
+.service-motion__scene--workflows .service-motion__mascot--workflow {
+  top: 28%;
+  left: 40%;
+  width: 19%;
+}
+
+.service-motion__app-node {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  min-width: 28%;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 6px;
+  background: #173547;
+  color: rgb(247 243 232 / 78%);
+  font-size: clamp(5px, 1.08cqw, 7px);
+}
+
+.service-motion__app-node i {
+  display: grid;
+  width: 22px;
+  height: 20px;
+  flex: 0 0 22px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 52%, transparent);
+  border-radius: 5px;
+  color: var(--motion-bright, #f1d48f);
+  font-size: .72em;
+  font-style: normal;
+}
+
+.service-motion__app-node--inbox { top: 12%; left: 3%; }
+.service-motion__app-node--crm { top: 12%; right: 3%; }
+.service-motion__app-node--team { right: 3%; bottom: 10%; }
+
+.service-motion__workflow-lines {
+  position: absolute;
+  inset: 4% 0;
+  width: 100%;
+  height: 92%;
+  overflow: visible;
+}
+
+.service-motion__workflow-lines path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--motion-accent, #d7b36a) 78%, transparent);
+  stroke-width: .8;
+  stroke-dasharray: 2 2;
+}
+
+.service-motion__workflow-lines circle {
+  fill: var(--motion-bright, #f1d48f);
+  filter: drop-shadow(0 0 4px var(--motion-accent, #f1d48f));
+}
+
+.service-motion__flow-pulse {
+  position: absolute;
+  top: 48%;
+  left: 24%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--motion-bright, #f1d48f);
+  box-shadow: 0 0 12px var(--motion-accent, #f1d48f);
+}
+
+.service-motion__scene--process .service-motion__mascot--process {
+  top: 20%;
+  left: 41%;
+  width: 18%;
+}
+
+.service-motion__process-line {
+  position: absolute;
+  top: 66%;
+  right: 11%;
+  left: 11%;
+  height: 2px;
+  background: rgb(255 255 255 / 14%);
+}
+
+.service-motion__process-line::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: var(--motion-accent, #d7b36a);
+  transform: scaleX(.35);
+  transform-origin: left center;
+}
+
+.service-motion__process-line i {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--motion-bright, #f1d48f);
+  border-radius: 50%;
+  background: #102a3a;
+}
+
+.service-motion__process-line i:nth-child(1) { left: 0; }
+.service-motion__process-line i:nth-child(2) { left: 33%; }
+.service-motion__process-line i:nth-child(3) { left: 66%; }
+.service-motion__process-line i:nth-child(4) { right: 0; }
+
+.service-motion__process-steps {
+  position: absolute;
+  top: 74%;
+  right: 4%;
+  left: 4%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+
+.service-motion__process-steps > div {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: rgb(247 243 232 / 66%);
+  font-size: clamp(5px, 1.05cqw, 7px);
+}
+
+.service-motion__process-steps i {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 70%, transparent);
+  border-radius: 50%;
+  background: #102a3a;
+  color: var(--motion-bright, #f1d48f);
+  font-size: .8em;
+  font-style: normal;
+}
+
+.service-motion__process-steps .service-motion__process-human i {
+  border-color: #8fd0ff;
+  color: #8fd0ff;
+}
+
+.service-motion__scene--process .service-motion__process-tag {
+  position: absolute;
+  top: 12%;
+  right: 4%;
+}
+
+.service-motion__scene--tasks .service-motion__document {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 39%;
+  height: 76%;
+  overflow: hidden;
+  padding: 9px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 5px;
+  background: #f8f5ef;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 20%);
+}
+
+.service-motion__document-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #6b7478;
+  font-size: clamp(4px, .87cqw, 6px);
+}
+
+.service-motion__document-head i {
+  width: 6px;
+  height: 8px;
+  border-radius: 1px;
+  background: #bc654e;
+}
+
+.service-motion__document-head b {
+  margin-left: auto;
+  color: #9c7435;
+}
+
+.service-motion__document-line {
+  display: block;
+  width: 65%;
+  height: 2px;
+  margin-top: 9px;
+  border-radius: 3px;
+  background: #c4c6c1;
+}
+
+.service-motion__document-line--wide { width: 90%; }
+
+.service-motion__document-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1px solid #d5d6d1;
+  color: #6b7478;
+  font-size: clamp(4px, .9cqw, 6px);
+}
+
+.service-motion__document-total b { color: #102a3a; }
+
+.service-motion__scan {
+  position: absolute;
+  top: 18%;
+  right: 7%;
+  left: 7%;
+  height: 20%;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #4298d7) 88%, white);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--motion-accent, #5bb1e9) 24%, transparent), transparent);
+  box-shadow: 0 0 12px var(--motion-glow, rgb(91 177 233 / 30%));
+}
+
+.service-motion__scene--tasks .service-motion__mascot--tasks {
+  top: 25%;
+  left: 38%;
+  width: 19%;
+}
+
+.service-motion__scene--tasks .service-motion__extracted {
+  top: 32%;
+  right: 3%;
+  display: grid;
+  width: 34%;
+  gap: 7px;
+  padding: 9px;
+}
+
+.service-motion__extracted > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(247 243 232 / 77%);
+  font-size: clamp(5px, 1.03cqw, 7px);
+}
+
+.service-motion__extracted > div i {
+  display: grid;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(132 190 145 / 18%);
+  color: #b8dfbe;
+  font-size: .75em;
+  font-style: normal;
+}
+
+.service-motion__scene--systems .service-motion__dashboard {
+  top: 13%;
+  left: 3%;
+  width: 65%;
+  padding: 10px;
+}
+
+.service-motion__dashboard-head {
+  display: flex;
+  justify-content: space-between;
+  color: rgb(247 243 232 / 64%);
+  font-size: clamp(5px, 1cqw, 7px);
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.service-motion__dashboard-head i {
+  color: #d7b36a;
+  font-size: 1.1em;
+  font-style: normal;
+}
+
+.service-motion__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.service-motion__metrics > div {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 5px;
+}
+
+.service-motion__metrics span {
+  color: rgb(247 243 232 / 52%);
+  font-size: clamp(4px, .75cqw, 5px);
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.service-motion__metrics b {
+  color: #f5e5bb;
+  font-size: clamp(9px, 2.2cqw, 14px);
+}
+
+.service-motion__chart {
+  position: relative;
+  display: flex;
+  height: 38px;
+  align-items: end;
+  justify-content: space-around;
+  margin-top: 8px;
+  padding: 0 5px;
+  border-bottom: 1px solid rgb(255 255 255 / 13%);
+}
+
+.service-motion__chart i {
+  width: 8%;
+  height: 25%;
+  border-radius: 2px 2px 0 0;
+  background: rgb(143 208 255 / 45%);
+}
+
+.service-motion__chart i:nth-child(2) { height: 48%; }
+.service-motion__chart i:nth-child(3) { height: 37%; }
+.service-motion__chart i:nth-child(4) { height: 70%; }
+.service-motion__chart i:nth-child(5) { height: 88%; background: color-mix(in srgb, var(--motion-accent, #d7b36a) 76%, transparent); }
+
+.service-motion__chart b {
+  position: absolute;
+  top: 14%;
+  right: 6%;
+  left: 6%;
+  height: 55%;
+  border-top: 1px dashed color-mix(in srgb, var(--motion-accent, #d7b36a) 85%, transparent);
+}
+
+.service-motion__dashboard-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: rgb(247 243 232 / 57%);
+  font-size: clamp(4px, .82cqw, 6px);
+}
+
+.service-motion__dashboard-foot i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--motion-accent, #84be91);
+}
+
+.service-motion__scene--systems .service-motion__mascot--systems {
+  top: 39%;
+  right: 3%;
+  width: 19%;
+}
+
+.service-motion__system-tag {
+  position: absolute;
+  right: 4%;
+  bottom: 9%;
+  color: var(--motion-bright, #e2bd73);
+  font-size: clamp(5px, 1.04cqw, 7px);
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.service-motion__scene--platforms .service-motion__portal {
+  position: absolute;
+  top: 12%;
+  left: 5%;
+  width: 70%;
+  height: 75%;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 7px;
+  background: #f8f5ef;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 19%);
+}
+
+.service-motion__portal-head {
+  display: flex;
+  height: 18%;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  border-bottom: 1px solid #d8d9d4;
+  color: #637078;
+}
+
+.service-motion__portal-head i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c89c50;
+}
+
+.service-motion__portal-head span {
+  margin-left: 5px;
+  font-size: clamp(4px, .8cqw, 6px);
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.service-motion__portal-side {
+  position: absolute;
+  top: 18%;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: 15%;
+  align-content: start;
+  gap: 8px;
+  padding: 8px 6px;
+  border-right: 1px solid #e0e0db;
+  background: #f0eee7;
+}
+
+.service-motion__portal-side i {
+  height: 3px;
+  border-radius: 5px;
+  background: #bfc2bd;
+}
+
+.service-motion__portal-side i:first-child { background: #b8863b; }
+
+.service-motion__portal-content {
+  position: absolute;
+  top: 31%;
+  left: 21%;
+  display: grid;
+  width: 72%;
+  gap: 6px;
+}
+
+.service-motion__portal-content > span {
+  color: var(--motion-accent, #a8782f);
+  font-size: clamp(4px, .85cqw, 6px);
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.service-motion__portal-content > b {
+  color: #102a3a;
+  font-size: clamp(7px, 1.55cqw, 10px);
+}
+
+.service-motion__portal-content > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.service-motion__portal-content > div i {
+  height: 23px;
+  border: 1px solid #dcddd7;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #fffdfa, #efede6);
+}
+
+.service-motion__portal-content .service-motion__signal {
+  justify-self: start;
+  border-color: color-mix(in srgb, var(--motion-accent, #b8863b) 55%, transparent);
+  color: var(--motion-accent, #946a2d);
+}
+
+.service-motion__scene--platforms .service-motion__mascot--platforms {
+  right: 2%;
+  bottom: 10%;
+  width: 19%;
+}
+
+.service-motion__platform-glow {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  width: 25%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(143 208 255 / 54%);
+  border-radius: 50%;
+}
+
+.service-motion__scene--apps .service-motion__app-prompt {
+  position: absolute;
+  top: 14%;
+  left: 4%;
+  z-index: 4;
+  display: grid;
+  width: 53%;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 7px;
+  background: #173547;
+  color: #f7f3e8;
+  font-size: clamp(5px, 1.14cqw, 7px);
+}
+
+.service-motion__app-prompt > i {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  color: var(--motion-bright, #f1d48f);
+  font-style: normal;
+}
+
+.service-motion__scene--apps .service-motion__app-phone {
+  position: absolute;
+  top: 22%;
+  right: 8%;
+  display: flex;
+  width: 25%;
+  height: 70%;
+  flex-direction: column;
+  align-items: start;
+  gap: 7px;
+  padding: 11px 8px 7px;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-radius: 13px;
+  background: #f8f5ef;
+  box-shadow: 0 12px 22px rgb(0 0 0 / 22%);
+}
+
+.service-motion__phone-speaker {
+  position: absolute;
+  top: 4px;
+  left: 42%;
+  width: 16%;
+  height: 2px;
+  border-radius: 4px;
+  background: #8d9291;
+}
+
+.service-motion__app-phone > span {
+  margin-top: 7px;
+  color: var(--motion-accent, #a8782f);
+  font-size: clamp(4px, .8cqw, 6px);
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.service-motion__app-phone > b {
+  color: #102a3a;
+  font-size: clamp(6px, 1.18cqw, 8px);
+}
+
+.service-motion__app-phone > i {
+  width: 90%;
+  height: 4px;
+  border-radius: 5px;
+  background: #d8d9d4;
+}
+
+.service-motion__app-phone > i:nth-of-type(2) { width: 65%; }
+.service-motion__app-phone > i:nth-of-type(3) { width: 78%; }
+
+.service-motion__app-phone > div {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  margin-top: auto;
+  padding: 6px;
+  border: 1px solid #e2d5bb;
+  border-radius: 5px;
+  background: #f3ead9;
+}
+
+.service-motion__app-phone > div strong {
+  color: #946a2d;
+  font-size: clamp(8px, 1.8cqw, 12px);
+}
+
+.service-motion__app-phone > div small {
+  color: #6c7475;
+  font-size: clamp(4px, .78cqw, 5px);
+}
+
+.service-motion__scene--apps .service-motion__mascot--apps {
+  top: 48%;
+  left: 35%;
+  width: 18%;
+}
+
+.service-motion__app-answer {
+  position: absolute;
+  bottom: 9%;
+  left: 4%;
+  z-index: 6;
+  display: flex;
+  max-width: 60%;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--motion-accent, #d7b36a) 47%, transparent);
+  border-radius: 7px;
+  background: #173547;
+  color: #f7f3e8;
+  font-size: clamp(5px, 1.05cqw, 7px);
+}
+
+.service-motion__app-answer i {
+  color: var(--motion-bright, #f1d48f);
+  font-style: normal;
+}
+
+@keyframes service-mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes service-agent-leap {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  24% { transform: translate(-5px, -2px) rotate(-5deg); }
+  42% { transform: translate(5px, -13px) rotate(4deg) scale(1.03); }
+  56% { transform: translate(3px, 0) scale(.93, 1.08); }
+  68% { transform: translate(0, -3px); }
+}
+
+@keyframes service-agentic-think {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-3px) rotate(-7deg); }
+  55% { transform: translateY(-7px) rotate(5deg); }
+  76% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes service-assistant-wave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-4px) rotate(-3deg); }
+  50% { transform: translateY(-2px) rotate(3deg); }
+  75% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes service-workflow-travel {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(5px, -5px); }
+  66% { transform: translate(8px, 2px); }
+}
+
+@keyframes service-automation-bounce {
+  0%, 16%, 40%, 100% { transform: translateY(0) scale(1, 1); }
+  26% { transform: translateY(-9px) scale(.96, 1.05); }
+  32% { transform: translateY(0) scale(1.08, .9); }
+}
+
+@keyframes service-task-scan {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-5px) rotate(-5deg); }
+  65% { transform: translateY(-1px) rotate(4deg); }
+}
+
+@keyframes service-system-scan {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-5px) rotate(4deg); }
+  60% { transform: translateY(-2px) rotate(-4deg); }
+}
+
+@keyframes service-platform-build {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  36% { transform: translateY(-11px) rotate(-7deg) scale(1.04); }
+  58% { transform: translateY(-3px) rotate(5deg) scale(.98); }
+}
+
+@keyframes service-app-launch {
+  0%, 100% { transform: translateY(0) scale(1); }
+  36% { transform: translateY(-13px) scale(1.08); }
+  52% { transform: translateY(0) scale(.9, 1.12); }
+  64% { transform: translateY(-3px) scale(1.02, .98); }
+}
+
+@keyframes service-wave-arm {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(-58deg); }
+}
+
+@keyframes service-approve-arm {
+  from { transform: rotate(12deg); }
+  to { transform: rotate(56deg); }
+}
+
+@keyframes service-request-in {
+  0%, 18% { opacity: .48; transform: translate(-7px, 4px); }
+  38%, 82% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: .6; transform: translate(3px, -2px); }
+}
+
+@keyframes service-result-in {
+  0%, 20% { opacity: .35; transform: translate(8px, 4px) scale(.96); }
+  42%, 84% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: .65; transform: translate(-2px, -2px) scale(1); }
+}
+
+@keyframes service-plan-step {
+  0%, 100% { border-color: rgb(255 255 255 / 12%); }
+  50% { border-color: var(--motion-accent); box-shadow: 0 0 13px var(--motion-glow); }
+}
+
+@keyframes service-chat-arrive {
+  0%, 14% { opacity: .3; transform: translateY(5px) scale(.96); }
+  34%, 84% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: .7; transform: translateY(-2px) scale(1); }
+}
+
+@keyframes service-node-pop {
+  0%, 100% { box-shadow: 0 0 0 transparent; }
+  45% { box-shadow: 0 0 18px var(--motion-glow); }
+}
+
+@keyframes service-human-check {
+  0%, 20% { transform: scale(.85); box-shadow: 0 0 0 transparent; }
+  55%, 100% { transform: scale(1.12); box-shadow: 0 0 12px var(--motion-glow); }
+}
+
+@keyframes service-extract {
+  0%, 18% { opacity: .45; transform: translateX(5px); }
+  45%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes service-metric-glow {
+  0%, 100% { border-color: rgb(255 255 255 / 10%); }
+  50% { border-color: var(--motion-accent); box-shadow: 0 0 13px var(--motion-glow); }
+}
+
+@keyframes service-document-hover {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes service-dashboard-tilt {
+  0%, 100% { transform: perspective(500px) rotateY(0); }
+  50% { transform: perspective(500px) rotateY(-3deg) translateY(-2px); }
+}
+
+@keyframes service-portal-reveal {
+  0%, 12%, 100% { transform: translateY(4px) scale(.98); }
+  45%, 82% { transform: translateY(0) scale(1); }
+}
+
+@keyframes service-phone-lift {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes service-prompt-in {
+  0%, 18% { transform: translateX(-6px); opacity: .55; }
+  42%, 88% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(2px); opacity: .7; }
+}
+
+@keyframes service-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes service-flow-dash {
+  to { stroke-dashoffset: -16; }
+}
+
+@keyframes service-flow-pulse {
+  0%, 100% { transform: translate(0, 0); opacity: .25; }
+  50% { transform: translate(105px, 64px); opacity: 1; }
+}
+
+@keyframes service-process-progress {
+  0%, 10% { transform: scaleX(.05); }
+  75%, 100% { transform: scaleX(1); }
+}
+
+@keyframes service-scan {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(100%); }
+}
+
+@keyframes service-chart-draw {
+  0%, 15% { transform: scaleX(.1); opacity: .3; }
+  65%, 100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes service-glow {
+  0%, 100% { transform: scale(.75); opacity: .3; }
+  50% { transform: scale(1.12); opacity: .9; }
+}
+
+@keyframes service-answer-in {
+  0%, 12% { transform: translateY(5px); opacity: .35; }
+  35%, 84% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-3px); opacity: .55; }
+}
+
+@media (max-width: 900px) {
+  .service-motion {
+    padding: 4%;
+    min-height: 300px;
+  }
+
+  .service-motion__mascot {
+    min-width: 48px;
+  }
+}
+
+@media (max-width: 700px) {
+  .service-motion {
+    min-height: 260px;
+    aspect-ratio: 1.2;
+  }
+
+  .service-motion__mascot {
+    min-width: 52px;
+  }
+
+  .service-motion__scene--agentic .service-motion__plan {
+    width: 48%;
+  }
+
+  .service-motion__scene--agentic .service-motion__mascot {
+    right: 9%;
+  }
+
+  .service-motion__agentic-loop {
+    right: 2%;
+    width: 41%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-motion *,
+  .service-motion *::before,
+  .service-motion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

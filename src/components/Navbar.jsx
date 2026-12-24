@@ -1,9 +1,20 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { createPortal } from 'react-dom'
-import { industryList, navItems, serviceData, solutionData } from '../data/siteData'
+import { navItems, serviceData, solutionData } from '../data/siteData'
 import logoImg from '../assets/agency_logo.png'
 import { AgencyName } from './AgencyName'
+
+const industryAnchors = {
+  'Healthcare & Clinics': 'healthcare-clinics',
+  'E-commerce & Retail': 'ecommerce-retail',
+  'Real Estate': 'real-estate',
+  'Education & E-Learning': 'education-elearning',
+  'Professional Services': 'professional-services',
+  'Manufacturing & Logistics': 'manufacturing-logistics',
+  'Hospitality & Travel': 'hospitality-travel',
+  'Startups & Small Businesses': 'startups-small-businesses',
+}
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -14,12 +25,13 @@ export function Navbar() {
   const mobileGroups = {
     Services: serviceData.slice(0, 5).map((item) => item.title),
     Solutions: solutionData.slice(0, 5),
-    Industries: industryList.slice(0, 5).map((item) => item.name),
+    Industries: Object.keys(industryAnchors),
   }
 
   const createSubmenuPath = (label, item) => {
     const slug = item.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-    return `/${label.toLowerCase()}#${slug}`
+    const anchor = label === 'Industries' ? industryAnchors[item] : slug
+    return `/${label.toLowerCase()}#${anchor}`
   }
 
   const toggleMobileGroup = (label) => {

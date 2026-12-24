@@ -665,6 +665,24 @@ const styles = `
       aspect-ratio: 4 / 3;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services-motion-graphic *,
+    .services-motion-graphic *::before,
+    .services-motion-graphic *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .services-motion-graphic .a,
+    .services-motion-graphic .panel,
+    .services-motion-graphic .logo,
+    .services-motion-graphic .rail,
+    .services-motion-graphic .card,
+    .services-motion-graphic .pill {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 `
 
 export function ServicesMotionGraphic() {
@@ -677,6 +695,12 @@ export function ServicesMotionGraphic() {
     const stage = wrapper.querySelector('#st')
     const graphic = wrapper.querySelector('.services-motion-graphic')
     if (!stage || !graphic) return undefined
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) {
+      stage.classList.add('go')
+      return undefined
+    }
 
     const M = (c1, c2, e, i) => `
       <svg viewBox="0 0 100 120">
@@ -795,7 +819,12 @@ export function ServicesMotionGraphic() {
     const observer = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting
       graphic.classList.toggle('is-offscreen', !isVisible)
-      if (isVisible && !timer) play()
+      if (isVisible) {
+        if (!timer) play()
+      } else {
+        clearTimeout(timer)
+        timer = null
+      }
     }, {
       rootMargin: '120px 0px',
       threshold: 0,

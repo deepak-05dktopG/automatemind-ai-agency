@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react'
 import './HowItWorksMotionGraphic.css'
 
 const steps = [
-  { number: '01', title: 'Tell Us', text: 'You share what feels slow, repetitive, or harder than it should be.', x: 44, y: 159 },
-  { number: '02', title: 'Understand', text: 'We learn how your team works today and where the friction begins.', x: 229, y: 66 },
-  { number: '03', title: 'Find the Opportunity', text: 'Together, we choose the change that can make the biggest difference.', x: 414, y: 159 },
-  { number: '04', title: 'Build & Connect', text: 'We shape the solution around your people, process, and existing tools.', x: 599, y: 66 },
-  { number: '05', title: 'Launch & Improve', text: 'You put it to work, and we keep refining what makes your business stronger.', x: 784, y: 159 },
+  { number: '01', title: 'Tell Us', text: 'You share what feels slow, repetitive, or harder than it should be.', x: 44, y: 159, icon: 'message' },
+  { number: '02', title: 'Understand', text: 'We learn how your team works today and where the friction begins.', x: 229, y: 66, icon: 'search' },
+  { number: '03', title: 'Find the Opportunity', text: 'Together, we choose the change that can make the biggest difference.', x: 414, y: 159, icon: 'spark' },
+  { number: '04', title: 'Build & Connect', text: 'We shape the solution around your people, process, and existing tools.', x: 599, y: 66, icon: 'connect' },
+  { number: '05', title: 'Launch & Improve', text: 'You put it to work, and we keep refining what makes your business stronger.', x: 784, y: 159, icon: 'launch' },
 ]
 
-const pathData = 'M70 158 C110 126 150 106 210 106 S330 172 400 172 S520 87 585 87 S700 172 770 172 S860 120 920 100'
+const pathData = 'M44 159 C105 159 154 66 229 66 S344 159 414 159 S529 66 599 66 S714 159 784 159 C840 159 881 111 920 100'
 const fragments = [
   '<i class="bub"><b></b><b></b><b></b></i><i class="sig"></i>',
   '<i class="gl"></i>' + [
@@ -104,7 +104,7 @@ export function HowItWorksMotionGraphic() {
       })
       const path = isDesktop
         ? pathData
-        : `M${width / 2} ${dots[0].y} V${dots[4].y + 70}`
+        : `M${dots[0].x} ${dots[0].y} V${dots[4].y}`
 
       ;[basePath, overlay, maskPath].forEach((element) => element.setAttribute('d', path))
       const dashArray = isDesktop ? '6 7' : '5 7'
@@ -166,6 +166,9 @@ export function HowItWorksMotionGraphic() {
 
     const animateMascot = (keyframes, duration, destination, easing = 'cubic-bezier(.4,0,.3,1)') => {
       const animation = mascot.animate(keyframes, { duration, easing, fill: 'forwards' })
+      if (!isVisible) {
+        animation.pause()
+      }
       animation.finished.then(() => {
         setMascotPosition(destination)
         animation.cancel()
@@ -218,13 +221,13 @@ export function HowItWorksMotionGraphic() {
       clock = 0
       drawPathProgress()
       hasStarted = false
-      replayTimer = window.setTimeout(begin, 700)
+      replayTimer = window.setTimeout(() => {
+        if (isVisible) begin()
+      }, 700)
     }
 
     const loop = (time) => {
       if (!isVisible) {
-        lastFrame = time
-        frameId = window.requestAnimationFrame(loop)
         return
       }
 
@@ -262,7 +265,9 @@ export function HowItWorksMotionGraphic() {
         drawPathProgress()
         return
       }
+      if (!isVisible) return
       lastFrame = performance.now()
+      window.cancelAnimationFrame(frameId)
       frameId = window.requestAnimationFrame(loop)
     }
 
@@ -283,6 +288,17 @@ export function HowItWorksMotionGraphic() {
           if (isVisible) animation.play()
           else animation.pause()
         })
+        if (isVisible) {
+          if (!hasStarted) {
+            begin()
+          } else if (!hasFinished && !reducedMotion) {
+            lastFrame = performance.now()
+            window.cancelAnimationFrame(frameId)
+            frameId = window.requestAnimationFrame(loop)
+          }
+        } else {
+          window.cancelAnimationFrame(frameId)
+        }
       })
     const resizeObserver = typeof ResizeObserver === 'undefined'
       ? null
@@ -336,7 +352,15 @@ export function HowItWorksMotionGraphic() {
         <ol className="steps">
           {steps.map((step) => (
             <li className="step" key={step.number} style={{ '--x': step.x, '--y': step.y }}>
-              <i className="dot" aria-hidden="true" />
+              <i className="dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  {step.icon === 'message' && <><path d="M5 6.5h14v9H11l-4.5 3v-3H5z" /><path d="M8 10h8M8 12.8h5" /></>}
+                  {step.icon === 'search' && <><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4 4M8.5 10.5h4" /></>}
+                  {step.icon === 'spark' && <><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z" /><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" /></>}
+                  {step.icon === 'connect' && <><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="m8.2 10.9 7.5-3.8M8.2 13.1l7.5 3.8" /></>}
+                  {step.icon === 'launch' && <><path d="M14 4c2.2-.6 4.1-.5 6 0 .5 1.9.6 3.8 0 6l-7.5 7.5-6-6z" /><path d="m9 15-3 1-2 4 4-2 1-3ZM14 8h.01" /><path d="m16 12 3 3" /></>}
+                </svg>
+              </i>
               <div className="tx">
                 <span className="num">{step.number}</span>
                 <h3>{step.title}</h3>

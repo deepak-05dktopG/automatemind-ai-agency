@@ -59,19 +59,19 @@ export function HomeProblemsSection() {
         </div>
         <div className="problem-section__intro">
           <h2>
-            Your Business Shouldn’t Be Held Back by Its Processes.
+            Your Business Shouldn’t Be Held Back by Its <span className="problem-section__highlight">Processes</span>.
           </h2>
         </div>
 
         <div className="problem-section__description">
-          <p>As your business grows, so does the work behind it. Repetitive tasks, slow handoffs, scattered information, and manual follow-ups can quietly consume time and create unnecessary complexity.</p>
+          <p>As your business grows, so does the work behind it. Repetitive tasks, slow handoffs, scattered information, and manual follow-ups can quietly consume time and create unnecessary <span className="problem-section__highlight">complexity</span>.</p>
         </div>
 
         <div className="problem-section__bottom">
           <ProblemMotionGraphic />
 
           <div className="problem-section__closing">
-            <h3>More work shouldn’t mean more complexity.</h3>
+            <h3>More work shouldn’t mean more <span className="problem-section__highlight">complexity</span>.</h3>
             <p>Automate the repetitive. Simplify the complex. Give your team more time to focus on what matters.</p>
             <PrimaryButton to="/solutions">Explore Our Solutions</PrimaryButton>
           </div>
@@ -90,7 +90,7 @@ export function HomeSolutionsSection() {
             <HomeAvatarGuide side="left" animation="searching">
               <span className="eyebrow">SOLUTIONS</span>
             </HomeAvatarGuide>
-            <h2>Make the hard parts of work feel simple.</h2>
+            <h2>Make the hard parts of work feel <em>simple.</em></h2>
           </div>
           <p>You do not need to understand the technology. You only need to know where work feels harder than it should.</p>
         </div>
@@ -116,7 +116,7 @@ export function HomeHowWeWorkPreviewSection() {
           <HomeAvatarGuide side="right" animation="thinking">
             <span className="eyebrow">HOW IT WORKS</span>
           </HomeAvatarGuide>
-          <h2>You Bring the Problem. We Build the Solution.</h2>
+          <h2>You Bring the Problem. <em>We Build the Solution.</em></h2>
         </div>
 
         <HowItWorksMotionGraphic />
@@ -144,7 +144,7 @@ export function HomeIndustriesPreviewSection() {
           <HomeAvatarGuide side="right" animation="curious">
             <span className="eyebrow">INDUSTRIES</span>
           </HomeAvatarGuide>
-          <h2>Every industry has its own kind of busy.</h2>
+          <h2>Every industry has its own kind of <em>busy.</em></h2>
           <p>We start with the work that matters in your world, then shape practical systems around the way your team already operates.</p>
         </div>
 
@@ -187,7 +187,7 @@ export function HomeOutcomesSection() {
             <HomeAvatarGuide side="left" animation="proud">
               <span className="eyebrow">BUSINESS OUTCOMES</span>
             </HomeAvatarGuide>
-            <h2>What Changes When Your Business Works Smarter.</h2>
+            <h2>What Changes When Your Business Works <em>Smarter.</em></h2>
           </div>
           <p>Automation isn't the outcome.<br />A better-running business is.</p>
         </div>
@@ -216,7 +216,7 @@ export function HomeFinalCtaSection() {
           <HomeAvatarGuide side="right" animation="excited">
             <span className="eyebrow">THE NEXT STEP</span>
           </HomeAvatarGuide>
-          <h2>Ready to Automate What Slows You Down?</h2>
+          <h2>Ready to <em>Automate</em> What Slows You Down?</h2>
           <p>Tell us where work feels heavier than it should. We will help you find the first practical change that makes a real difference.</p>
         </div>
         <div className="homepage-final-cta__action">

@@ -1,15 +1,13 @@
 import {
   AboutHeroSection,
-  AboutWhySection,
-  AboutPrinciplesSection,
+  AboutPointOfViewSection,
 } from '../components/sections/AboutSections'
 
 export function AboutPage() {
   return (
-    <>
+    <div className="about-page">
       <AboutHeroSection />
-      <AboutWhySection />
-      <AboutPrinciplesSection />
-    </>
+      <AboutPointOfViewSection />
+    </div>
   )
 }

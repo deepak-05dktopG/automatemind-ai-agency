@@ -57,10 +57,10 @@
   width: 11cqw;
   min-height: 6cqw;
   padding: 1cqw;
-  border: 1px solid #ffffff18;
-  border-radius: 1cqw;
-
-  box-shadow: 0 1cqw 2cqw #000a;
+  border: 1px solid rgb(184 134 59 / 30%);
+  border-radius: 1.1cqw;
+  background: linear-gradient(145deg, rgb(248 245 239 / 96%), rgb(255 253 249 / 92%));
+  box-shadow: 0 .5cqw 1.4cqw rgb(16 42 58 / 13%), inset 0 1px 0 rgb(255 255 255 / 90%);
 }
 
 .problem-motion__mini-card-motion {
@@ -178,11 +178,11 @@
 .problem-motion__node-card {
   position: relative;
   isolation: isolate;
-  padding: 1.1cqw 1.4cqw 1.2cqw;
-  border: 1px solid #ffffff1c;
-  border-radius: 1.2cqw;
-
-  box-shadow: 0 1.2cqw 2.5cqw #000b;
+  padding: 1.25cqw 1.5cqw 1.35cqw;
+  border: 1px solid rgb(184 134 59 / 38%);
+  border-radius: 1.4cqw;
+  background: linear-gradient(145deg, rgb(248 245 239 / 97%), rgb(255 253 249 / 94%));
+  box-shadow: 0 .8cqw 2cqw rgb(16 42 58 / 13%), inset 0 1px 0 rgb(255 255 255 / 90%);
   transform: rotate(0deg);
   animation: problem-motion-node-jitter var(--node-jitter) steps(1) calc(var(--node-delay) + 1s) infinite;
 }
@@ -191,9 +191,9 @@
   position: absolute;
   inset: -1cqw;
   z-index: -1;
-  border: 1px solid #d8453b;
+  border: 1px solid rgb(184 134 59 / 48%);
   border-radius: inherit;
-  box-shadow: 0 0 2cqw #d8453b66;
+  box-shadow: 0 0 1.5cqw rgb(184 134 59 / 24%);
   content: '';
   opacity: 0;
   pointer-events: none;

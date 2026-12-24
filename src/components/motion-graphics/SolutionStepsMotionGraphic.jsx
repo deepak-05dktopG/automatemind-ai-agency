@@ -37,8 +37,8 @@ function Robot({ variant }) {
             </>
           ) : variant === 'flow' ? (
             <>
-              <stop offset="0" stopColor="#f4e27a" />
-              <stop offset="1" stopColor="#9fb52a" />
+              <stop offset="0" stopColor="#F3A74E" />
+              <stop offset="1" stopColor="#B8863B" />
             </>
           ) : (
             <>
@@ -156,6 +156,14 @@ export function SolutionStepsMotionGraphic() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         entry.target.classList.toggle('is-visible', entry.isIntersecting)
+        const svgs = entry.target.querySelectorAll('svg')
+        svgs.forEach((svg) => {
+          if (entry.isIntersecting) {
+            try { svg.unpauseAnimations?.() } catch {}
+          } else {
+            try { svg.pauseAnimations?.() } catch {}
+          }
+        })
       })
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 })
 

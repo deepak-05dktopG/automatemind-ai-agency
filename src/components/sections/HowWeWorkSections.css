@@ -1,0 +1,643 @@
+#root .site-shell .how-we-work-page {
+  --how-work-ink: #202124;
+  --how-work-muted: #62666a;
+  --how-work-paper: #f8f5ef;
+  --how-work-white: #fffdfa;
+  --how-work-navy: #102a3a;
+  --how-work-gold: #b8863b;
+  --how-work-line: rgb(32 33 36 / 13%);
+  color: var(--how-work-ink);
+}
+
+#root .site-shell .how-we-work-page .how-work-hero {
+  padding: 116px 0 46px;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, .82fr);
+  gap: clamp(38px, 6vw, 88px);
+  align-items: center;
+  min-height: 570px;
+  padding: clamp(38px, 6vw, 78px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(184 134 59 / 22%), transparent 37%),
+    linear-gradient(130deg, #102a3a 0%, #0c202c 62%, #18394a 100%);
+  box-shadow: 0 28px 70px rgb(16 42 58 / 13%);
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero .eyebrow {
+  color: #e5bf75;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero h1 {
+  max-width: 720px;
+  margin: 22px 0 24px;
+  color: #fffdfa;
+  font-size: clamp(3.5rem, 6.5vw, 6.8rem);
+  line-height: .91;
+  letter-spacing: -.075em;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero h1 em,
+#root .site-shell .how-we-work-page .how-work-process__intro h2 em,
+#root .site-shell .how-we-work-page .how-work-approach__heading h2 em,
+#root .site-shell .how-we-work-page .how-work-principles__heading h2 em,
+#root .site-shell .how-we-work-page .how-work-final h2 em {
+  color: #d7b36a;
+  font-style: normal;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__copy > p {
+  max-width: 560px;
+  color: rgb(255 253 250 / 77%);
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  line-height: 1.75;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__actions .primary-button {
+  border-color: #d7b36a;
+  background: #d7b36a;
+  color: #102a3a;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__actions .secondary-button {
+  border-color: rgb(255 253 250 / 33%);
+  color: #fffdfa;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  color: rgb(255 253 250 / 61%);
+  font-size: .63rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__note span:nth-child(2) {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d7b36a;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual {
+  position: relative;
+  z-index: 1;
+  padding: 23px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  background: rgb(255 253 250 / 95%);
+  box-shadow: 0 24px 62px rgb(0 0 0 / 19%);
+  transform: rotate(1deg);
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual-head,
+#root .site-shell .how-we-work-page .how-work-hero__visual-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual-label,
+#root .site-shell .how-we-work-page .how-work-flow__card > div > span {
+  color: #77736d;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #43735a;
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #69a27e;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow {
+  margin: 25px 0 21px;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 75px;
+  padding: 14px;
+  border: 1px solid rgb(16 42 58 / 10%);
+  background: #fff;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow__card--highlight {
+  border-color: rgb(184 134 59 / 45%);
+  background: #f8f2e7;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgb(184 134 59 / 42%);
+  border-radius: 50%;
+  color: #946a2d;
+  font-size: .62rem;
+  font-weight: 800;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow__card > div {
+  display: grid;
+  gap: 5px;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow__card > div > strong {
+  color: #202124;
+  font-size: .87rem;
+  line-height: 1.35;
+}
+
+#root .site-shell .how-we-work-page .how-work-flow__connector {
+  height: 20px;
+  margin-left: 32px;
+  border-left: 1px dashed rgb(184 134 59 / 65%);
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual-foot {
+  padding-top: 14px;
+  border-top: 1px solid rgb(32 33 36 / 10%);
+  color: #6d6c68;
+  font-size: .69rem;
+}
+
+#root .site-shell .how-we-work-page .how-work-hero__visual-foot span:last-child {
+  color: #a97a35;
+  font-size: 1rem;
+}
+
+#root .site-shell .how-we-work-page .how-work-approach {
+  padding: 90px 0 100px;
+}
+
+#root .site-shell .how-we-work-page .how-work-approach__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, .8fr);
+  gap: clamp(40px, 9vw, 130px);
+  align-items: end;
+}
+
+#root .site-shell .how-we-work-page .how-work-approach__heading h2,
+#root .site-shell .how-we-work-page .how-work-process__intro h2,
+#root .site-shell .how-we-work-page .how-work-principles__heading h2 {
+  margin-top: 18px;
+  color: var(--how-work-ink);
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+#root .site-shell .how-we-work-page .how-work-approach__heading h2 em,
+#root .site-shell .how-we-work-page .how-work-principles__heading h2 em {
+  color: var(--how-work-gold);
+}
+
+#root .site-shell .how-we-work-page .how-work-approach__copy > p {
+  max-width: 590px;
+  color: var(--how-work-muted);
+  font-size: 1.03rem;
+}
+
+#root .site-shell .how-we-work-page .how-work-approach__priorities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+#root .site-shell .how-we-work-page .how-work-approach__priorities span {
+  padding: 9px 13px;
+  border: 1px solid rgb(184 134 59 / 27%);
+  color: #785b30;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+#root .site-shell .how-we-work-page .how-work-process {
+  position: relative;
+  isolation: isolate;
+  padding: 92px 0 108px;
+  scroll-margin-top: 96px;
+}
+
+#root .site-shell .how-we-work-page .how-work-process::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background: #f0e9dd;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .56fr);
+  gap: 50px;
+  align-items: end;
+  margin-bottom: 54px;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__intro h2 {
+  max-width: 760px;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__intro h2 em {
+  color: var(--how-work-gold);
+}
+
+#root .site-shell .how-we-work-page .how-work-process__intro > p {
+  padding-bottom: 5px;
+  color: var(--how-work-muted);
+}
+
+#root .site-shell .how-we-work-page .how-work-process__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+  gap: clamp(35px, 7vw, 92px);
+  align-items: start;
+}
+
+#root .site-shell .how-we-work-page .how-work-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#root .site-shell .how-we-work-page .how-work-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 21px;
+  padding: 0 0 34px;
+}
+
+#root .site-shell .how-we-work-page .how-work-stage:not(:last-child)::before {
+  position: absolute;
+  top: 53px;
+  bottom: 0;
+  left: 21px;
+  width: 1px;
+  content: '';
+  background: rgb(184 134 59 / 37%);
+}
+
+#root .site-shell .how-we-work-page .how-work-stage__number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgb(184 134 59 / 45%);
+  border-radius: 50%;
+  background: #f0e9dd;
+  color: #946a2d;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+#root .site-shell .how-we-work-page .how-work-stage__content {
+  padding: 3px 0 0;
+}
+
+#root .site-shell .how-we-work-page .how-work-stage h3 {
+  margin-bottom: 9px;
+  color: var(--how-work-ink);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  letter-spacing: -.04em;
+}
+
+#root .site-shell .how-we-work-page .how-work-stage p {
+  max-width: 700px;
+  color: var(--how-work-muted);
+  font-size: .96rem;
+  line-height: 1.7;
+}
+
+#root .site-shell .how-we-work-page .how-work-stage__client {
+  display: block;
+  margin-top: 11px;
+  color: #785b30;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__aside {
+  position: sticky;
+  top: 110px;
+  padding: 30px;
+  background: var(--how-work-navy);
+  box-shadow: 0 18px 38px rgb(16 42 58 / 12%);
+}
+
+#root .site-shell .how-we-work-page .how-work-process__aside-kicker,
+#root .site-shell .how-we-work-page .how-work-process__aside-foot {
+  color: #e1bc72;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__aside h3 {
+  margin: 18px 0 13px;
+  color: #fffdfa;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__aside p {
+  color: rgb(255 253 250 / 75%);
+  font-size: .94rem;
+  line-height: 1.75;
+}
+
+#root .site-shell .how-we-work-page .how-work-process__aside-rule {
+  height: 1px;
+  margin: 25px 0 17px;
+  background: rgb(255 253 250 / 20%);
+}
+
+#root .site-shell .how-we-work-page .how-work-process__aside-foot {
+  color: rgb(255 253 250 / 65%);
+  font-size: .55rem;
+}
+
+#root .site-shell .how-we-work-page .how-work-principles {
+  padding: 100px 0;
+}
+
+#root .site-shell .how-we-work-page .how-work-principles__heading {
+  max-width: 780px;
+  margin-bottom: 42px;
+}
+
+#root .site-shell .how-we-work-page .how-work-principles__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--how-work-line);
+  border-bottom: 1px solid var(--how-work-line);
+}
+
+#root .site-shell .how-we-work-page .how-work-principle {
+  min-height: 210px;
+  padding: 26px 30px 28px 0;
+}
+
+#root .site-shell .how-we-work-page .how-work-principle + .how-work-principle {
+  padding-left: 30px;
+  border-left: 1px solid var(--how-work-line);
+}
+
+#root .site-shell .how-we-work-page .how-work-principle__number {
+  color: var(--how-work-gold);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+#root .site-shell .how-we-work-page .how-work-principle h3 {
+  margin: 18px 0 10px;
+  color: var(--how-work-ink);
+  font-size: 1.4rem;
+  letter-spacing: -.04em;
+}
+
+#root .site-shell .how-we-work-page .how-work-principle p {
+  max-width: 340px;
+  color: var(--how-work-muted);
+  font-size: .91rem;
+}
+
+#root .site-shell .how-we-work-page .how-work-final {
+  padding: 0 0 100px;
+}
+
+#root .site-shell .how-we-work-page .how-work-final__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .62fr);
+  gap: 50px;
+  align-items: end;
+  padding: clamp(34px, 6vw, 70px);
+  background:
+    radial-gradient(ellipse at 90% 0%, rgb(184 134 59 / 18%), transparent 38%),
+    #102a3a;
+}
+
+#root .site-shell .how-we-work-page .how-work-final h2 {
+  max-width: 750px;
+  margin-top: 18px;
+  color: #fffdfa;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+#root .site-shell .how-we-work-page .how-work-final h2 em {
+  color: #d7b36a;
+}
+
+#root .site-shell .how-we-work-page .how-work-final__action p {
+  margin-bottom: 22px;
+  color: rgb(255 253 250 / 76%);
+  font-size: .98rem;
+}
+
+#root .site-shell .how-we-work-page .how-work-final__action .primary-button {
+  border-color: #d7b36a;
+  background: #d7b36a;
+  color: #102a3a;
+}
+
+@media (max-width: 960px) {
+  #root .site-shell .how-we-work-page .how-work-hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, .8fr);
+    gap: 34px;
+    padding: 42px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero h1 {
+    font-size: clamp(3.3rem, 7vw, 5.3rem);
+  }
+
+  #root .site-shell .how-we-work-page .how-work-process__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .65fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 760px) {
+  #root .site-shell .how-we-work-page .how-work-hero {
+    padding: 100px 0 24px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    min-height: 0;
+    padding: 38px 26px 30px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero h1 {
+    max-width: 600px;
+    margin: 18px 0;
+    font-size: clamp(3.2rem, 12vw, 5rem);
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__copy > p {
+    font-size: .96rem;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 340px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__actions .button {
+    width: 100%;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__note {
+    gap: 9px;
+    font-size: .54rem;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__visual {
+    max-width: 510px;
+    width: 100%;
+    justify-self: center;
+    transform: none;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-approach {
+    padding: 70px 0 78px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-approach__inner,
+  #root .site-shell .how-we-work-page .how-work-process__intro,
+  #root .site-shell .how-we-work-page .how-work-process__layout,
+  #root .site-shell .how-we-work-page .how-work-final__panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-approach__heading h2,
+  #root .site-shell .how-we-work-page .how-work-process__intro h2,
+  #root .site-shell .how-we-work-page .how-work-principles__heading h2 {
+    font-size: clamp(2.6rem, 10vw, 4.1rem);
+  }
+
+  #root .site-shell .how-we-work-page .how-work-process {
+    padding: 72px 0 78px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-process__intro {
+    margin-bottom: 38px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-process__aside {
+    position: static;
+    padding: 25px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-principles {
+    padding: 76px 0;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-principles__grid {
+    grid-template-columns: 1fr;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-principle,
+  #root .site-shell .how-we-work-page .how-work-principle + .how-work-principle {
+    min-height: 0;
+    padding: 23px 0;
+    border-left: 0;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-principle + .how-work-principle {
+    border-top: 1px solid var(--how-work-line);
+  }
+
+  #root .site-shell .how-we-work-page .how-work-final {
+    padding-bottom: 70px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-final__panel {
+    padding: 34px 26px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-final h2 {
+    font-size: clamp(2.6rem, 10vw, 4.2rem);
+  }
+}
+
+@media (max-width: 420px) {
+  #root .site-shell .how-we-work-page .how-work-hero__inner {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-hero__visual {
+    padding: 16px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-flow__card {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-flow__card > div > strong {
+    font-size: .79rem;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-stage {
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  #root .site-shell .how-we-work-page .how-work-stage:not(:last-child)::before {
+    left: 20px;
+  }
+}

@@ -143,7 +143,7 @@ export function SolutionsHeroSection() {
           <HomeAvatarGuide side="right" animation="searching">
             <span className="eyebrow">SOLUTIONS</span>
           </HomeAvatarGuide>
-          <h1>Make the hard parts of work feel simple.</h1>
+          <h1>Make the hard parts of work feel <em>simple.</em></h1>
           <p>
             Practical automation blueprints for the work your business does every day.
             Start with the area that needs a clearer, more capable way forward.
@@ -152,7 +152,13 @@ export function SolutionsHeroSection() {
             <PrimaryButton to="#solution-types">Explore Solution Areas</PrimaryButton>
             <SecondaryButton to="/contact">Start a Conversation</SecondaryButton>
           </div>
+          <div className="solutions-page-hero__note">
+            <span>BUILT AROUND YOUR BUSINESS</span>
+            <i aria-hidden="true" />
+            <span>DESIGNED FOR REAL WORK</span>
+          </div>
         </div>
+        <div className="solutions-page-hero__visual" aria-hidden="true" />
       </div>
     </section>
   )
@@ -167,19 +173,19 @@ export function SolutionsGridSection() {
             <span className="eyebrow">SOLUTION AREAS</span>
             <h2>Choose the kind of work you want to make clearer.</h2>
           </div>
-          <p>
-            Explore the areas where we build focused automation systems. The detailed
-            solution blueprints will be added here as each service is defined.
-          </p>
+          <p>Explore focused systems built around the work your team needs to move forward—one practical solution area at a time.</p>
         </div>
 
         <div className="solutions-page-types__grid">
           {solutionTypes.map((service, index) => (
             <a className="solution-type-card" href={`#solution-${index + 1}`} key={service}>
-              <span className="solution-type-card__number">{String(index + 1).padStart(2, '0')}</span>
-              <div>
+              <div className="solution-type-card__topline">
+                <span className="solution-type-card__number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="solution-type-card__arrow" aria-hidden="true">↗</span>
+              </div>
+              <div className="solution-type-card__copy">
                 <h3>{service}</h3>
-                <span className="solution-type-card__link">See {service} solutions <b aria-hidden="true">↘</b></span>
+                <span className="solution-type-card__link">Explore solutions</span>
               </div>
             </a>
           ))}
@@ -193,7 +199,7 @@ export function SolutionsBlueprintSections() {
   return (
     <div className="solutions-blueprints">
       {solutionSections.map((section, sectionIndex) => (
-        <section id={`solution-${sectionIndex + 1}`} className="solutions-blueprint-section solutions-blueprint-section--ai-agents" key={section.title}>
+        <section id={`solution-${sectionIndex + 1}`} className="solutions-blueprint-section" key={section.title}>
           <div className="container">
             <div className="solutions-blueprint-section__head">
               <span className="solutions-blueprint-section__number">{String(sectionIndex + 1).padStart(2, '0')}</span>
@@ -202,14 +208,17 @@ export function SolutionsBlueprintSections() {
                 <h2>{section.heading}</h2>
                 <p>{section.description}</p>
               </div>
+              <a className="solutions-blueprint-section__top-link" href="#solution-types">ALL SOLUTION AREAS <span aria-hidden="true">↑</span></a>
             </div>
-            <div className="solutions-blueprint-section--ai-agents__cards solutions-blueprint-section__cards">
+            <div className="solutions-blueprint-section__cards">
               {section.solutions.map(([title, description, marker], index) => (
                 <article className={`solution-blueprint-card solution-blueprint-card--${index + 1}`} key={title}>
-                  <SolutionMotionPlaceholder label={marker} aspectRatio="16 / 9" />
+                  <SolutionMotionPlaceholder aspectRatio="16 / 9" />
                   <div className="solution-blueprint-card__content">
+                    <span className="solution-blueprint-card__index">{String(index + 1).padStart(2, '0')} / {String(section.solutions.length).padStart(2, '0')}</span>
                     <h3>{title}</h3>
                     <p>{description}</p>
+                    <span className="solution-blueprint-card__marker">{marker}</span>
                   </div>
                 </article>
               ))}

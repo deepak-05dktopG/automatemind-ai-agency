@@ -153,6 +153,7 @@ export function BusinessOutcomesMotionGraphic({ outcomes }) {
             <h3>{outcome.title}</h3>
             <p>{outcome.text}</p>
           </div>
+          <span className="business-outcomes-motion__arrow" aria-hidden="true">↗</span>
         </article>
       ))}
     </div>

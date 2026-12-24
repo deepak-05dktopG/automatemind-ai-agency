@@ -20,22 +20,30 @@ const TrueFocus = ({
   const wordRefs = useRef([]);
 
   useEffect(() => {
-    if (!manualMode) {
-      let interval;
+    if (manualMode) return;
+    let interval;
+    let isVisible = true;
 
-      const startRotation = () => {
-        if (interval) return;
-        interval = setInterval(
-          () => setCurrentIndex(prev => (prev + 1) % words.length),
-          (animationDuration + pauseBetweenAnimations) * 1000
-        );
-      };
-      startRotation();
+    const observer = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+        })
+      : null;
 
-      return () => {
-        clearInterval(interval);
-      };
+    if (containerRef.current && observer) {
+      observer.observe(containerRef.current);
     }
+
+    interval = setInterval(() => {
+      if (isVisible) {
+        setCurrentIndex(prev => (prev + 1) % words.length);
+      }
+    }, (animationDuration + pauseBetweenAnimations) * 1000);
+
+    return () => {
+      clearInterval(interval);
+      observer?.disconnect();
+    };
   }, [manualMode, animationDuration, pauseBetweenAnimations, words.length]);
 
   useEffect(() => {
