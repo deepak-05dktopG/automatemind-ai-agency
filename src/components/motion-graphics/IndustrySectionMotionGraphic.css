@@ -138,11 +138,11 @@
 .industry-motion[data-ind-on] .industry-motion__item.float { animation: industry-motion-pop .5s cubic-bezier(.3, 1.6, .5, 1) var(--delay, .2s) backwards, industry-motion-float 4.6s ease-in-out calc(var(--delay, .2s) + 1s) infinite alternate; }
 .industry-motion[data-ind-on] .industry-motion__robot { animation-name: industry-motion-jump; animation-duration: .9s; animation-timing-function: cubic-bezier(.3, 1, .5, 1); }
 .industry-motion[data-ind-on] .industry-motion__eye { animation: industry-motion-blink 3.8s infinite; }
-.industry-motion[data-ind-on] .industry-motion__robot--first .industry-motion__arm--right,
-.industry-motion[data-ind-on] .industry-motion__robot--team-one .industry-motion__arm--right { animation: industry-motion-wave .45s ease-in-out 1.2s 6 alternate; }
-.industry-motion[data-ind-on] .industry-motion__robot--receiver .industry-motion__arm--right { animation: industry-motion-wave .5s ease-in-out 1.2s 6 alternate; }
-.industry-motion[data-ind-on] .industry-motion__robot--expert .industry-motion__arm--right { animation: industry-motion-wave .5s ease-in-out 1.6s 4 alternate; }
-.industry-motion[data-ind-on] .industry-motion__robot--team-three .industry-motion__arm--left { animation: industry-motion-wave-left .5s ease-in-out 1.8s 4 alternate; }
+.industry-motion[data-ind-on] .industry-motion__scene-robot--first .industry-motion__arm--right,
+.industry-motion[data-ind-on] .industry-motion__scene-robot--team-one .industry-motion__arm--right { animation: industry-motion-wave .45s ease-in-out 1.2s 6 alternate; }
+.industry-motion[data-ind-on] .industry-motion__scene-robot--receiver .industry-motion__arm--right { animation: industry-motion-wave .5s ease-in-out 1.2s 6 alternate; }
+.industry-motion[data-ind-on] .industry-motion__scene-robot--expert .industry-motion__arm--right { animation: industry-motion-wave .5s ease-in-out 1.6s 4 alternate; }
+.industry-motion[data-ind-on] .industry-motion__scene-robot--team-three .industry-motion__arm--left { animation: industry-motion-wave-left .5s ease-in-out 1.8s 4 alternate; }
 .industry-motion[data-ind-on] .industry-motion__robot--flow { animation-name: industry-motion-jump; }
 .industry-motion[data-ind-on] .industry-motion__connection { animation: industry-motion-line .8s ease-out .8s backwards; }
 .industry-motion[data-ind-on] .industry-motion__message--send { animation: industry-motion-cross-a 3.2s ease-in-out 1.2s 3 backwards; }
@@ -197,8 +197,23 @@
 @keyframes industry-motion-bars { from { scale: 1 .25; } }
 
 @media (max-width: 575.98px) {
-	.industry-motion__mobile-hide { display: none; }
-	.industry-motion[data-ind-on] .industry-motion__item.float { animation: industry-motion-pop .5s cubic-bezier(.3, 1.6, .5, 1) var(--delay, .2s) backwards; }
+	.industry-motion__mobile-hide { display: block; }
+	.industry-motion__message.industry-motion__mobile-hide { display: flex; }
+	.industry-motion__schedule.industry-motion__mobile-hide { display: flex; }
+	.industry-motion__dashboard.industry-motion__mobile-hide { display: flex; }
+	.industry-motion__activity.industry-motion__mobile-hide { display: flex; }
+	.industry-motion[data-ind-on] .industry-motion__item.float {
+		animation: industry-motion-pop .5s cubic-bezier(.3, 1.6, .5, 1) var(--delay, .2s) backwards, industry-motion-float 4.6s ease-in-out calc(var(--delay, .2s) + 1s) infinite alternate;
+	}
+	.industry-motion__scene-robot--sender { left: 20cqw; }
+	.industry-motion__scene-robot--receiver { left: 74cqw; }
+	.industry-motion__connection { left: 37cqw; width: 35cqw; }
+	.industry-motion__message--send { left: 42cqw; }
+	.industry-motion__message--return { left: 52cqw; }
+	.industry-motion__request { left: 48cqw; }
+	.industry-motion__dashboard { left: 6cqw; }
+	.industry-motion__activity { left: 8cqw; }
+	.industry-motion__growth-ring { left: 56cqw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

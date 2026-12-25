@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './App.css'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { ScrollManager } from './components/ScrollManager'
 import { HomePage } from './pages/HomePage'
 import { ServicesPage } from './pages/ServicesPage'
 import { SolutionsPage } from './pages/SolutionsPage'
@@ -14,6 +15,7 @@ import { MobilePreviewPage } from './pages/MobilePreviewPage'
 function App() {
   return (
     <BrowserRouter>
+      <ScrollManager />
       <div className="site-shell">
         <Navbar />
         <main>

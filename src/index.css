@@ -86,7 +86,7 @@ textarea {
 }
 
 main {
-  overflow: hidden;
+  overflow: clip;
 }
 
 .section {

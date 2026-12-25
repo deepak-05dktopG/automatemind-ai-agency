@@ -60,38 +60,106 @@ export function HowItWorksMotionGraphic() {
     let pathLength = 1
     let stageDistances = []
     let mascotPositions = []
-    let progress = 0
+    let currentScale = 1
+    let isDesktopLayout = true
+    let targetProgress = 0
+    let displayProgress = 0
     let currentStep = -1
-    let isVisible = false
-    let hasStarted = false
     let hasFinished = false
-    let clock = 0
-    let lastFrame = 0
     let frameId = 0
     let resizeFrameId = 0
-    let finishTimer = 0
-    let replayTimer = 0
+    let gestureTimer = 0
+    let isScrolling = false
+    let scrollIdleTimer = 0
 
-    const setMascotPosition = (position) => {
-      mascot.style.transform = `translate(${position.x}px,${position.y}px)`
-      mascot.style.opacity = '1'
+    const setMascotTransform = (x, y, opacity = 1) => {
+      mascot.style.transform = `translate(${x}px,${y}px)`
+      mascot.style.opacity = String(opacity)
     }
 
-    const drawPathProgress = () => {
-      maskPath.style.strokeDashoffset = String(pathLength * (1 - progress))
-      const point = maskPath.getPointAtLength(progress * pathLength)
+    const section = root.closest('.homepage-how-it-works') || root
+
+    const computeScrollTarget = () => {
+      const rect = section.getBoundingClientRect()
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800
+      const scrollDistance = rect.height - vh
+      if (scrollDistance <= 1) {
+        const startTop = vh * 0.85
+        const endBottom = vh * 0.58
+        const total = Math.max(180, startTop - (endBottom - rect.height))
+        return Math.min(1, Math.max(0, (startTop - rect.top) / total))
+      }
+      // 0% until section pins to top (rect.top <= 0), 100% right before it un-sticks
+      const raw = -rect.top / scrollDistance
+      return Math.min(1, Math.max(0, raw))
+    }
+
+    const drawFrame = (p) => {
+      const clamped = Math.min(1, Math.max(0, p))
+      const dist = clamped * pathLength
+      maskPath.style.strokeDashoffset = String(pathLength * (1 - clamped))
+
+      const point = maskPath.getPointAtLength(dist)
       head.setAttribute('transform', `translate(${point.x} ${point.y})`)
-      head.setAttribute('opacity', progress > 0 && progress < 1 ? '1' : '0')
+      head.setAttribute('opacity', clamped > 0.002 && clamped < 0.998 ? '1' : '0')
+
+      // Determine how many steps have been reached at this scroll progress
+      let nextStep = -1
+      for (let i = 0; i < stageDistances.length; i += 1) {
+        if (i === 0 ? clamped > 0.01 : dist >= stageDistances[i]) {
+          nextStep = i
+        }
+      }
+
+      // Sync step .on and effect .go classes bi-directionally (scroll down reveals, scroll up rewinds)
+      if (nextStep !== currentStep) {
+        for (let i = 0; i < stageElements.length; i += 1) {
+          const active = i <= nextStep
+          stageElements[i].classList.toggle('on', active)
+          effects[i].classList.toggle('go', active)
+        }
+
+        if (nextStep >= 0 && nextStep !== currentStep) {
+          mascotInner.className = `mi g${nextStep + 1}`
+          window.clearTimeout(gestureTimer)
+          gestureTimer = window.setTimeout(() => {
+            if (!isScrolling) mascotInner.className = 'mi'
+          }, 1400)
+        } else if (nextStep < 0) {
+          mascotInner.className = 'mi'
+        }
+
+        currentStep = nextStep
+      }
+
+      // Position mascot strictly along the SVG path driven by scroll progress
+      const px = point.x / currentScale
+      const py = point.y / currentScale
+      const bob = clamped > 0 && clamped < 1 ? Math.sin(clamped * Math.PI * 10) * 6 : 0
+      if (isDesktopLayout) {
+        setMascotTransform(px, py - 34 + bob, clamped > 0.005 ? 1 : 0)
+      } else {
+        const activeIdx = Math.max(0, nextStep)
+        const dir = activeIdx % 2 ? -1 : 1
+        setMascotTransform(px + dir * 56, py + bob, clamped > 0.005 ? 1 : 0)
+      }
+
+      const nowFinished = clamped >= 0.99
+      if (nowFinished !== hasFinished) {
+        hasFinished = nowFinished
+        track.classList.toggle('fin', hasFinished)
+        endGlow.setAttribute('opacity', hasFinished ? '1' : '0')
+      }
     }
 
     const layout = () => {
       const trackRect = track.getBoundingClientRect()
-      const width = trackRect.width
-      const height = trackRect.height
-      const isDesktop = width >= 760
-      const viewWidth = isDesktop ? 960 : width
-      const viewHeight = isDesktop ? 330 : height
-      const scale = viewWidth / width
+      const width = trackRect.width || 1
+      const height = trackRect.height || 1
+      isDesktopLayout = width >= 760
+      const viewWidth = isDesktopLayout ? 960 : width
+      const viewHeight = isDesktopLayout ? 330 : height
+      currentScale = viewWidth / width
 
       svg.setAttribute('viewBox', `0 0 ${viewWidth} ${viewHeight}`)
 
@@ -102,25 +170,25 @@ export function HowItWorksMotionGraphic() {
           y: rect.top + rect.height / 2 - trackRect.top,
         }
       })
-      const path = isDesktop
+      const path = isDesktopLayout
         ? pathData
         : `M${dots[0].x} ${dots[0].y} V${dots[4].y}`
 
       ;[basePath, overlay, maskPath].forEach((element) => element.setAttribute('d', path))
-      const dashArray = isDesktop ? '6 7' : '5 7'
+      const dashArray = isDesktopLayout ? '6 7' : '5 7'
       basePath.setAttribute('stroke-dasharray', dashArray)
       overlay.setAttribute('stroke-dasharray', dashArray)
       mask.setAttribute('width', String(viewWidth))
       mask.setAttribute('height', String(viewHeight))
 
-      pathLength = maskPath.getTotalLength()
+      pathLength = maskPath.getTotalLength() || 1
       maskPath.style.strokeDasharray = String(pathLength)
       stageDistances = dots.map((dot) => {
         let closestLength = 0
         let closestDistance = Infinity
         for (let length = 0; length <= pathLength; length += pathLength / 400) {
           const point = maskPath.getPointAtLength(length)
-          const distance = (point.x - dot.x * scale) ** 2 + (point.y - dot.y * scale) ** 2
+          const distance = (point.x - dot.x * currentScale) ** 2 + (point.y - dot.y * currentScale) ** 2
           if (distance < closestDistance) {
             closestDistance = distance
             closestLength = length
@@ -129,19 +197,19 @@ export function HowItWorksMotionGraphic() {
         return closestLength
       })
       for (let index = 1; index < stageDistances.length; index += 1) {
-        stageDistances[index] = Math.max(stageDistances[index], stageDistances[index - 1] + pathLength * .08)
+        stageDistances[index] = Math.max(stageDistances[index], stageDistances[index - 1] + pathLength * 0.08)
       }
 
       mascotPositions = dots.map((dot, index) => {
-        const direction = isDesktop ? 1 : index % 2 ? -1 : 1
-        const position = isDesktop
-          ? { x: dot.x, y: dot.y - 34 * scale }
-          : { x: dot.x + direction * 64 * scale, y: dot.y + 58 * scale }
+        const direction = isDesktopLayout ? 1 : index % 2 ? -1 : 1
+        const position = isDesktopLayout
+          ? { x: dot.x, y: dot.y - 34 * currentScale }
+          : { x: dot.x + direction * 64 * currentScale, y: dot.y + 58 * currentScale }
         return {
           ...position,
           direction,
-          dx: (dot.x - position.x) / scale * direction,
-          dy: (dot.y - position.y) / scale,
+          dx: ((dot.x - position.x) / currentScale) * direction,
+          dy: (dot.y - position.y) / currentScale,
         }
       })
       effects.forEach((effect, index) => {
@@ -156,173 +224,74 @@ export function HowItWorksMotionGraphic() {
       const endpoint = maskPath.getPointAtLength(pathLength)
       endGlow.setAttribute('cx', String(endpoint.x))
       endGlow.setAttribute('cy', String(endpoint.y))
-      endGlow.setAttribute('opacity', hasFinished ? '1' : '0')
-      drawPathProgress()
-      if (currentStep >= 0) {
-        mascot.getAnimations().forEach((animation) => animation.cancel())
-        setMascotPosition(mascotPositions[currentStep])
-      }
-    }
 
-    const animateMascot = (keyframes, duration, destination, easing = 'cubic-bezier(.4,0,.3,1)') => {
-      const animation = mascot.animate(keyframes, { duration, easing, fill: 'forwards' })
-      if (!isVisible) {
-        animation.pause()
-      }
-      animation.finished.then(() => {
-        setMascotPosition(destination)
-        animation.cancel()
-      }).catch(() => {})
-    }
-
-    const reachStep = (index) => {
-      stageElements[index].classList.add('on')
-      effects[index].classList.add('go')
-      const destination = mascotPositions[index]
-      const previous = currentStep >= 0 ? mascotPositions[currentStep] : null
-      const scale = track.clientWidth >= 760 ? track.clientWidth / 960 : 1.15
-
-      if (!previous) {
-        animateMascot([
-          { opacity: 0, transform: `translate(${destination.x}px,${destination.y - 60 * scale}px) scale(.9,1.15)` },
-          { opacity: 1, transform: `translate(${destination.x}px,${destination.y}px) scale(1.2,.8)`, offset: .6 },
-          { opacity: 1, transform: `translate(${destination.x}px,${destination.y}px)` },
-        ], 800, destination)
-      } else {
-        animateMascot([
-          { transform: `translate(${previous.x}px,${previous.y}px)` },
-          { transform: `translate(${(previous.x + destination.x) / 2}px,${Math.min(previous.y, destination.y) - 34 * scale}px) scale(.9,1.12)`, offset: .45 },
-          { transform: `translate(${destination.x}px,${destination.y}px) scale(1.18,.82)`, offset: .85 },
-          { transform: `translate(${destination.x}px,${destination.y}px)` },
-        ], 750, destination)
-      }
-
-      currentStep = index
-      mascotInner.className = `mi g${index + 1}`
-      window.clearTimeout(finishTimer)
-      finishTimer = window.setTimeout(() => {
-        mascotInner.className = 'mi'
-      }, 2100)
-    }
-
-    const resetAnimation = () => {
-      window.cancelAnimationFrame(frameId)
-      window.clearTimeout(finishTimer)
-      effects.forEach((effect) => effect.classList.remove('go'))
-      stageElements.forEach((step) => step.classList.remove('on'))
-      mascot.getAnimations().forEach((animation) => animation.cancel())
-      mascot.style.opacity = '0'
-      mascotInner.className = 'mi'
-      track.classList.remove('fin')
-      endGlow.setAttribute('opacity', '0')
-      progress = 0
-      currentStep = -1
-      hasFinished = false
-      clock = 0
-      drawPathProgress()
-      hasStarted = false
-      replayTimer = window.setTimeout(() => {
-        if (isVisible) begin()
-      }, 700)
-    }
-
-    const loop = (time) => {
-      if (!isVisible) {
-        return
-      }
-
-      const delta = Math.min(64, time - lastFrame)
-      lastFrame = time
-      clock += delta
-      if (currentStep < 0) reachStep(0)
-
-      if (clock > 1300) {
-        progress = Math.min(1, (clock - 1300) / 8600)
-        drawPathProgress()
-        for (let index = currentStep + 1; index < stageElements.length; index += 1) {
-          if (progress * pathLength >= stageDistances[index]) reachStep(index)
-          else break
-        }
-      }
-
-      if (progress >= 1) {
-        hasFinished = true
-        track.classList.add('fin')
-        endGlow.setAttribute('opacity', '1')
-        replayTimer = window.setTimeout(resetAnimation, 2400)
-        return
-      }
-
-      frameId = window.requestAnimationFrame(loop)
-    }
-
-    function begin() {
-      if (hasStarted) return
-      hasStarted = true
       if (reducedMotion) {
-        stageElements.forEach((step) => step.classList.add('on'))
-        progress = 1
-        drawPathProgress()
+        displayProgress = 1
+        targetProgress = 1
+        drawFrame(1)
         return
       }
-      if (!isVisible) return
-      lastFrame = performance.now()
-      window.cancelAnimationFrame(frameId)
-      frameId = window.requestAnimationFrame(loop)
+
+      targetProgress = computeScrollTarget()
+      displayProgress = targetProgress
+      drawFrame(displayProgress)
     }
 
-    const startObserver = typeof IntersectionObserver === 'undefined'
-      ? null
-      : new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          startObserver.disconnect()
-          begin()
-        }
-      }, { rootMargin: '0px 0px -30% 0px' })
-    const visibilityObserver = typeof IntersectionObserver === 'undefined'
-      ? null
-      : new IntersectionObserver(([entry]) => {
-        isVisible = entry.isIntersecting
-        track.classList.toggle('off', !isVisible)
-        mascot.getAnimations().forEach((animation) => {
-          if (isVisible) animation.play()
-          else animation.pause()
-        })
-        if (isVisible) {
-          if (!hasStarted) {
-            begin()
-          } else if (!hasFinished && !reducedMotion) {
-            lastFrame = performance.now()
-            window.cancelAnimationFrame(frameId)
-            frameId = window.requestAnimationFrame(loop)
-          }
-        } else {
-          window.cancelAnimationFrame(frameId)
-        }
-      })
+    const tick = () => {
+      const diff = targetProgress - displayProgress
+      if (Math.abs(diff) < 0.0008) {
+        displayProgress = targetProgress
+        drawFrame(displayProgress)
+        frameId = 0
+        return
+      }
+      displayProgress += diff * 0.16
+      drawFrame(displayProgress)
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    const onScroll = () => {
+      if (reducedMotion) return
+      isScrolling = true
+      track.classList.remove('off')
+      window.clearTimeout(scrollIdleTimer)
+      scrollIdleTimer = window.setTimeout(() => {
+        isScrolling = false
+        track.classList.add('off')
+      }, 180)
+
+      targetProgress = computeScrollTarget()
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(tick)
+      }
+    }
+
     const resizeObserver = typeof ResizeObserver === 'undefined'
       ? null
       : new ResizeObserver(() => {
         window.cancelAnimationFrame(resizeFrameId)
         resizeFrameId = window.requestAnimationFrame(layout)
       })
-    startObserver?.observe(track)
-    visibilityObserver?.observe(root)
+
     resizeObserver?.observe(track)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
     layout()
     document.fonts?.ready.then(layout)
-    if (!startObserver) begin()
-    if (!visibilityObserver) isVisible = true
+
+    // Start paused until the user scrolls
+    if (!reducedMotion) {
+      track.classList.add('off')
+    }
 
     return () => {
-      startObserver?.disconnect()
-      visibilityObserver?.disconnect()
       resizeObserver?.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
       window.cancelAnimationFrame(frameId)
       window.cancelAnimationFrame(resizeFrameId)
-      window.clearTimeout(finishTimer)
-      window.clearTimeout(replayTimer)
-      mascot.getAnimations().forEach((animation) => animation.cancel())
+      window.clearTimeout(gestureTimer)
+      window.clearTimeout(scrollIdleTimer)
       effects.forEach((effect) => effect.remove())
     }
   }, [])

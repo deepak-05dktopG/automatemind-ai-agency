@@ -1,6 +1,4 @@
-import { HomeAvatarGuide } from '../HomeAvatarGuide'
-import { PrimaryButton, SecondaryButton } from '../Buttons'
-import { SolutionMotionPlaceholder } from './SolutionMotionPlaceholder'
+import { SolutionMotionPlaceholder, SolutionsHeroMotion } from './SolutionMotionPlaceholder'
 import './SolutionsSections.css'
 
 const solutionTypes = [
@@ -140,25 +138,15 @@ export function SolutionsHeroSection() {
     <section className="solutions-page-hero">
       <div className="container solutions-page-hero__inner">
         <div className="solutions-page-hero__content">
-          <HomeAvatarGuide side="right" animation="searching">
-            <span className="eyebrow">SOLUTIONS</span>
-          </HomeAvatarGuide>
           <h1>Make the hard parts of work feel <em>simple.</em></h1>
           <p>
             Practical automation blueprints for the work your business does every day.
             Start with the area that needs a clearer, more capable way forward.
           </p>
-          <div className="solutions-page-hero__actions">
-            <PrimaryButton to="#solution-types">Explore Solution Areas</PrimaryButton>
-            <SecondaryButton to="/contact">Start a Conversation</SecondaryButton>
-          </div>
-          <div className="solutions-page-hero__note">
-            <span>BUILT AROUND YOUR BUSINESS</span>
-            <i aria-hidden="true" />
-            <span>DESIGNED FOR REAL WORK</span>
-          </div>
         </div>
-        <div className="solutions-page-hero__visual" aria-hidden="true" />
+        <div className="solutions-page-hero__visual">
+          <SolutionsHeroMotion />
+        </div>
       </div>
     </section>
   )
@@ -213,7 +201,13 @@ export function SolutionsBlueprintSections() {
             <div className="solutions-blueprint-section__cards">
               {section.solutions.map(([title, description, marker], index) => (
                 <article className={`solution-blueprint-card solution-blueprint-card--${index + 1}`} key={title}>
-                  <SolutionMotionPlaceholder aspectRatio="16 / 9" />
+                  <SolutionMotionPlaceholder
+                    aspectRatio="16 / 9"
+                    title={title}
+                    marker={marker}
+                    sectionIndex={sectionIndex}
+                    cardIndex={index}
+                  />
                   <div className="solution-blueprint-card__content">
                     <span className="solution-blueprint-card__index">{String(index + 1).padStart(2, '0')} / {String(section.solutions.length).padStart(2, '0')}</span>
                     <h3>{title}</h3>

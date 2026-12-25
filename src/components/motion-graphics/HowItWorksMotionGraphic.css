@@ -386,3 +386,80 @@
   .how-it-works-motion .tx > *,
   .how-it-works-motion .dot { transition: none; }
 }
+
+/* Sticky scroll-pin track for the How It Works section */
+#root .site-shell #how-we-work-section.homepage-how-it-works {
+  position: relative;
+  display: block;
+  height: 320vh;
+  padding: 0 !important;
+  overflow: clip !important;
+}
+
+#root .site-shell #how-we-work-section .homepage-how-it-works__inner {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: clamp(74px, 9svh, 98px);
+  padding-bottom: clamp(28px, 4svh, 48px);
+}
+
+@media (max-width: 759px) {
+  #root .site-shell #how-we-work-section.homepage-how-it-works {
+    height: 260vh;
+  }
+
+  #root .site-shell #how-we-work-section .homepage-how-it-works__inner {
+    justify-content: flex-start;
+    padding-top: clamp(78px, 10svh, 96px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .site-shell #how-we-work-section.homepage-how-it-works {
+    height: auto;
+  }
+
+  #root .site-shell #how-we-work-section .homepage-how-it-works__inner {
+    position: relative;
+    min-height: 0;
+  }
+}
+
+/* Mobile sticky viewport fit so all 5 steps stay visible while pinned */
+@media (max-width: 759px) {
+  #root .site-shell #how-we-work-section .homepage-how-it-works__inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+
+  #root .site-shell #how-we-work-section .homepage-how-it-works__intro h2 {
+    font-size: clamp(2.05rem, 8vw, 2.8rem);
+    line-height: .96;
+  }
+
+  #root .site-shell #how-we-work-section .how-it-works-motion {
+    margin-top: 22px;
+  }
+
+  #root .site-shell #how-we-work-section .how-it-works-motion .step,
+  #root .site-shell #how-we-work-section .how-it-works-motion .step:nth-child(odd),
+  #root .site-shell #how-we-work-section .how-it-works-motion .step:nth-child(even),
+  #root .site-shell #how-we-work-section .how-it-works-motion .step:last-child {
+    min-height: 108px;
+  }
+
+  #root .site-shell #how-we-work-section .how-it-works-motion .tx {
+    padding-bottom: 10px;
+  }
+
+  #root .site-shell #how-we-work-section .homepage-how-it-works__closing {
+    margin-top: 12px;
+    font-size: .95rem;
+  }
+}

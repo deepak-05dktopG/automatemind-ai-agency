@@ -3,10 +3,10 @@
   isolation: isolate;
   overflow: hidden;
   padding: 0;
-  border-top: 1px solid rgb(215 179 106 / 26%);
+  border-top: 1px solid rgb(215 179 106 / 22%);
   background:
-    radial-gradient(ellipse at 86% 0%, rgb(184 134 59 / 13%), transparent 34%),
-    linear-gradient(130deg, #102a3a 0%, #0c202c 62%, #091923 100%) !important;
+    radial-gradient(ellipse 55% 45% at 88% 0%, rgb(184 134 59 / 9%), transparent 55%),
+    linear-gradient(155deg, #102a3a 0%, #0b1f2c 58%, #081721 100%) !important;
   color: #fffdfa !important;
 }
 
@@ -19,9 +19,9 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 38px;
-  padding: 66px 0 52px;
-  border-bottom: 1px solid rgb(255 253 250 / 16%);
+  gap: 40px;
+  padding: 72px 0 54px;
+  border-bottom: 1px solid rgb(255 253 250 / 12%);
 }
 
 #root .site-shell .site-footer__cta-copy {
@@ -55,28 +55,37 @@
 
 #root .site-shell .site-footer__cta-link {
   display: inline-flex;
-  min-width: 172px;
+  min-width: 176px;
+  min-height: 50px;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 15px 17px;
+  padding: 0 22px;
   border: 1px solid #d7b36a;
+  border-radius: 999px;
   background: #d7b36a;
-  color: #102a3a;
-  font-size: .9rem;
+  color: #0b1f2c !important;
+  font-size: .88rem;
   font-weight: 800;
-  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  letter-spacing: .01em;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
+  transition: background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+
+#root .site-shell .site-footer__cta-link span {
+  color: #0b1f2c !important;
 }
 
 #root .site-shell .site-footer__cta-link span:last-child {
-  font-size: 1.1rem;
-  transition: transform .2s ease;
+  font-size: 1.05rem;
+  transition: transform .22s ease;
 }
 
 #root .site-shell .site-footer__cta-link:hover {
   transform: translateY(-2px);
-  background: #f0d18e;
-  color: #102a3a;
+  border-color: #ebd094;
+  background: #ebd094;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 24%);
 }
 
 #root .site-shell .site-footer__cta-link:hover span:last-child {
@@ -204,10 +213,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 18px 0 22px;
-  border-top: 1px solid rgb(255 253 250 / 14%);
-  color: rgb(255 253 250 / 56%);
-  font-size: .72rem;
+  padding: 20px 0 26px;
+  border-top: 1px solid rgb(255 253 250 / 11%);
+  color: rgb(255 253 250 / 60%);
+  font-size: .75rem;
 }
 
 #root .site-shell .site-footer :where(a):focus-visible {

@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { IndustryCardMotion, IndustriesHeroMotion } from './IndustryPageMotion'
 import './IndustriesSections.css'
+import './IndustriesPageRedesign.css'
 
 const industries = [
   {
@@ -173,65 +175,6 @@ function useIndustryPageMotion() {
   }, [])
 }
 
-function IndustryNetworkGraphic({ industry }) {
-  return (
-    <figure className="industries-network">
-      <svg
-        className="industries-network__drawing"
-        viewBox="0 0 560 420"
-        role="img"
-        aria-label={`${industry.name} workflow illustration connecting ${industry.visualNodes.join(', ').toLowerCase()}`}
-      >
-        <path className="industries-network__orbit" d="M280 48c108 0 194 73 194 164s-86 164-194 164S86 303 86 212 172 48 280 48Z" />
-        <path className="industries-network__connection" d="M175 101C211 101 217 174 244 185M385 101c-36 0-42 73-69 84M175 331c36 0 42-73 69-84m141 84c-36 0-42-73-69-84" />
-        <path className="industries-network__connection industries-network__connection--secondary" d="M105 131v158m350-158v158" />
-        <circle className="industries-network__junction" cx="105" cy="210" r="4" />
-        <circle className="industries-network__junction" cx="455" cy="210" r="4" />
-
-        <g className="industries-network__node" transform="translate(35 70)">
-          <rect width="140" height="62" rx="2" />
-          <circle cx="17" cy="21" r="3" />
-          <text x="29" y="24">{industry.visualNodes[0]}</text>
-          <path d="M17 40h106" />
-          <path d="M17 48h64" />
-        </g>
-        <g className="industries-network__node" transform="translate(385 70)">
-          <rect width="140" height="62" rx="2" />
-          <circle cx="17" cy="21" r="3" />
-          <text x="29" y="24">{industry.visualNodes[1]}</text>
-          <path d="M17 40h106" />
-          <path d="M17 48h64" />
-        </g>
-        <g className="industries-network__node industries-network__node--lower" transform="translate(35 289)">
-          <rect width="140" height="62" rx="2" />
-          <circle cx="17" cy="21" r="3" />
-          <text x="29" y="24">{industry.visualNodes[2]}</text>
-          <path d="M17 40h106" />
-          <path d="M17 48h64" />
-        </g>
-        <g className="industries-network__node industries-network__node--lower" transform="translate(385 289)">
-          <rect width="140" height="62" rx="2" />
-          <circle cx="17" cy="21" r="3" />
-          <text x="29" y="24">{industry.visualNodes[3]}</text>
-          <path d="M17 40h106" />
-          <path d="M17 48h64" />
-        </g>
-        <g className="industries-network__core">
-          <rect x="202" y="174" width="156" height="76" rx="2" />
-          <circle cx="280" cy="195" r="4" />
-          <text className="industries-network__core-kicker" x="280" y="219">INDUSTRY</text>
-          <text className="industries-network__core-title" x="280" y="236">{industry.visualTitle}</text>
-        </g>
-        <circle className="industries-network__spark" cx="280" cy="174" r="3" />
-      </svg>
-      <figcaption className="industries-network__caption">
-        <span>CONNECTED PROCESS</span>
-        <span aria-hidden="true">AUTOMATEMIND / {industry.number}</span>
-      </figcaption>
-    </figure>
-  )
-}
-
 function IndustrySection({ industry }) {
   return (
     <article
@@ -273,50 +216,8 @@ function IndustrySection({ industry }) {
         </Link>
       </div>
 
-      <IndustryNetworkGraphic industry={industry} />
+      <IndustryCardMotion industry={industry} />
     </article>
-  )
-}
-
-function IndustriesHeroGraphic() {
-  return (
-    <div className="industries-hero-graphic" aria-hidden="true">
-      <svg viewBox="0 0 560 480">
-        <circle className="industries-hero-graphic__ring industries-hero-graphic__ring--outer" cx="280" cy="240" r="184" />
-        <circle className="industries-hero-graphic__ring industries-hero-graphic__ring--middle" cx="280" cy="240" r="138" />
-        <path className="industries-hero-graphic__line" d="M280 58v104m0 156v104M98 240h104m156 0h104M151 111l74 74m110 110 74 74m0-258-74 74m-110 110-74 74" />
-        <path className="industries-hero-graphic__line industries-hero-graphic__line--fine" d="M280 77c-91 0-163 72-163 163s72 163 163 163 163-72 163-163S371 77 280 77Z" />
-        <circle className="industries-hero-graphic__node" cx="280" cy="58" r="5" />
-        <circle className="industries-hero-graphic__node" cx="462" cy="240" r="5" />
-        <circle className="industries-hero-graphic__node" cx="280" cy="422" r="5" />
-        <circle className="industries-hero-graphic__node" cx="98" cy="240" r="5" />
-        <g className="industries-hero-graphic__core">
-          <circle cx="280" cy="240" r="79" />
-          <circle cx="280" cy="240" r="62" />
-          <path d="M253 240h54m-27-27v54" />
-          <circle cx="280" cy="240" r="5" />
-        </g>
-        <g className="industries-hero-graphic__label" transform="translate(212 80)">
-          <rect width="136" height="33" rx="1" />
-          <text x="68" y="21">PEOPLE</text>
-        </g>
-        <g className="industries-hero-graphic__label" transform="translate(394 223)">
-          <rect width="132" height="33" rx="1" />
-          <text x="66" y="21">PROCESS</text>
-        </g>
-        <g className="industries-hero-graphic__label" transform="translate(212 367)">
-          <rect width="136" height="33" rx="1" />
-          <text x="68" y="21">SYSTEMS</text>
-        </g>
-        <g className="industries-hero-graphic__label" transform="translate(34 223)">
-          <rect width="132" height="33" rx="1" />
-          <text x="66" y="21">INTELLIGENCE</text>
-        </g>
-        <circle className="industries-hero-graphic__pulse" cx="280" cy="58" r="10" />
-        <circle className="industries-hero-graphic__pulse industries-hero-graphic__pulse--delayed" cx="462" cy="240" r="10" />
-      </svg>
-      <span className="industries-hero-graphic__stamp">A MORE CONNECTED WAY TO WORK</span>
-    </div>
   )
 }
 
@@ -337,7 +238,7 @@ export function IndustriesHeroSection() {
             </Link>
           </div>
         </div>
-        <IndustriesHeroGraphic />
+        <IndustriesHeroMotion />
       </div>
     </header>
   )

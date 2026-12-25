@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { MascotGraphic } from '../motion-graphics/MascotGraphic'
 import './ContactSections.css'
 
 const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim()
@@ -62,45 +63,43 @@ function validateValues(values) {
 
 function ContactNetworkGraphic() {
   return (
-    <figure className="contact-network" aria-hidden="true">
-      <svg viewBox="0 0 540 440">
-        <circle className="contact-network__orbit contact-network__orbit--outer" cx="270" cy="220" r="176" />
-        <circle className="contact-network__orbit contact-network__orbit--inner" cx="270" cy="220" r="132" />
-        <path className="contact-network__path" d="M270 44v111m0 130v111M94 220h111m130 0h111M145 95l79 79m92 92 79 79m0-250-79 79m-92 92-79 79" />
-        <path className="contact-network__path contact-network__path--dashed" d="M270 75c-80 0-145 65-145 145s65 145 145 145 145-65 145-145S350 75 270 75Z" />
-        <g className="contact-network__node" transform="translate(231 20)">
-          <rect width="78" height="43" />
-          <path d="M17 15h44M17 25h28" />
-          <circle cx="63" cy="33" r="2.5" />
-        </g>
-        <g className="contact-network__node" transform="translate(431 197)">
-          <rect width="78" height="43" />
-          <path d="M17 15h44M17 25h28" />
-          <circle cx="63" cy="33" r="2.5" />
-        </g>
-        <g className="contact-network__node" transform="translate(231 377)">
-          <rect width="78" height="43" />
-          <path d="M17 15h44M17 25h28" />
-          <circle cx="63" cy="33" r="2.5" />
-        </g>
-        <g className="contact-network__node" transform="translate(31 197)">
-          <rect width="78" height="43" />
-          <path d="M17 15h44M17 25h28" />
-          <circle cx="63" cy="33" r="2.5" />
-        </g>
-        <g className="contact-network__core">
-          <circle cx="270" cy="220" r="62" />
-          <circle cx="270" cy="220" r="44" />
-          <path d="M248 220h44m-22-22v44" />
-          <circle cx="270" cy="220" r="5" />
-        </g>
-        <circle className="contact-network__spark" cx="270" cy="44" r="4" />
-        <circle className="contact-network__spark" cx="446" cy="220" r="4" />
-        <circle className="contact-network__spark" cx="270" cy="396" r="4" />
-        <circle className="contact-network__spark" cx="94" cy="220" r="4" />
-      </svg>
-      <figcaption>GOOD WORK STARTS WITH A CONVERSATION</figcaption>
-    </figure>
+    <div className="contact-hero-motion" aria-hidden="true">
+      <div className="contact-hero-motion__top">
+        <span>AUTOMATEMIND / DIRECT CHANNEL</span>
+        <span className="contact-hero-motion__live"><i />READY TO CONNECT</span>
+      </div>
+
+      <div className="contact-hero-motion__stage">
+        <div className="contact-hero-motion__row">
+          <span className="contact-hero-motion__bot">
+            <MascotGraphic variant="blue" label="" />
+          </span>
+          <div className="contact-hero-motion__bubble contact-hero-motion__bubble--in">
+            <small>YOUR CHALLENGE</small>
+            <span>&ldquo;Where can we save time first?&rdquo;</span>
+          </div>
+        </div>
+
+        <div className="contact-hero-motion__wire">
+          <i />
+        </div>
+
+        <div className="contact-hero-motion__row contact-hero-motion__row--right">
+          <div className="contact-hero-motion__bubble contact-hero-motion__bubble--out">
+            <small>OUR RESPONSE</small>
+            <span>Clear plan, practical AI &amp; next steps ✓</span>
+          </div>
+          <span className="contact-hero-motion__bot contact-hero-motion__bot--delay">
+            <MascotGraphic variant="green" label="" />
+          </span>
+        </div>
+      </div>
+
+      <div className="contact-hero-motion__foot">
+        <span>EMAIL · WHATSAPP · LIVE AI</span>
+        <span>REPLY WITHIN 24H</span>
+      </div>
+    </div>
   )
 }
 
@@ -440,20 +439,61 @@ export function ContactNextStepsSection() {
   )
 }
 
+const WHATSAPP_NUMBER = '919025550199'
+const WHATSAPP_DISPLAY = '+91 90255 50199'
+
 export function ContactMethodsSection() {
+  const openVoiceOrChatWidget = () => {
+    const widgetBtn = document.querySelector('#automatemind-widget-root .am-widget-btn')
+    if (widgetBtn instanceof HTMLElement) {
+      widgetBtn.click()
+    }
+  }
+
   return (
     <section className="contact-methods" aria-labelledby="contact-methods-title">
       <div className="container contact-methods__inner" data-contact-reveal>
         <div className="contact-methods__intro">
           <span className="contact-kicker">A DIRECT LINE</span>
           <h2 id="contact-methods-title">Prefer a Different <em>Way to Connect?</em></h2>
+          <p className="contact-methods__sub">
+            Reach out by email, message us directly on WhatsApp, or talk live with our AI Voice &amp; Chat Agent anytime.
+          </p>
         </div>
-        <div className="contact-methods__email">
-          <span>Email</span>
-          <a href="mailto:hello@automatemind.com">hello@automatemind.com <b aria-hidden="true">↗</b></a>
-          <p>For project enquiries and general questions, send us a note.</p>
+
+        <div className="contact-methods__cards">
+          <a className="contact-method-card" href="mailto:hello@automatemind.com">
+            <span className="contact-method-card__tag">DIRECT EMAIL</span>
+            <strong>hello@automatemind.com</strong>
+            <p>For project enquiries, proposals, and general questions—send us a note anytime.</p>
+            <span className="contact-method-card__cta">Send Email <b aria-hidden="true">↗</b></span>
+          </a>
+
+          <a
+            className="contact-method-card"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi AutomateMind, I would like to discuss an automation project.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="contact-method-card__tag">WHATSAPP</span>
+            <strong>{WHATSAPP_DISPLAY}</strong>
+            <p>Need a quick answer or want to share an idea on the go? Message us directly on WhatsApp.</p>
+            <span className="contact-method-card__cta">Chat on WhatsApp <b aria-hidden="true">↗</b></span>
+          </a>
+
+          <div className="contact-method-card contact-method-card--agent">
+            <span className="contact-method-card__tag"><i aria-hidden="true" />LIVE AI ASSISTANT</span>
+            <strong>Chat or Talk to Our AI Agent</strong>
+            <p>Explore what AutomateMind can build for your business in real time using our voice or chat assistant.</p>
+            <button
+              type="button"
+              className="contact-method-card__btn"
+              onClick={openVoiceOrChatWidget}
+            >
+              Start Live Voice / Chat <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
-        <p className="contact-methods__availability">Email is our currently configured direct contact channel.</p>
       </div>
     </section>
   )

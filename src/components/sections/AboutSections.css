@@ -335,3 +335,191 @@
     font-size: .61rem;
   }
 }
+
+/* === About Page Editorial Polish, Contrast & Tactile Motion === */
+#root .site-shell .about-page .about-page-hero__inner {
+  border-radius: 28px;
+  border: 1px solid rgb(184 134 59 / 28%);
+}
+
+#root .site-shell .about-page .about-page-hero h1 {
+  color: #fffdfa !important;
+  text-wrap: balance;
+}
+
+#root .site-shell .about-page .about-page-hero h1 em {
+  color: #d7b36a !important;
+  font-style: italic;
+}
+
+#root .site-shell .about-page .about-page-hero__copy > p {
+  color: rgb(255 253 250 / 82%) !important;
+  text-wrap: pretty;
+}
+
+#root .site-shell .about-page .about-page-hero__signature {
+  color: #e5bf75 !important;
+}
+
+#root .site-shell .about-page .about-mindset-card {
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 78%);
+}
+
+#root .site-shell .about-page .about-mindset-card__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #966924 !important;
+}
+
+#root .site-shell .about-page .about-mindset-card__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8863b;
+  animation: aboutPulse 2s ease-in-out infinite;
+}
+
+#root .site-shell .about-page .about-mindset-card__thought {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 34px 0 28px;
+}
+
+#root .site-shell .about-page .about-mindset-card__thought > div {
+  display: grid;
+  gap: 4px;
+}
+
+#root .site-shell .about-page .about-mindset-card__mascot {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 68px;
+  filter: drop-shadow(0 8px 14px rgb(16 42 58 / 18%));
+  animation: aboutFloat 3.2s ease-in-out infinite;
+}
+
+#root .site-shell .about-page .about-mindset-card__mascot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#root .site-shell .about-page .about-mindset-card__steps i {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+#root .site-shell .about-page .about-mindset-card:hover .about-mindset-card__steps i {
+  background: rgb(184 134 59 / 14%);
+  transform: translateY(-1px);
+}
+
+#root .site-shell .about-page .about-point-of-view__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  border: 0;
+}
+
+#root .site-shell .about-page .about-point,
+#root .site-shell .about-page .about-point + .about-point {
+  min-height: 0;
+  padding: 28px;
+  border: 1px solid rgb(16 42 58 / 11%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 72%);
+  box-shadow: 0 12px 30px rgb(16 42 58 / 5%);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+#root .site-shell .about-page .about-point:hover {
+  transform: translateY(-3px);
+  border-color: rgb(184 134 59 / 48%);
+  box-shadow: 0 18px 40px rgb(16 42 58 / 8%);
+}
+
+#root .site-shell .about-page .about-point__number {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(184 134 59 / 14%);
+  color: #966924 !important;
+}
+
+#root .site-shell .about-page .about-point h3 {
+  margin: 18px 0 10px;
+  font-size: 1.55rem;
+}
+
+#root .site-shell .about-page .about-point p {
+  margin: 0;
+  line-height: 1.68;
+}
+
+#root .site-shell .about-page .about-page-cta {
+  margin-top: 48px;
+  padding: 32px 36px;
+  border: 1px solid rgb(184 134 59 / 32%);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 20%, rgb(184 134 59 / 14%), transparent 60%),
+    linear-gradient(145deg, #102a3a 0%, #0b1f2c 100%);
+}
+
+#root .site-shell .about-page .about-page-cta .eyebrow {
+  color: #d7b36a !important;
+}
+
+#root .site-shell .about-page .about-page-cta h3 {
+  color: #fffdfa !important;
+}
+
+#root .site-shell .about-page .about-page-cta .primary-button {
+  border-color: #d7b36a;
+  background: #d7b36a !important;
+  color: #0b1f2c !important;
+}
+
+#root .site-shell .about-page .about-page-cta .primary-button span {
+  color: #0b1f2c !important;
+}
+
+@keyframes aboutPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes aboutFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 760px) {
+  #root .site-shell .about-page .about-page-hero__inner {
+    border-radius: 20px;
+  }
+
+  #root .site-shell .about-page .about-point-of-view__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #root .site-shell .about-page .about-point,
+  #root .site-shell .about-page .about-point + .about-point {
+    padding: 22px 20px;
+  }
+
+  #root .site-shell .about-page .about-page-cta {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .site-shell .about-page .about-mindset-card__live i,
+  #root .site-shell .about-page .about-mindset-card__mascot {
+    animation: none;
+  }
+}

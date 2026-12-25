@@ -26,7 +26,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__container">
-        <section className="site-footer__cta" aria-labelledby="site-footer-title">
+        {/* <section className="site-footer__cta" aria-labelledby="site-footer-title">
           <div className="site-footer__cta-copy">
             <span className="eyebrow">A BETTER WAY TO WORK STARTS WITH A CONVERSATION</span>
             <h2 id="site-footer-title">Let’s make room for <em>better work.</em></h2>
@@ -36,7 +36,7 @@ export function Footer() {
             <span>Talk to us</span>
             <span aria-hidden="true">↗</span>
           </Link>
-        </section>
+        </section> */}
 
         <div className="site-footer__main">
           <div className="site-footer__brand">

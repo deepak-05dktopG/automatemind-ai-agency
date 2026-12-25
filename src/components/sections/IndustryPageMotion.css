@@ -1,0 +1,434 @@
+/* Distinct Light Editorial Architectural Motion Graphics for Industries Page */
+
+.ind-stage {
+  --ind-color: #0e7490;
+  --ind-tint: rgb(14 116 144 / 10%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 290px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgb(16 42 58 / 14%);
+  background:
+    linear-gradient(90deg, rgb(16 42 58 / 3.5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(0deg, rgb(16 42 58 / 3.5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse 70% 60% at 85% 15%, var(--ind-tint), transparent 65%),
+    #fbf8f2;
+  box-shadow: inset 0 1px 0 #ffffff, 0 14px 32px rgb(16 42 58 / 6%);
+  color: #102a3a;
+  font-family: var(--font-ui, 'Manrope', sans-serif);
+  overflow: hidden;
+}
+
+.ind-stage__top,
+.ind-stage__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #556168;
+}
+
+.ind-stage__sector {
+  color: var(--ind-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ind-stage__sector i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ind-color);
+  animation: indBeacon 2s ease-in-out infinite;
+}
+
+.ind-stage__bottom {
+  padding-top: 10px;
+  border-top: 1px dashed rgb(16 42 58 / 14%);
+  font-size: 8.5px;
+}
+
+.ind-stage__canvas {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 10px 0;
+}
+
+.ind-stage[data-ind-off] * {
+  animation-play-state: paused !important;
+}
+
+.ind-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 185px;
+  overflow: visible;
+}
+
+/* --- 01 Healthcare: ECG Heartbeat + Medical Cross --- */
+.ind-ecg-line {
+  fill: none;
+  stroke: var(--ind-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: indDrawPath 3.2s ease-in-out infinite;
+}
+
+.ind-cross-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indHeartBeat 1.8s ease-in-out infinite;
+}
+
+/* --- 02 E-commerce: Conveyor Package + Scanner --- */
+.ind-pkg-move {
+  animation: indConveyor 3.4s ease-in-out infinite;
+}
+
+.ind-scan-laser {
+  animation: indLaser 1.7s ease-in-out infinite alternate;
+}
+
+/* --- 03 Real Estate: House Blueprint Draw + Pin Bounce --- */
+.ind-house-draw {
+  fill: none;
+  stroke: #102a3a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: indDrawPath 3.6s ease-in-out infinite;
+}
+
+.ind-pin-bounce {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: indBouncePin 2s ease-in-out infinite;
+}
+
+/* --- 04 Education: Graduation Cap & Milestone Arc --- */
+.ind-cap-float {
+  animation: indFloatSlow 3s ease-in-out infinite;
+}
+
+.ind-progress-arc {
+  fill: none;
+  stroke: var(--ind-color);
+  stroke-width: 2.5;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: indDrawPath 3s ease-in-out infinite;
+}
+
+/* --- 05 Professional Services: Seal Stamp & Signature --- */
+.ind-sign-stroke {
+  fill: none;
+  stroke: var(--ind-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: indDrawPath 2.8s ease-in-out infinite;
+}
+
+.ind-seal-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indSlowSpin 14s linear infinite;
+}
+
+/* --- 06 Manufacturing & Logistics: Interlocking Gears + Truck Route --- */
+.ind-gear-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indSlowSpin 8s linear infinite;
+}
+
+.ind-gear-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indSlowSpin 6s linear infinite reverse;
+}
+
+.ind-truck-drive {
+  animation: indDrive 3.5s ease-in-out infinite;
+}
+
+/* --- 07 Hospitality & Travel: Flight Arc & Compass --- */
+.ind-plane-arc {
+  fill: none;
+  stroke: var(--ind-color);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.ind-plane-fly {
+  offset-path: path('M 50 130 Q 170 25 290 120');
+  offset-rotate: auto;
+  animation: indFly 3.4s ease-in-out infinite;
+}
+
+.ind-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indHeartBeat 2.2s ease-in-out infinite;
+}
+
+/* --- 08 Startups: Growth Trajectory & Rocket --- */
+.ind-growth-line {
+  fill: none;
+  stroke: var(--ind-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: indDrawPath 3s ease-in-out infinite;
+}
+
+.ind-rocket-rise {
+  animation: indRocket 3s ease-in-out infinite;
+}
+
+/* --- Distinct Light Architectural Hero Sector Compass --- */
+.ind-compass {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgb(16 42 58 / 14%);
+  background:
+    linear-gradient(90deg, rgb(16 42 58 / 3.5%) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(0deg, rgb(16 42 58 / 3.5%) 1px, transparent 1px) 0 0 / 26px 26px,
+    radial-gradient(circle at 50% 50%, rgb(184 134 59 / 11%), transparent 64%),
+    #fbf8f2;
+  box-shadow: inset 0 1px 0 #ffffff, 0 20px 48px rgb(16 42 58 / 8%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ind-compass__head,
+.ind-compass__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #556168;
+}
+
+.ind-compass__head span:first-child { color: #966924; }
+
+.ind-compass__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  margin: 10px 0;
+}
+
+.ind-compass__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgb(184 134 59 / 45%);
+  pointer-events: none;
+}
+
+.ind-compass__ring--lg { width: 264px; height: 264px; animation: indSlowSpin 32s linear infinite; }
+.ind-compass__ring--md { width: 174px; height: 174px; border-style: solid; border-color: rgb(16 42 58 / 12%); animation: indSlowSpin 20s linear infinite reverse; }
+
+.ind-compass__center {
+  position: relative;
+  z-index: 3;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #102a3a;
+  border: 2px solid #d7b36a;
+  box-shadow: 0 12px 28px rgb(16 42 58 / 22%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fffdfa;
+}
+
+.ind-compass__center strong {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #f7e3b5;
+  line-height: 1;
+}
+
+.ind-compass__center span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #d6e2ea;
+  margin-top: 3px;
+}
+
+.ind-compass__tag {
+  position: absolute;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgb(16 42 58 / 14%);
+  box-shadow: 0 6px 16px rgb(16 42 58 / 8%);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #102a3a;
+  animation: indFloatSlow 3.4s ease-in-out infinite;
+}
+
+.ind-compass__tag--1 { top: 10px; left: 10px; animation-delay: 0s; }
+.ind-compass__tag--2 { top: 10px; right: 10px; animation-delay: 0.5s; }
+.ind-compass__tag--3 { bottom: 10px; left: 10px; animation-delay: 1s; }
+.ind-compass__tag--4 { bottom: 10px; right: 10px; animation-delay: 1.5s; }
+.ind-compass__tag--5 { top: 50%; left: 2px; transform: translateY(-50%); animation-delay: 0.8s; }
+.ind-compass__tag--6 { top: 50%; right: 2px; transform: translateY(-50%); animation-delay: 1.3s; }
+
+/* Keyframes */
+@keyframes indBeacon { 0%, 100% { opacity: 0.6; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes indDrawPath { 0% { stroke-dashoffset: 300; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -300; } }
+@keyframes indHeartBeat { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.14); } 60% { transform: scale(0.96); } }
+@keyframes indConveyor { 0% { transform: translateX(-70px); opacity: 0; } 20%, 80% { opacity: 1; } 50% { transform: translateX(0); } 100% { transform: translateX(70px); opacity: 0; } }
+@keyframes indLaser { from { opacity: 0.3; } to { opacity: 1; } }
+@keyframes indBouncePin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes indFloatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes indSlowSpin { to { transform: rotate(360deg); } }
+@keyframes indDrive { 0% { transform: translateX(-55px); } 50% { transform: translateX(55px); } 100% { transform: translateX(-55px); } }
+@keyframes indFly { 0% { offset-distance: 0%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes indRocket { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -8px); } }
+
+@media (max-width: 640px) {
+  .ind-stage {
+    aspect-ratio: 16 / 11;
+    min-height: 220px;
+    padding: 14px;
+  }
+
+  .ind-compass {
+    min-height: 330px;
+    padding: 16px;
+  }
+
+  .ind-compass__ring--lg { width: 210px; height: 210px; }
+  .ind-compass__ring--md { width: 138px; height: 138px; }
+  .ind-compass__tag { font-size: 8.5px; padding: 5px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-stage *,
+  .ind-compass * {
+    animation: none !important;
+  }
+  .ind-ecg-line,
+  .ind-house-draw,
+  .ind-progress-arc,
+  .ind-sign-stroke,
+  .ind-growth-line {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* === Hero Compass Contrast, Radial Connector Lines & Live Tag Polish === */
+#root .site-shell .ind-compass__center strong {
+  color: #f7e3b5 !important;
+}
+
+#root .site-shell .ind-compass__center span {
+  color: #d6e2ea !important;
+}
+
+.ind-compass__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #102a3a !important;
+}
+
+.ind-compass__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8863b;
+  animation: indBeacon 2s ease-in-out infinite;
+}
+
+.ind-compass__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ind-compass__lines line {
+  stroke: rgb(184 134 59 / 34%);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 5;
+}
+
+.ind-compass__pulse-dot {
+  fill: #b8863b;
+  animation: indBeacon 2.2s ease-in-out infinite;
+}
+
+.ind-compass__pulse-dot--2 { animation-delay: 0.7s; fill: #0e7490; }
+.ind-compass__pulse-dot--3 { animation-delay: 1.4s; fill: #047857; }
+
+.ind-compass__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  color: #102a3a !important;
+}
+
+.ind-compass__tag i {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgb(184 134 59 / 14%);
+  color: #966924 !important;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ind-compass__tag--1 { top: 22px; left: 20px; }
+.ind-compass__tag--2 { top: 22px; right: 20px; }
+.ind-compass__tag--3 { bottom: 22px; left: 20px; }
+.ind-compass__tag--4 { bottom: 22px; right: 20px; }
+.ind-compass__tag--5 { top: 50%; left: 10px; }
+.ind-compass__tag--6 { top: 50%; right: 10px; }

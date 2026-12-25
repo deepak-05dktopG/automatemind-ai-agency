@@ -1,4 +1,5 @@
 import { PrimaryButton } from '../Buttons'
+import { MascotGraphic } from '../motion-graphics/MascotGraphic'
 import './AboutSections.css'
 
 const pointOfView = [
@@ -38,11 +39,16 @@ export function AboutHeroSection() {
         <div className="about-mindset-card" aria-hidden="true">
           <div className="about-mindset-card__top">
             <span>OUR POINT OF VIEW</span>
-            <span>01 — 03</span>
+            <span className="about-mindset-card__live"><i />01 — 03</span>
           </div>
           <div className="about-mindset-card__thought">
-            <span>Good technology begins with</span>
-            <strong>better questions.</strong>
+            <div>
+              <span>Good technology begins with</span>
+              <strong>better questions.</strong>
+            </div>
+            <span className="about-mindset-card__mascot">
+              <MascotGraphic variant="blue" label="" />
+            </span>
           </div>
           <div className="about-mindset-card__steps">
             <div><i>01</i><span>Notice friction</span></div>

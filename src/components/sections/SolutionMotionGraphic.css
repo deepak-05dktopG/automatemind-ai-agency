@@ -1,0 +1,971 @@
+/* Unique Mascot-Driven Solution Motion Graphics with Guaranteed High-Contrast Text */
+
+.sol-motion {
+  --sol-accent: #d7b36a;
+  --sol-bright: #f7e3b5;
+  --sol-glow: rgb(215 179 106 / 22%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: var(--solution-motion-aspect-ratio, 16 / 9);
+  overflow: hidden;
+  padding: 13px 15px;
+  border-bottom: 1px solid color-mix(in srgb, var(--sol-accent) 32%, transparent);
+  background:
+    radial-gradient(ellipse 68% 65% at 86% 18%, var(--sol-glow), transparent 62%),
+    radial-gradient(ellipse 58% 58% at 12% 88%, rgb(25 58 74 / 55%), transparent 60%),
+    linear-gradient(145deg, #102a3a 0%, #0b1e2b 100%);
+  color: #fffdfa;
+  font-family: var(--font-ui, 'Manrope', sans-serif);
+  isolation: isolate;
+}
+
+/* Guarantee high-contrast readable text inside dark motion stages */
+.sol-motion :where(span, b, strong, small, p, i, div),
+.sol-hero-motion :where(span, b, strong, small, p, i, div) {
+  color: inherit;
+}
+
+.sol-motion::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 16%) 0.6px, transparent 0.7px);
+  background-size: 16px 16px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.sol-motion__head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--sol-bright) !important;
+}
+
+.sol-motion__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e6edf2 !important;
+  font-size: 8px;
+}
+
+.sol-motion__live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sol-accent);
+  box-shadow: 0 0 8px var(--sol-accent);
+  animation: solPulse 2s ease-in-out infinite;
+}
+
+.sol-motion__stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 0;
+  margin-top: 8px;
+}
+
+.sol-motion__mascot-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 35%));
+  animation: solMascotBob 3.2s ease-in-out infinite;
+}
+
+.sol-motion__mascot-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sol-motion__mascot-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0d2230;
+  border: 1px solid var(--sol-accent);
+  color: var(--sol-bright) !important;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.sol-motion[data-sol-off] * {
+  animation-play-state: paused !important;
+}
+
+@keyframes solPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes solMascotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* --- Scene 1: Conversation (Mascot + Live Chat) --- */
+.sol-scene--conversation {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sol-bubble {
+  max-width: 92%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fffdfa !important;
+}
+
+.sol-bubble--in {
+  align-self: flex-start;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  animation: solSlideUp 3.2s ease-in-out infinite;
+}
+
+.sol-bubble--out {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--sol-accent) 22%, #0d2230);
+  border: 1px solid color-mix(in srgb, var(--sol-accent) 55%, transparent);
+  color: var(--sol-bright) !important;
+  animation: solSlideUp 3.2s ease-in-out 0.6s infinite;
+}
+
+/* --- Scene 2: Knowledge / Document Scan --- */
+.sol-scene--knowledge {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.sol-doc {
+  position: relative;
+  overflow: hidden;
+  padding: 9px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sol-doc span {
+  display: block;
+  height: 4px;
+  border-radius: 99px;
+  background: rgb(255 253 250 / 36%);
+}
+
+.sol-doc span:nth-child(2) { width: 70%; }
+.sol-doc span:nth-child(3) { width: 85%; }
+
+.sol-doc__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sol-accent), transparent);
+  box-shadow: 0 0 10px var(--sol-accent);
+  animation: solScan 2.5s ease-in-out infinite;
+}
+
+.sol-arrow-pulse {
+  color: var(--sol-bright) !important;
+  font-size: 13px;
+  font-weight: 800;
+  animation: solNudge 1.8s ease-in-out infinite;
+}
+
+.sol-extract {
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--sol-accent) 18%, #0d2230);
+  border: 1px solid color-mix(in srgb, var(--sol-accent) 52%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sol-extract b {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--sol-bright) !important;
+}
+
+.sol-extract span {
+  height: 4px;
+  border-radius: 99px;
+  background: #6ee7b7;
+  width: 86%;
+  animation: solGrowX 2.5s ease-in-out infinite;
+}
+
+/* --- Scene 3: Scheduling / Booking --- */
+.sol-scene--schedule {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sol-slot {
+  padding: 8px 4px;
+  border-radius: 9px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 8%);
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #eef4f7 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sol-slot small {
+  font-size: 7px;
+  color: #b8c7d1 !important;
+}
+
+.sol-slot--active {
+  border-color: var(--sol-accent);
+  background: color-mix(in srgb, var(--sol-accent) 24%, #0d2230);
+  color: #fffdfa !important;
+  box-shadow: 0 0 16px var(--sol-glow);
+  animation: solSlotPop 2.6s ease-in-out infinite;
+}
+
+.sol-slot--active small {
+  color: #6ee7b7 !important;
+}
+
+/* --- Scene 4: Agentic Multi-Step Plan --- */
+.sol-scene--agentic {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sol-step-row {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  font-size: 9px;
+  font-weight: 600;
+  color: #fffdfa !important;
+}
+
+.sol-step-row i {
+  font-style: normal;
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--sol-bright) !important;
+}
+
+.sol-step-row b {
+  font-size: 8.5px;
+  color: #6ee7b7 !important;
+}
+
+.sol-step-row--active {
+  border-color: var(--sol-accent);
+  background: color-mix(in srgb, var(--sol-accent) 20%, #0d2230);
+  animation: solGlowRow 2.4s ease-in-out infinite;
+}
+
+/* --- Scene 5: Dual Mascot Sync / Handoff --- */
+.sol-scene--sync {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sol-wire {
+  position: relative;
+  flex: 1 1 auto;
+  height: 2px;
+  background: color-mix(in srgb, var(--sol-accent) 40%, transparent);
+  border-radius: 99px;
+}
+
+.sol-wire i {
+  position: absolute;
+  top: -3.5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sol-bright);
+  box-shadow: 0 0 10px var(--sol-accent);
+  animation: solPacket 1.8s ease-in-out infinite;
+}
+
+/* --- Scene 6: Process Pipeline --- */
+.sol-scene--pipeline {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sol-pipe-track {
+  position: relative;
+  height: 8px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
+}
+
+.sol-pipe-track i {
+  display: block;
+  height: 100%;
+  width: 68%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--sol-accent), #6ee7b7);
+  animation: solPipeFill 2.8s ease-in-out infinite;
+}
+
+.sol-pipe-tags {
+  display: flex;
+  gap: 5px;
+}
+
+.sol-pipe-tags span {
+  flex: 1;
+  padding: 5px 4px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 15%);
+  text-align: center;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #fffdfa !important;
+}
+
+/* --- Scene 7: Metrics / Workspace --- */
+.sol-scene--metrics {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+.sol-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 58px;
+  padding: 7px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 14%);
+}
+
+.sol-bars i {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, var(--sol-bright), color-mix(in srgb, var(--sol-accent) 40%, transparent));
+  transform-origin: bottom;
+  animation: solBarPulse 2.4s ease-in-out infinite;
+}
+
+.sol-bars i:nth-child(1) { height: 48%; animation-delay: 0s; }
+.sol-bars i:nth-child(2) { height: 76%; animation-delay: 0.25s; }
+.sol-bars i:nth-child(3) { height: 62%; animation-delay: 0.5s; }
+.sol-bars i:nth-child(4) { height: 94%; animation-delay: 0.75s; background: linear-gradient(180deg, #6ee7b7, rgb(110 231 183 / 35%)); }
+
+.sol-stat-box {
+  padding: 8px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--sol-accent) 18%, #0d2230);
+  border: 1px solid color-mix(in srgb, var(--sol-accent) 48%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sol-stat-box b {
+  font-size: 11px;
+  color: #fffdfa !important;
+}
+
+.sol-stat-box span {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #6ee7b7 !important;
+  letter-spacing: 0.06em;
+}
+
+/* --- Scene 8: Platform / Portal / Search --- */
+.sol-scene--platform {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sol-search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 11%);
+  border: 1px solid color-mix(in srgb, var(--sol-accent) 55%, transparent);
+  font-size: 9px;
+  font-weight: 600;
+  color: #fffdfa !important;
+}
+
+.sol-search-bar i {
+  font-style: normal;
+  color: #6ee7b7 !important;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.sol-cards-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sol-cards-mini span {
+  height: 26px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  animation: solCardFloat 3s ease-in-out infinite;
+}
+
+.sol-cards-mini span:nth-child(2) {
+  animation-delay: 0.35s;
+  border-color: var(--sol-accent);
+}
+
+.sol-cards-mini span:nth-child(3) { animation-delay: 0.7s; }
+
+/* --- Scene 9: Custom Blueprint Orbit --- */
+.sol-scene--blueprint {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sol-bp-ring {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--sol-accent) 65%, transparent);
+  animation: solSpin 14s linear infinite;
+}
+
+.sol-bp-core {
+  position: relative;
+  z-index: 2;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--sol-accent);
+  background: #0d2230;
+  color: var(--sol-bright) !important;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 22px var(--sol-glow);
+}
+
+/* --- Solutions Hero Visual (SolutionsHeroMotion) --- */
+.sol-hero-motion {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgb(184 134 59 / 38%);
+  background:
+    radial-gradient(ellipse 70% 60% at 75% 20%, rgb(184 134 59 / 18%), transparent 60%),
+    linear-gradient(145deg, #102a3a 0%, #0b1f2c 100%);
+  box-shadow: 0 24px 56px rgb(16 42 58 / 18%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fffdfa !important;
+  overflow: hidden;
+}
+
+.sol-hero-motion__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f7e3b5 !important;
+}
+
+.sol-hero-motion__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.sol-hero-node {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 8%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: solCardFloat 4s ease-in-out infinite;
+}
+
+.sol-hero-node:nth-child(2) { animation-delay: 0.4s; border-color: rgb(215 179 106 / 45%); }
+.sol-hero-node:nth-child(3) { animation-delay: 0.8s; }
+.sol-hero-node:nth-child(4) { animation-delay: 1.2s; border-color: rgb(110 231 183 / 40%); }
+
+.sol-hero-node span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f7e3b5 !important;
+}
+
+.sol-hero-node strong {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #fffdfa !important;
+}
+
+.sol-hero-node small {
+  font-size: 10.5px;
+  color: #d6e2ea !important;
+}
+
+.sol-hero-motion__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  font-size: 10px;
+  font-weight: 700;
+  color: #6ee7b7 !important;
+  letter-spacing: 0.08em;
+}
+
+/* Guaranteed readable card text on light Solutions cards */
+#root .site-shell .solutions-page .solution-blueprint-card__content h3 {
+  color: #102a3a !important;
+}
+
+#root .site-shell .solutions-page .solution-blueprint-card__content p {
+  color: #46545d !important;
+}
+
+#root .site-shell .solutions-page .solution-blueprint-card__index,
+#root .site-shell .solutions-page .solution-blueprint-card__marker {
+  color: #966924 !important;
+}
+
+/* Keyframes */
+@keyframes solSlideUp {
+  0%, 100% { transform: translateY(3px); opacity: 0.88; }
+  50% { transform: translateY(0); opacity: 1; }
+}
+@keyframes solScan {
+  0% { top: 10%; }
+  50% { top: 82%; }
+  100% { top: 10%; }
+}
+@keyframes solNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+@keyframes solGrowX {
+  0%, 100% { transform: scaleX(0.75); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes solSlotPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes solGlowRow {
+  0%, 100% { border-color: rgb(215 179 106 / 35%); }
+  50% { border-color: rgb(215 179 106 / 90%); }
+}
+@keyframes solPacket {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 9px); opacity: 0; }
+}
+@keyframes solPipeFill {
+  0% { width: 28%; }
+  50% { width: 88%; }
+  100% { width: 28%; }
+}
+@keyframes solBarPulse {
+  0%, 100% { transform: scaleY(0.82); }
+  50% { transform: scaleY(1.04); }
+}
+@keyframes solCardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes solSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-motion *,
+  .sol-hero-motion * {
+    animation: none !important;
+  }
+}
+
+/* === Mobile Fit + 3 Additional Unique Rich Scenes (Routing, Notify, Summarize) === */
+.sol-motion::after {
+  content: '';
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--sol-accent) 28%, transparent);
+  pointer-events: none;
+  z-index: 1;
+  animation: solSpin 22s linear infinite;
+}
+
+/* Scene 10: Smart Routing Hub */
+.sol-scene--routing {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sol-route-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(255 255 255 / 13%);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #fffdfa !important;
+}
+
+.sol-route-row i {
+  font-style: normal;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--sol-accent) 24%, #0d2230);
+  border: 1px solid color-mix(in srgb, var(--sol-accent) 55%, transparent);
+  color: var(--sol-bright) !important;
+  font-size: 7.5px;
+  animation: solSlotPop 2.4s ease-in-out infinite;
+}
+
+.sol-route-row:nth-child(2) i { animation-delay: 0.45s; }
+.sol-route-row:nth-child(3) i { animation-delay: 0.9s; }
+
+/* Scene 11: Live Notifications / Alerts */
+.sol-scene--notify {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sol-toast {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #fffdfa !important;
+  animation: solSlideUp 2.8s ease-in-out infinite;
+}
+
+.sol-toast:nth-child(2) {
+  animation-delay: 0.55s;
+  border-color: color-mix(in srgb, var(--sol-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--sol-accent) 16%, #0d2230);
+}
+
+.sol-toast i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 8px #6ee7b7;
+}
+
+/* Scene 12: Summarize / Condense */
+.sol-scene--summarize {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 0.9fr auto 1.1fr;
+  align-items: center;
+  gap: 7px;
+}
+
+.sol-raw-lines {
+  padding: 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(255 255 255 / 13%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sol-raw-lines span {
+  height: 3px;
+  border-radius: 99px;
+  background: rgb(255 253 250 / 32%);
+}
+
+.sol-sum-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sol-sum-pills b {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--sol-accent) 20%, #0d2230);
+  border: 1px solid color-mix(in srgb, var(--sol-accent) 50%, transparent);
+  color: var(--sol-bright) !important;
+  font-size: 8px;
+  animation: solCardFloat 2.8s ease-in-out infinite;
+}
+
+.sol-sum-pills b:nth-child(2) { animation-delay: 0.4s; }
+
+/* Mobile Fit: prevent clipping on narrow phones */
+@media (max-width: 640px) {
+  .sol-motion {
+    aspect-ratio: auto !important;
+    min-height: 196px;
+    padding: 12px;
+  }
+
+  .sol-motion__stage {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .sol-motion__mascot-wrap {
+    width: 44px;
+    height: 52px;
+  }
+
+  .sol-hero-motion {
+    min-height: 0;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .sol-hero-motion__grid {
+    gap: 9px;
+    margin: 16px 0;
+  }
+
+  .sol-hero-node {
+    padding: 11px;
+  }
+}
+
+/* === Solutions Hero Live Orbiting Motion Graphic === */
+.sol-hero-stage-anim {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 270px;
+  margin: 14px 0;
+  display: grid;
+  place-items: center;
+}
+
+.sol-hero-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgb(215 179 106 / 34%);
+  pointer-events: none;
+}
+
+.sol-hero-orbit--outer {
+  width: 248px;
+  height: 248px;
+  animation: solSpin 28s linear infinite;
+}
+
+.sol-hero-orbit--inner {
+  width: 162px;
+  height: 162px;
+  border-style: solid;
+  border-color: rgb(110 231 183 / 24%);
+  animation: solSpin 18s linear infinite reverse;
+}
+
+.sol-hero-hub {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  border: 1px solid rgb(215 179 106 / 52%);
+  background: rgb(13 34 48 / 92%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 32%), 0 0 28px rgb(215 179 106 / 16%);
+  text-align: center;
+}
+
+.sol-hero-hub__mascot {
+  width: 44px;
+  height: 52px;
+  animation: solMascotBob 3s ease-in-out infinite;
+}
+
+.sol-hero-hub strong {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #fffdfa !important;
+  line-height: 1;
+}
+
+.sol-hero-hub small {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #d7b36a !important;
+  text-transform: uppercase;
+}
+
+.sol-hero-sat {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: rgb(16 42 58 / 92%);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
+  animation: solCardFloat 3.6s ease-in-out infinite;
+}
+
+.sol-hero-sat__bot {
+  width: 26px;
+  height: 31px;
+  flex: 0 0 26px;
+}
+
+.sol-hero-sat b {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #fffdfa !important;
+  line-height: 1.15;
+}
+
+.sol-hero-sat small {
+  display: block;
+  font-size: 8px;
+  color: #cfe0ea !important;
+}
+
+.sol-hero-sat--1 { top: 8px; left: 4px; animation-delay: 0s; border-color: rgb(75 175 255 / 42%); }
+.sol-hero-sat--2 { bottom: 8px; right: 4px; animation-delay: 0.7s; border-color: rgb(250 128 111 / 42%); }
+.sol-hero-sat--3 { top: 14px; right: 8px; animation-delay: 1.2s; border-color: rgb(181 217 75 / 42%); }
+.sol-hero-sat--4 { bottom: 14px; left: 8px; animation-delay: 1.7s; border-color: rgb(110 231 183 / 42%); }
+
+.sol-hero-pulse {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d7b36a;
+  box-shadow: 0 0 10px #d7b36a;
+  z-index: 2;
+}
+
+.sol-hero-pulse--a {
+  top: 28%;
+  left: 26%;
+  animation: solPulse 2.2s ease-in-out infinite;
+}
+
+.sol-hero-pulse--b {
+  bottom: 26%;
+  right: 26%;
+  background: #6ee7b7;
+  box-shadow: 0 0 10px #6ee7b7;
+  animation: solPulse 2.2s ease-in-out 1.1s infinite;
+}

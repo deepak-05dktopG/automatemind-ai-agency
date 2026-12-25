@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import { navItems, serviceData, solutionData } from '../data/siteData'
 import logoImg from '../assets/agency_logo.png'
 import { AgencyName } from './AgencyName'
+import './Navbar.css'
 
 const industryAnchors = {
   'Healthcare & Clinics': 'healthcare-clinics',
@@ -25,7 +26,7 @@ export function Navbar() {
   const mobileGroups = {
     Services: serviceData.slice(0, 5).map((item) => item.title),
     Solutions: solutionData.slice(0, 5),
-    Industries: Object.keys(industryAnchors),
+    Industries: Object.keys(industryAnchors).slice(0, 5),
   }
 
   const createSubmenuPath = (label, item) => {
@@ -63,8 +64,17 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
+    if (!menuOpen) return () => {
+      document.body.style.overflow = ''
+    }
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') closeMobileMenu()
+    }
+    window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
     }
   }, [menuOpen])
 
@@ -83,60 +93,68 @@ export function Navbar() {
             ×
           </button>
         </div>
-        {navItems.map((item) => {
-          const items = mobileGroups[item.label]
+        <div className="mobile-menu-body">
+          {navItems.map((item) => {
+            const items = mobileGroups[item.label]
 
-          if (!items) {
+            if (!items) {
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={({ isActive }) => `mobile-link${isActive ? ' active' : ''}`}
+                  end={item.path === '/'}
+                  onClick={closeMobileMenu}
+                >
+                  {item.label}
+                </NavLink>
+              )
+            }
+
+            const isExpanded = expandedMenu === item.label
+
             return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={({ isActive }) => `mobile-link${isActive ? ' active' : ''}`}
-                end={item.path === '/'}
-                onClick={closeMobileMenu}
-              >
-                {item.label}
-              </NavLink>
-            )
-          }
-
-          const isExpanded = expandedMenu === item.label
-
-          return (
-            <div className={`mobile-group${isExpanded ? ' open' : ''}`} key={item.path}>
-              <button
-                type="button"
-                className="mobile-group-toggle"
-                aria-expanded={isExpanded}
-                onClick={() => toggleMobileGroup(item.label)}
-              >
-                <span>{item.label}</span>
-                <span className="mobile-group-icon" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
-              </button>
-              <div className="mobile-group-links">
-                {items.map((subItem) => (
-                  <NavLink
-                    key={subItem}
-                    to={createSubmenuPath(item.label, subItem)}
-                    className="mobile-sub-link"
-                    onClick={closeMobileMenu}
-                  >
-                    <span>{subItem}</span>
+              <div className={`mobile-group${isExpanded ? ' open' : ''}`} key={item.path}>
+                <button
+                  type="button"
+                  className="mobile-group-toggle"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggleMobileGroup(item.label)}
+                >
+                  <span>{item.label}</span>
+                  <span className="mobile-group-icon" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
+                </button>
+                <div className="mobile-group-links">
+                  {items.map((subItem) => (
+                    <NavLink
+                      key={subItem}
+                      to={createSubmenuPath(item.label, subItem)}
+                      className="mobile-sub-link"
+                      onClick={closeMobileMenu}
+                    >
+                      <span>{subItem}</span>
+                      <span aria-hidden="true">↗</span>
+                    </NavLink>
+                  ))}
+                  <NavLink to={item.path} className="mobile-sub-link mobile-sub-link--more" onClick={closeMobileMenu}>
+                    <span>See More</span>
                     <span aria-hidden="true">↗</span>
                   </NavLink>
-                ))}
-                <NavLink to={item.path} className="mobile-sub-link mobile-sub-link--more" onClick={closeMobileMenu}>
-                  <span>See More</span>
-                  <span aria-hidden="true">↗</span>
-                </NavLink>
+                </div>
               </div>
-            </div>
-          )
-        })}
-        <Link to="/contact" className="button primary-button mobile-cta" onClick={closeMobileMenu}>
-          <span>Start a Conversation</span>
-          <span className="button-arrow">→</span>
-        </Link>
+            )
+          })}
+        </div>
+        <div className="mobile-menu-foot">
+          <Link to="/contact" className="button primary-button mobile-cta" onClick={closeMobileMenu}>
+            <span>Start a Conversation</span>
+            <span className="button-arrow">→</span>
+          </Link>
+          <a className="mobile-menu-email" href="mailto:hello@automatemind.com" onClick={closeMobileMenu}>
+            <span>hello@automatemind.com</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </>
   )

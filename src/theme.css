@@ -2924,3 +2924,173 @@ body::before {
     transition: none;
   }
 }
+/* === UI/UX Pro Max: Pixel-level Homepage Polish === */
+#root .site-shell {
+  overflow-x: clip;
+}
+
+#root .site-shell :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+#root .site-shell :where(p) {
+  text-wrap: pretty;
+}
+
+/* WCAG AA eyebrow & accent contrast on light vs dark surfaces */
+#root .site-shell :where(.hero-reference, .problem-section, #what-we-build-section, .homepage-solutions, .homepage-industries, .homepage-final-cta) :where(.eyebrow, .capability-section__eyebrow) {
+  color: #966924 !important;
+}
+
+#root .site-shell :where(.homepage-how-it-works, .homepage-outcomes) :where(.eyebrow, .num, .homepage-how-it-works__closing, h2 em) {
+  color: #D7B36A !important;
+}
+
+/* Consistent subtle elevation on industry cards (no jarring 7px jump) */
+#root .site-shell .homepage-industries__industry:hover {
+  transform: translateY(-3px);
+}
+
+/* Hero mobile clearance: prevent navbar overlap at top & scroll-indicator overlap on CTA buttons */
+@media (max-width: 700px) {
+  #root .site-shell .hero-reference .skeleton-hero__inner--home {
+    padding: 88px 0 84px;
+  }
+
+  #root .site-shell #home-hero .hero-scroll-indicator {
+    bottom: 20px;
+  }
+
+  #root .site-shell .homepage-outcomes__ledger-head .home-avatar-guide--left {
+    margin-left: 0;
+  }
+}
+
+/* Prevent negative left margin from clipping Freddy on mobile containers */
+@media (max-width: 960px) {
+  #root .site-shell .home-avatar-guide--left {
+    margin-left: 0;
+  }
+}
+
+/* === Match Homepage Hero Reference Design === */
+#root .site-shell #home-hero.hero-reference {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(ellipse 65% 55% at 50% 42%, rgb(184 134 59 / 8%), transparent 62%);
+}
+
+#root .site-shell #home-hero .skeleton-hero__inner--home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(82px, 11svh, 110px) 0 clamp(68px, 9svh, 92px);
+}
+
+#root .site-shell #home-hero .skeleton-hero__inner--home > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+#root .site-shell #home-hero .home-avatar-guide {
+  --home-avatar-size: clamp(60px, 6vw, 76px);
+  gap: 12px;
+}
+
+#root .site-shell #home-hero .home-avatar-guide__robot {
+  transform: translateY(4px) rotate(10deg);
+}
+
+#root .site-shell #home-hero h1 {
+  margin: 26px 0 22px;
+  font-size: clamp(2.85rem, 5.4vw, 5.3rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #202124;
+}
+
+#root .site-shell #home-hero h1 > span {
+  color: #202124;
+}
+
+#root .site-shell #home-hero h1 > em {
+  margin-top: 0.06em;
+  color: #b8863b !important;
+  font-style: italic;
+}
+
+#root .site-shell #home-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: #556168;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  font-style: normal;
+  line-height: 1.65;
+}
+
+#root .site-shell #home-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+#root .site-shell #home-hero .primary-button,
+#root .site-shell #home-hero .secondary-button {
+  min-width: 214px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+}
+
+#root .site-shell #home-hero .primary-button,
+#root .site-shell #home-hero .primary-button :where(span, .button-arrow) {
+  color: #fffdfa !important;
+}
+
+#root .site-shell #home-hero .secondary-button {
+  border: 1px solid rgb(184 134 59 / 55%);
+  background: rgb(255 255 255 / 55%);
+  color: #202124;
+}
+
+#root .site-shell #home-hero .secondary-button:hover {
+  background: #ffffff;
+  border-color: #b8863b;
+}
+
+@media (min-width: 960px) {
+  #root .site-shell #home-hero .skeleton-hero__inner--home {
+    padding: 96px 0 84px;
+  }
+
+  #root .site-shell #home-hero .hero-reference__desktop-break {
+    display: inline;
+  }
+
+  #root .site-shell #home-hero h1 {
+    margin: 28px 0 24px;
+    font-size: clamp(3.6rem, 4.8vw, 5.15rem);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+
+  #root .site-shell #home-hero p {
+    font-size: 1.08rem;
+    line-height: 1.62;
+  }
+
+  #root .site-shell #home-hero .hero-actions {
+    gap: 14px;
+    margin-top: 34px;
+  }
+}

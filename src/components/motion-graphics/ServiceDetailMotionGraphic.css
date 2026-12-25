@@ -1391,3 +1391,71 @@
     transition: none !important;
   }
 }
+
+/* === Enhanced Per-Service Motion Graphic Polish === */
+.service-motion {
+  border-color: color-mix(in srgb, var(--motion-accent, #d7b36a) 26%, rgb(255 255 255 / 12%));
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.service-entry:hover .service-motion {
+  border-color: color-mix(in srgb, var(--motion-accent, #d7b36a) 55%, rgb(255 255 255 / 22%));
+  box-shadow:
+    0 24px 52px rgb(7 21 34 / 22%),
+    0 0 0 1px color-mix(in srgb, var(--motion-accent, #d7b36a) 22%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 12%);
+}
+
+/* Readable crisp telemetry bars */
+.service-motion__topbar,
+.service-motion__footer {
+  font-size: clamp(7.5px, 1.45cqw, 10px);
+  letter-spacing: 0.11em;
+}
+
+.service-motion__status i,
+.service-motion__footer-signal i {
+  box-shadow: 0 0 8px var(--motion-accent, #d7b36a);
+  animation: serviceStatusPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes serviceStatusPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+/* Crisp glassmorphic cards inside scenes */
+.service-motion__card,
+.service-motion__plan > div,
+.service-motion__app-node {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Mobile aspect-ratio & readable sizing */
+@media (max-width: 640px) {
+  .service-motion {
+    min-height: 240px;
+    aspect-ratio: 1.24;
+    border-radius: 14px;
+    padding: 4.5%;
+  }
+
+  .service-motion__topbar,
+  .service-motion__footer {
+    font-size: clamp(7px, 2cqw, 9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-motion__status i,
+  .service-motion__footer-signal i {
+    animation: none;
+  }
+}

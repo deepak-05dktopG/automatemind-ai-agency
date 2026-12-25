@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
-  ContactFinalSection,
   ContactFormSection,
   ContactHeroSection,
   ContactMethodsSection,
@@ -51,9 +50,8 @@ export function ContactPage() {
     <div className="contact-page">
       <ContactHeroSection />
       <ContactFormSection />
-      <ContactNextStepsSection />
       <ContactMethodsSection />
-      <ContactFinalSection />
+      <ContactNextStepsSection />
     </div>
   )
 }

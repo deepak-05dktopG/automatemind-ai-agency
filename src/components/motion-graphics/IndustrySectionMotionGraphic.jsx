@@ -144,7 +144,7 @@ export function IndustrySectionMotionGraphic({ index }) {
         card.dataset.indOn = ''
         startObserver.disconnect()
       }
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.35 })
+    }, { rootMargin: '0px 0px 40px 0px', threshold: 0.12 })
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) delete card.dataset.indOff
       else card.dataset.indOff = ''

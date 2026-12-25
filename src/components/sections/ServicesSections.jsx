@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ServiceDetailMotionGraphic } from '../motion-graphics/ServiceDetailMotionGraphic'
 import { ServicesMotion } from '../motion-graphics/ServicesMotion'
 import './ServicesSections.css'
+import './ServicesPageRedesign.css'
 
 const serviceSpecs = [
   {
@@ -149,7 +150,9 @@ export function ServicesPageContent() {
             <span className="services-kicker">AUTOMATEMIND / SERVICES</span>
             <h1>Services built<br /><em>around the work.</em></h1>
             <p>Practical AI, automation, and software services for businesses ready to work better.</p>
-            <a className="services-mobile-action" href="#services-catalogue">See all services <span>↓</span></a>
+            <div className="services-hero__actions">
+              <a className="services-mobile-action" href="#services-catalogue">Explore all 9 services <span>↓</span></a>
+            </div>
           </div>
           <div className="services-hero__visual capability-section__visual">
             <ServicesMotion />

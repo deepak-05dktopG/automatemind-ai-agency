@@ -29,10 +29,10 @@ export function HomeHeroSection() {
             </div>
           </HomeAvatarGuide>
           <h1>
-            <span>Make Your Business Work Smarter.</span>
-            <em>Automate the Work. Accelerate the Growth.</em>
+            <span>Make Your Business Work<br className="hero-reference__desktop-break" /> Smarter.</span>
+            <em>Automate the Work. Accelerate the<br className="hero-reference__desktop-break" /> Growth.</em>
           </h1>
-          <p><em>We turn repetitive processes into intelligent systems that save time,<br />reduce complexity, and help your business grow.</em></p>
+          <p>We turn repetitive processes into intelligent systems that save time,<br />reduce complexity, and help your business grow.</p>
           <div className="hero-actions">
             <PrimaryButton to="/contact">Start a Conversation</PrimaryButton>
             <SecondaryButton to="/how-we-work">See How We Work →</SecondaryButton>

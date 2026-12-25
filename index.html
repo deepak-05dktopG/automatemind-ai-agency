@@ -4,10 +4,90 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#E8D2C4" />
-    <style id="am-loader-critical">
-      #am-loader { display: none !important; }
+    <meta name="theme-color" content="#F8F5EF" />
+    <script>document.documentElement.classList.add('am-boot')</script>
+    <style id="am-loader-css">
+      #am-loader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background-color:#F8F5EF;color:#102A3A;overflow:hidden;touch-action:none;overscroll-behavior:contain;animation:am-fs 0s linear 90s forwards}
+      @keyframes am-fs{to{visibility:hidden;pointer-events:none}}
+      html.am-boot #root{visibility:hidden;animation:am-unhide 0s linear 95s forwards}
+      html.am-boot body>*:not(#am-loader):not(#root):not(script):not(style):not(link):not(meta):not(noscript){visibility:hidden}
+      @keyframes am-unhide{to{visibility:visible}}
+      #am-loader *{box-sizing:border-box}
+      #am-loader .am-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+      #am-loader .am-sent{position:absolute;width:0;height:0;visibility:hidden}
+      .am-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,16px)}
+      .am-svg{display:block;width:min(54vw,38vh,250px);height:auto;overflow:visible}
+      .am-text{display:grid;justify-items:center;align-items:start;width:min(88vw,430px);min-height:6.2em}
+      .am-text>*{grid-area:1/1}
+      .am-welcome{margin:0;text-align:center;opacity:0}
+      .am-brand{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px}
+      .am-brand__logo{width:28px;height:28px;object-fit:contain}
+      .am-brand__name{font:700 1rem/1 "Manrope",system-ui,sans-serif;letter-spacing:-.01em}
+      .am-brand__name span:first-child{color:#102A3A}
+      .am-brand__name span:last-child{color:#B8863B}
+      .am-note{width:100%;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s ease}
+      .am-note__t{margin:0;font:500 clamp(13px,2.5vw,15px)/1.5 "Manrope",system-ui,sans-serif;color:#556168}
+      .am-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.8rem}
+      .am-actions[hidden]{display:none}
+      .am-actions button{font:700 .8rem "Manrope",system-ui,sans-serif;color:#102A3A;background:#fff;border:1px solid rgba(184,134,59,.55);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;pointer-events:auto}
+      .am-w1{margin:0;font:600 clamp(28px,5vw,38px)/1.05 "Cormorant Garamond",Georgia,serif;color:#B8863B}
+      .am-w2{margin:.25em 0 0;font:500 clamp(13px,2.2vw,15px)/1.4 "Manrope",system-ui,sans-serif;color:#46545D}
+      .lines{filter:drop-shadow(0 0 2px rgba(184,134,59,.35))}
+      .seg{stroke-dasharray:1;stroke-dashoffset:0}
+      .seg2{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+      .seg2.cy{stroke:#56D4EC}
+      .am-tip{fill:#D7B36A;opacity:0;filter:drop-shadow(0 0 5px #B8863B)}
+      .am-wipe{transform:translateX(430px)}
+      .am-wline{transform:translateX(450px);opacity:0;filter:drop-shadow(0 0 6px #D7B36A)}
+      .sparkle{opacity:0;transform-box:fill-box;transform-origin:center}
+      .p-bounce{transform-origin:200px 412px}.p-head{transform-origin:200px 275px}.p-ant{transform-origin:200px 100px}.eyes-g{transform-origin:200px 192px}.chest-dot{transform-origin:200px 330px}.arm{transform-origin:0 -30px}
+      .s-draw .seg{animation:am-draw calc(var(--t,.4s) * .48) cubic-bezier(.45,.05,.3,1) calc(var(--d,0s) * .32) both}
+      @supports (offset-path:path('M0 0')){.s-draw .am-tip{animation:am-tip calc(var(--t,.4s) * .48) cubic-bezier(.45,.05,.3,1) calc(var(--d,0s) * .32) both}}
+      .s-draw #am-e-draw{animation:am-end 1.05s linear both}
+      @keyframes am-draw{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+      @keyframes am-tip{0%{offset-distance:0%;opacity:0}6%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+      @keyframes am-end{from{opacity:0}to{opacity:0}}
+      .s-detail .lines{animation:am-pulse .35s ease both}
+      .s-detail .seg2{animation:am-draw .28s cubic-bezier(.45,.05,.3,1) calc(var(--d,0s) * .25) both}
+      .s-detail #am-e-detail{animation:am-end .35s linear both}
+      @keyframes am-pulse{0%,100%{filter:drop-shadow(0 0 2px rgba(184,134,59,.35));stroke:#B8863B}45%{filter:drop-shadow(0 0 8px rgba(215,179,106,.95));stroke:#D7B36A}}
+      .s-color .am-wipe{animation:am-wipe .48s cubic-bezier(.55,0,.25,1) both}
+      .s-color .am-wline{animation:am-wline .48s cubic-bezier(.55,0,.25,1) both}
+      .s-color .lines{animation:am-linesout .35s ease .2s both}
+      .s-color #am-e-color{animation:am-end .5s linear both}
+      @keyframes am-wipe{from{transform:translateX(430px)}to{transform:translateX(-60px)}}
+      @keyframes am-wline{0%{transform:translateX(430px);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translateX(-60px);opacity:0}}
+      @keyframes am-linesout{to{opacity:0}}
+      .s-alive .p-bounce{animation:am-settle .35s ease-out both}
+      .s-alive .eyes-g{animation:am-blink .24s ease .08s both}
+      .s-alive .arm-l{animation:am-open-l .28s ease-out .08s both}
+      .s-alive .arm-r{animation:am-open-r .28s ease-out .08s both}
+      .s-alive #am-e-alive{animation:am-end .32s linear both}
+      @keyframes am-settle{0%{transform:scale(1,1)}35%{transform:scale(1.03,.96)}100%{transform:scale(1,1)}}
+      @keyframes am-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+      @keyframes am-open-l{from{transform:rotate(0)}to{transform:rotate(16deg)}}
+      @keyframes am-open-r{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+      .s-wait .p-head{animation:am-wait-head 3.5s ease-in-out infinite}
+      .s-wait .eyes-g{animation:am-wait-blink 4s ease-in-out infinite}
+      @keyframes am-wait-head{0%,100%{transform:rotate(0)}35%{transform:rotate(-2.5deg)}70%{transform:rotate(2deg)}}
+      @keyframes am-wait-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+      .signal{opacity:0}.s-note1 .signal{opacity:1}.s-note1 .am-note{opacity:1}
+      .s-wave .arm-r{animation:am-wave .45s ease-in-out both}
+      .s-wave .sparkle{animation:am-spark .45s ease-in-out .05s both}
+      .s-wave .am-welcome{animation:am-text .35s ease both}
+      .s-wave #am-e-wave{animation:am-end .45s linear both}
+      @keyframes am-wave{0%{transform:rotate(-16deg)}40%{transform:rotate(-105deg)}75%{transform:rotate(-88deg)}100%{transform:rotate(-16deg)}}
+      @keyframes am-spark{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(.4)}}
+      @keyframes am-text{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+      #am-loader.s-exit{pointer-events:none;animation:am-fade .35s ease .05s both}
+      .s-exit .am-stage{animation:am-up .38s cubic-bezier(.5,0,.2,1) both}
+      .s-exit #am-e-exit{animation:am-end .4s linear both}
+      @keyframes am-up{from{transform:translateY(0) scale(1)}to{transform:translateY(-5vh) scale(1.04)}}
+      @keyframes am-fade{to{opacity:0}}
+      @media (prefers-reduced-motion:reduce){#am-loader,#am-loader *{animation:none!important}}
+      .s-static .am-fill{mask:none}.s-static .lines,.s-static .sparkle,.s-static .am-wline{display:none}.s-static .am-welcome{opacity:1}
     </style>
+    <noscript><style>#am-loader{display:none!important}</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,11 +105,11 @@
       <div class="am-stage">
         <svg class="am-svg" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
           <defs>
-            <radialGradient id="am-gBody" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#C7A9A3"/><stop offset=".5" stop-color="#9E8189"/><stop offset="1" stop-color="#6B5560"/></radialGradient>
-            <linearGradient id="am-gEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7A9A3"/><stop offset="1" stop-color="#9E8189"/></linearGradient>
-            <radialGradient id="am-gGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F7EFE7"/><stop offset=".55" stop-color="#C7A9A3"/><stop offset="1" stop-color="#9E8189"/></radialGradient>
-            <linearGradient id="am-gVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E3239"/><stop offset="1" stop-color="#6B5560"/></linearGradient>
-            <linearGradient id="am-gEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFE7"/><stop offset="1" stop-color="#C7A9A3"/></linearGradient>
+            <radialGradient id="am-gBody" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#F6DC96"/><stop offset=".5" stop-color="#D7B36A"/><stop offset="1" stop-color="#9E7128"/></radialGradient>
+            <linearGradient id="am-gEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4BE73"/><stop offset="1" stop-color="#9E7128"/></linearGradient>
+            <radialGradient id="am-gGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF4C8"/><stop offset=".55" stop-color="#E8C166"/><stop offset="1" stop-color="#B8863B"/></radialGradient>
+            <linearGradient id="am-gVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132D3E"/><stop offset="1" stop-color="#091822"/></linearGradient>
+            <linearGradient id="am-gEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6FAFF"/><stop offset="1" stop-color="#56D4EC"/></linearGradient>
             <radialGradient id="am-gShine" cx=".3" cy=".18" r=".62"><stop offset="0" stop-color="#F7EFE7" stop-opacity=".42"/><stop offset="1" stop-color="#F7EFE7" stop-opacity="0"/></radialGradient>
             <linearGradient id="am-gWipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7EFE7" stop-opacity="0"/><stop offset=".06" stop-color="#F7EFE7"/><stop offset="1" stop-color="#F7EFE7"/></linearGradient>
             <linearGradient id="am-gLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7A9A3" stop-opacity="0"/><stop offset=".5" stop-color="#F7EFE7"/><stop offset="1" stop-color="#C7A9A3" stop-opacity="0"/></linearGradient>
@@ -46,22 +126,22 @@
               <g transform="translate(97 322) rotate(25)"><g class="arm arm-l"><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gBody)"/><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gShine)"/></g></g>
               <g transform="translate(303 322) rotate(-25)"><g class="arm arm-r"><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gBody)"/><path d="M-20 -28A20 20 0 0 1 20 -28V28A20 20 0 0 1 -20 28Z" fill="url(#am-gShine)"/></g></g>
               <path d="M128 327A72 72 0 1 1 272 327A72 72 0 1 1 128 327Z" fill="url(#am-gBody)"/><path d="M128 327A72 72 0 1 1 272 327A72 72 0 1 1 128 327Z" fill="url(#am-gShine)"/>
-              <path d="M187 330A13 13 0 1 1 213 330A13 13 0 1 1 187 330Z" fill="#3E3239" stroke="#C7A9A3" stroke-width="2"/>
+              <path d="M187 330A13 13 0 1 1 213 330A13 13 0 1 1 187 330Z" fill="#0B1F2C" stroke="#D7B36A" stroke-width="2"/>
               <path class="chest-dot" d="M194 330A6 6 0 1 1 206 330A6 6 0 1 1 194 330Z" fill="url(#am-gGold)"/>
               <g class="p-head">
                 <path d="M66 201A18 18 0 1 1 102 201A18 18 0 1 1 66 201Z" fill="url(#am-gEar)"/><path d="M298 201A18 18 0 1 1 334 201A18 18 0 1 1 298 201Z" fill="url(#am-gEar)"/>
-                <g class="p-ant"><path d="M200 104V73" stroke="#9E8189" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="200" cy="62" r="11" fill="url(#am-gGold)"/></g>
+                <g class="p-ant"><path d="M200 104V73" stroke="#B8863B" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="200" cy="62" r="11" fill="url(#am-gGold)"/></g>
                 <path d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z" fill="url(#am-gBody)"/><path d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z" fill="url(#am-gShine)"/>
                 <path d="M160 156H240A43 43 0 0 1 240 242H160A43 43 0 0 1 160 156Z" fill="url(#am-gVisor)"/>
                 <ellipse cx="170" cy="168" rx="34" ry="5" fill="#fff" opacity=".07" transform="rotate(-6 170 168)"/>
                 <g class="eyes-g"><path d="M152 192A14 19 0 1 1 180 192A14 19 0 1 1 152 192Z" fill="url(#am-gEye)"/><path d="M220 192A14 19 0 1 1 248 192A14 19 0 1 1 220 192Z" fill="url(#am-gEye)"/></g>
-                <path d="M186 216Q200 230 214 216" fill="none" stroke="#C7A9A3" stroke-width="5" stroke-linecap="round"/>
+                <path d="M186 216Q200 230 214 216" fill="none" stroke="#56D4EC" stroke-width="5" stroke-linecap="round"/>
               </g>
             </g>
           </g>
 
           <!-- LINE ART: drawn first, then fades out once the colour has taken over -->
-          <g class="lines" fill="none" stroke="#9E8189" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <g class="lines" fill="none" stroke="#B8863B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path class="seg" pathLength="1" style="--d:0.05s;--t:0.45s" d="M200 100V73A11 11 0 1 1 200 51A11 11 0 1 1 200 73"/><circle class="am-tip" r="3.4" style="--d:0.05s;--t:0.45s;offset-path:path('M200 100V73A11 11 0 1 1 200 51A11 11 0 1 1 200 73')"/>
             <path class="seg" pathLength="1" style="--d:0.5s;--t:0.85s" d="M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z"/><circle class="am-tip" r="3.4" style="--d:0.5s;--t:0.85s;offset-path:path('M200 100H232A78 78 0 0 1 310 178V202A78 78 0 0 1 232 280H168A78 78 0 0 1 90 202V178A78 78 0 0 1 168 100Z')"/>
             <g mask="url(#am-mHead)">
@@ -115,8 +195,8 @@
 
       /* ---- tuning (override with window.AM_LOADER_CONFIG before this script) ---- */
       var cfg = {
-        rateEarly: 2.2,        // speed-up if the site is ready while the outline is still drawing
-        rateLate: 1.4,         // speed-up if the site becomes ready later (animation otherwise ALWAYS runs at 1x)
+        rateEarly: 1.35,       // smooth ~2s total intro when the site is ready early
+        rateLate: 1.25,        // slight speed-up if the site becomes ready later
         fontsTimeout: 2500,    // essential readiness: fonts, capped
         imagesTimeout: 3000,   // essential readiness: above-the-fold images, capped
         slowAfter: 5000,       // show a reassuring status line while the site is still loading
