@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import logoImg from '../assets/agency_logo.png'
 import { AgencyName } from './AgencyName'
 import './Footer.css'
 
@@ -42,7 +41,7 @@ export function Footer() {
           <div className="site-footer__brand">
             <Link to="/" className="site-footer__brand-mark" aria-label="AutomateMind home">
               <span className="site-footer__logo" aria-hidden="true">
-                <img src={logoImg} alt="" />
+                <img src="/brand-logo.png" alt="" />
               </span>
               <AgencyName />
             </Link>

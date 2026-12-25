@@ -438,7 +438,7 @@
     padding-bottom: 20px;
   }
 
-  #root .site-shell #how-we-work-section .homepage-how-it-works__intro h2 {
+  #root .site-shell #how-we-work-section .homepage-how-it-works__intro .homepage-how-it-works__title {
     font-size: clamp(2.05rem, 8vw, 2.8rem);
     line-height: .96;
   }

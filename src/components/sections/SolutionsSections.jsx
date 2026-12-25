@@ -140,7 +140,7 @@ export function SolutionsHeroSection() {
         <div className="solutions-page-hero__content">
           <h1>Make the hard parts of work feel <em>simple.</em></h1>
           <p>
-            Practical automation blueprints for the work your business does every day.
+            Practical business process and workflow automation blueprints for the work your business does every day.
             Start with the area that needs a clearer, more capable way forward.
           </p>
         </div>

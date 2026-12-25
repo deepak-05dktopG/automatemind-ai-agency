@@ -32,7 +32,7 @@ export function HomeHeroSection() {
             <span>Make Your Business Work<br className="hero-reference__desktop-break" /> Smarter.</span>
             <em>Automate the Work. Accelerate the<br className="hero-reference__desktop-break" /> Growth.</em>
           </h1>
-          <p>We turn repetitive processes into intelligent systems that save time,<br />reduce complexity, and help your business grow.</p>
+          <p>We’re an AI automation agency building AI agents, chatbots, and workflow automation around how your team works.</p>
           <div className="hero-actions">
             <PrimaryButton to="/contact">Start a Conversation</PrimaryButton>
             <SecondaryButton to="/how-we-work">See How We Work →</SecondaryButton>
@@ -108,7 +108,7 @@ export function HomeSolutionsSection() {
   )
 }
 
-export function HomeHowWeWorkPreviewSection() {
+export function HomeHowWeWorkPreviewSection({ headingAs: Heading = 'h2' }) {
   return (
     <section id="how-we-work-section" className="homepage-how-it-works">
       <div className="container homepage-how-it-works__inner">
@@ -116,7 +116,7 @@ export function HomeHowWeWorkPreviewSection() {
           <HomeAvatarGuide side="right" animation="thinking">
             <span className="eyebrow">HOW IT WORKS</span>
           </HomeAvatarGuide>
-          <h2>You Bring the Problem. <em>We Build the Solution.</em></h2>
+          <Heading className="homepage-how-it-works__title">You Bring the Problem. <em>We Build the Solution.</em></Heading>
         </div>
 
         <HowItWorksMotionGraphic />

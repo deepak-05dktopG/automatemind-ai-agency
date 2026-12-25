@@ -2940,7 +2940,7 @@ p { color: var(--color-muted); }
 .homepage-how-it-works__intro .eyebrow {
 	color: var(--color-gold-light);
 }
-.homepage-how-it-works__intro h2 {
+.homepage-how-it-works__intro .homepage-how-it-works__title {
 	margin: 20px 0 0;
 	color: #000000;
 	font-size: clamp(2.8rem, 5.4vw, 5.7rem);
@@ -3041,7 +3041,7 @@ p { color: var(--color-muted); }
 		max-width: 100%;
 		text-align: left;
 	}
-	.homepage-how-it-works__intro h2 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+	.homepage-how-it-works__intro .homepage-how-it-works__title { font-size: clamp(2.8rem, 12vw, 4.5rem); }
 	.homepage-how-it-works__journey {
 		display: flex;
 		flex-direction: column;

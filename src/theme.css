@@ -1065,7 +1065,7 @@ body::before {
   letter-spacing: .17em;
 }
 
-#root .site-shell .homepage-how-it-works__intro h2 {
+#root .site-shell .homepage-how-it-works__intro .homepage-how-it-works__title {
   max-width: 880px;
   margin: 0;
   color: #fff;
@@ -1076,12 +1076,12 @@ body::before {
   line-height: 1.02;
 }
 
-#root .site-shell .homepage-how-it-works__intro h2 em {
+#root .site-shell .homepage-how-it-works__intro .homepage-how-it-works__title em {
   color: #B8863B;
   font-style: italic;
 }
 
-#root .site-shell .homepage-how-it-works__intro h2 + p {
+#root .site-shell .homepage-how-it-works__intro .homepage-how-it-works__title + p {
   color: rgb(255 255 255 / 72%);
 }
 
@@ -1186,7 +1186,7 @@ body::before {
     width: min(var(--container), calc(100% - 40px));
   }
 
-  #root .site-shell .homepage-how-it-works__intro h2 {
+  #root .site-shell .homepage-how-it-works__intro .homepage-how-it-works__title {
     font-size: clamp(2.8rem, 10vw, 4.2rem);
   }
 
@@ -1273,7 +1273,7 @@ body::before {
     --home-avatar-size: 50px;
   }
 
-  #root .site-shell .homepage-how-it-works__intro h2 {
+  #root .site-shell .homepage-how-it-works__intro .homepage-how-it-works__title {
     font-size: clamp(2.45rem, 10.5vw, 3.3rem);
   }
 

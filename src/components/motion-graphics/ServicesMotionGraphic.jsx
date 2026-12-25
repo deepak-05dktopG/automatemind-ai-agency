@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from 'react'
-import agencyLogo from '../../assets/agency_logo.png'
 
 const markup = `
   <div class="services-motion-graphic">
@@ -7,7 +6,7 @@ const markup = `
       <div class="stage" id="st">
         <div class="panel a" style="--d:0"></div>
         <div class="logo a" style="--d:.4">
-          <img src="${agencyLogo}" alt="AutomateMind"/>
+          <img src="/brand-logo.png" alt="AutomateMind"/>
         </div>
         <div class="rail pls a" style="--d:.8"></div>
         <div id="deco"></div>

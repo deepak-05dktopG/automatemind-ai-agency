@@ -11,7 +11,7 @@ const serviceSpecs = [
     title: 'AI Agents',
     motion: 'agents',
     headline: 'AI Agents That Move Work Forward.',
-    description: 'Build intelligent agents that understand requests, retrieve relevant information, and carry out useful tasks with less manual intervention.',
+    description: 'Our AI agent development creates task-focused agents that understand requests, retrieve relevant information, and carry out useful work with less manual effort.',
     capabilities: ['Customer support agents', 'Lead qualification and follow-ups', 'Knowledge retrieval', 'Task execution and routing'],
   },
   {
@@ -27,7 +27,7 @@ const serviceSpecs = [
     title: 'AI Assistants',
     motion: 'assistants',
     headline: 'Give Your Team a Smarter Way to Work.',
-    description: 'Create AI assistants that help employees and customers find information, answer questions, and complete everyday work using relevant business context.',
+    description: 'Our AI chatbot development and assistants help employees and customers find information, answer questions, and complete everyday work using relevant business context.',
     capabilities: ['Internal knowledge assistants', 'Customer-facing assistants', 'Document question answering', 'Context-aware guidance'],
   },
   {
@@ -35,7 +35,7 @@ const serviceSpecs = [
     title: 'Smart Workflows',
     motion: 'workflows',
     headline: 'Connect the Work. Not Just the Tools.',
-    description: 'Connect the apps, teams, and processes your business already relies on so information moves smoothly from one step to the next.',
+    description: 'Workflow automation connects the apps, teams, and processes your business already relies on so information moves smoothly from one step to the next.',
     capabilities: ['Cross-platform integrations', 'Event-based workflows', 'Data synchronization', 'Notifications and routing'],
   },
   {
@@ -43,7 +43,7 @@ const serviceSpecs = [
     title: 'Process Automation',
     motion: 'automation',
     headline: 'Remove the Repetition. Keep the Control.',
-    description: 'Automate recurring business processes with clear rules, dependable handoffs, error handling, and visibility into what happens at every stage.',
+    description: 'Business process automation makes recurring work more dependable with clear rules, handoffs, error handling, and visibility at every stage.',
     capabilities: ['Repetitive process automation', 'Approvals and handoffs', 'Data entry and updates', 'Exception handling'],
   },
   {
@@ -148,8 +148,8 @@ export function ServicesPageContent() {
         <div className="container services-hero__inner" data-reveal>
           <div className="services-hero__content">
             <span className="services-kicker">AUTOMATEMIND / SERVICES</span>
-            <h1>Services built<br /><em>around the work.</em></h1>
-            <p>Practical AI, automation, and software services for businesses ready to work better.</p>
+            <h1>AI agent development,<br /><em>automation built around work.</em></h1>
+            <p>Practical AI agent, chatbot, workflow automation, and custom software services for businesses ready to work better.</p>
             <div className="services-hero__actions">
               <a className="services-mobile-action" href="#services-catalogue">Explore all 9 services <span>↓</span></a>
             </div>
@@ -161,7 +161,7 @@ export function ServicesPageContent() {
         <div className="services-marquee"><div>{[...finalServices, ...finalServices].map((service, index) => <a href={`#service-${service.displayNumber}`} key={`${service.title}-${index}`}><span>{service.displayNumber}</span>{service.title} <b aria-hidden="true">↗</b></a>)}</div></div>
       </section>
 
-      <main className="services-catalogue" id="services-catalogue">
+      <section className="services-catalogue" id="services-catalogue">
         <div className="container">
           <header className="services-catalogue__heading" data-reveal>
             <div><span className="services-kicker">OUR SERVICES</span><h2>What we<br /><em>do best.</em></h2></div>
@@ -170,7 +170,7 @@ export function ServicesPageContent() {
           <nav className="services-selector" aria-label="Services list" data-reveal>{finalServices.map((service) => <a href={`#service-${service.displayNumber}`} key={service.title}><span>{service.displayNumber}</span>{service.title}<b aria-hidden="true">↘</b></a>)}</nav>
           <div className="services-details">{serviceSpecs.map((service) => <ServiceDetail service={service} key={service.title} />)}</div>
         </div>
-      </main>
+      </section>
 
       <section className="services-bottom"><div className="container" data-reveal><span className="services-kicker">READY WHEN YOU ARE</span><h2>Find the right<br /><em>service for the work.</em></h2><Link to="/contact">Start a conversation <span>↗</span></Link></div></section>
     </div>

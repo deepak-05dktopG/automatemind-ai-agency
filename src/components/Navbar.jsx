@@ -1,10 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { navItems, serviceData, solutionData } from '../data/siteData'
-import logoImg from '../assets/agency_logo.png'
 import { AgencyName } from './AgencyName'
 import './Navbar.css'
+
+const subscribeToClient = () => () => {}
+const getClientPortalSnapshot = () => true
+const getServerPortalSnapshot = () => false
 
 const industryAnchors = {
   'Healthcare & Clinics': 'healthcare-clinics',
@@ -17,9 +20,30 @@ const industryAnchors = {
   'Startups & Small Businesses': 'startups-small-businesses',
 }
 
+const serviceAnchors = {
+  'Agentic AI': 'service-02',
+  'AI Agents': 'service-01',
+  'Business Automation': 'service-05',
+  'Workflow Automation': 'service-04',
+  'Intelligent Process Automation': 'service-05',
+}
+
+const solutionAnchors = {
+  'Lead Management': 'solution-1',
+  'Sales Automation': 'solution-1',
+  'Customer Support': 'solution-3',
+  'Operations Automation': 'solution-5',
+  'Marketing Automation': 'solution-4',
+}
+
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [expandedMenu, setExpandedMenu] = useState(null)
+  const portalReady = useSyncExternalStore(
+    subscribeToClient,
+    getClientPortalSnapshot,
+    getServerPortalSnapshot
+  )
   const isScrolledRef = useRef(false)
   const headerRef = useRef(null)
 
@@ -30,8 +54,11 @@ export function Navbar() {
   }
 
   const createSubmenuPath = (label, item) => {
-    const slug = item.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-    const anchor = label === 'Industries' ? industryAnchors[item] : slug
+    const anchor = label === 'Industries'
+      ? industryAnchors[item]
+      : label === 'Services'
+        ? serviceAnchors[item]
+        : solutionAnchors[item]
     return `/${label.toLowerCase()}#${anchor}`
   }
 
@@ -85,7 +112,7 @@ export function Navbar() {
         <div className="mobile-menu-head">
           <Link to="/" className="mobile-menu-brand" aria-label="AutomateMind home" onClick={closeMobileMenu}>
             <span className="mobile-menu-logo" aria-hidden="true">
-              <img src={logoImg} alt="" className="brand-img" />
+              <img src="/brand-logo.png" alt="" className="brand-img" />
             </span>
             <AgencyName />
           </Link>
@@ -165,7 +192,7 @@ export function Navbar() {
       <div className="container nav-wrap">
         <Link to="/" className="brand-mark" aria-label="AutomateMind home">
           <span className="brand-logo" aria-hidden="true">
-            <img src={logoImg} alt="" className="brand-img" />
+            <img src="/brand-logo.png" alt="" className="brand-img" />
           </span>
           <AgencyName />
         </Link>
@@ -204,7 +231,7 @@ export function Navbar() {
       </div>
 
     </header>
-    {createPortal(mobileMenu, document.body)}
+    {portalReady ? createPortal(mobileMenu, document.body) : null}
     </>
   )
 }
