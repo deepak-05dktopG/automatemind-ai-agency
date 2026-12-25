@@ -476,12 +476,8 @@ body {
   background-color: var(--page-background);
 }
 
-#am-loader :where(.am-w1, .am-note__t) {
+#am-loader .am-w1 {
   color: #625D55;
-}
-
-#am-loader :where(.am-w2, .am-actions button) {
-  color: #191919;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

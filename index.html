@@ -25,13 +25,7 @@
       .am-brand__name{font:700 1rem/1 "Manrope",system-ui,sans-serif;letter-spacing:-.01em}
       .am-brand__name span:first-child{color:#102A3A}
       .am-brand__name span:last-child{color:#B8863B}
-      .am-note{width:100%;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s ease}
-      .am-note__t{margin:0;font:500 clamp(13px,2.5vw,15px)/1.5 "Manrope",system-ui,sans-serif;color:#556168}
-      .am-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.8rem}
-      .am-actions[hidden]{display:none}
-      .am-actions button{font:700 .8rem "Manrope",system-ui,sans-serif;color:#102A3A;background:#fff;border:1px solid rgba(184,134,59,.55);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;pointer-events:auto}
       .am-w1{margin:0;font:600 clamp(28px,5vw,38px)/1.05 "Cormorant Garamond",Georgia,serif;color:#B8863B}
-      .am-w2{margin:.25em 0 0;font:500 clamp(13px,2.2vw,15px)/1.4 "Manrope",system-ui,sans-serif;color:#46545D}
       .lines{filter:drop-shadow(0 0 2px rgba(184,134,59,.35))}
       .seg{stroke-dasharray:1;stroke-dashoffset:0}
       .seg2{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
@@ -67,11 +61,6 @@
       @keyframes am-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
       @keyframes am-open-l{from{transform:rotate(0)}to{transform:rotate(16deg)}}
       @keyframes am-open-r{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
-      .s-wait .p-head{animation:am-wait-head 3.5s ease-in-out infinite}
-      .s-wait .eyes-g{animation:am-wait-blink 4s ease-in-out infinite}
-      @keyframes am-wait-head{0%,100%{transform:rotate(0)}35%{transform:rotate(-2.5deg)}70%{transform:rotate(2deg)}}
-      @keyframes am-wait-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-      .signal{opacity:0}.s-note1 .signal{opacity:1}.s-note1 .am-note{opacity:1}
       .s-wave .arm-r{animation:am-wave .45s ease-in-out both}
       .s-wave .sparkle{animation:am-spark .45s ease-in-out .05s both}
       .s-wave .am-welcome{animation:am-text .35s ease both}
@@ -100,8 +89,7 @@
     <title>AutomateMind | Intelligent Automation. Real Business Growth.</title>
   </head>
   <body>
-    <div id="am-loader" class="s-draw" role="status" aria-live="polite" aria-label="Loading AutomateMind">
-      <span class="am-sr">Loading AutomateMind</span>
+    <div id="am-loader" class="s-draw" role="img" aria-label="AutomateMind intro animation">
       <div class="am-stage">
         <svg class="am-svg" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
           <defs>
@@ -161,7 +149,6 @@
             <path class="seg2 cy" pathLength="1" style="--d:0.15s;--t:0.45s" d="M152 192A14 19 0 1 1 180 192A14 19 0 1 1 152 192Z"/><path class="seg2 cy" pathLength="1" style="--d:0.3s;--t:0.45s" d="M220 192A14 19 0 1 1 248 192A14 19 0 1 1 220 192Z"/><path class="seg2 cy" pathLength="1" style="--d:0.5s;--t:0.4s" d="M186 216Q200 230 214 216"/><path class="seg2 " pathLength="1" style="--d:0.7s;--t:0.3s" d="M194 330A6 6 0 1 1 206 330A6 6 0 1 1 194 330Z"/>
           </g>
 
-          <g class="signal" fill="none" stroke="#C7A9A3" stroke-width="2.4" stroke-linecap="round"><path d="M193.6 33.6A9 9 0 0 1 206.4 33.6"/><path d="M188 28A17 17 0 0 1 212 28"/><path d="M182.3 22.3A25 25 0 0 1 217.7 22.3"/></g>
           <rect class="am-wline" x="21" y="-20" width="2" height="500" fill="url(#am-gLine)"/>
           <path class="sparkle" d="M352 98l4.5 15.5L372 118l-15.5 4.5L352 138l-4.5-15.5L332 118l15.5-4.5z" fill="#C7A9A3"/>
           <path class="sparkle sparkle--2" d="M376 150l2.6 8.4 8.4 2.6-8.4 2.6-2.6 8.4-2.6-8.4-8.4-2.6 8.4-2.6z" fill="#C7A9A3"/>
@@ -173,12 +160,7 @@
               <span class="am-brand__name"><span>Automate</span><span>Mind</span></span>
             </div>
             <p class="am-w1">Welcome</p>
-            <p class="am-w2">Intelligent automation is getting ready for you</p>
           </div>  
-          <div class="am-note">
-            <p class="am-note__t"></p>
-            <div class="am-actions" hidden><button type="button" data-am="continue">Continue anyway</button><button type="button" data-am="reload">Try again</button></div>
-          </div>
         </div>
         <i class="am-trail" aria-hidden="true"></i>
       </div>
@@ -194,52 +176,20 @@
       if (!root || window.getComputedStyle(root).display === 'none') return;
 
       /* ---- tuning (override with window.AM_LOADER_CONFIG before this script) ---- */
-      var cfg = {
-        fontsTimeout: 2500,    // essential readiness: fonts, capped
-        imagesTimeout: 3000,   // essential readiness: above-the-fold images, capped
-        slowAfter: 5000,       // show a reassuring status line while the site is still loading
-        longAfter: 50000,      // slow-connection message + "Continue anyway" / "Try again"
-        giveUpAfter: 60000,    // enter the site anyway (if anything has rendered)
-        reducedHold: 400,
-        // anything matching these inside #root counts as "still loading" and is hidden behind the mascot
-        spinnerSelectors: '.spinner-border,.spinner-grow,.spinner,.loader,.loading,.preloader,[class*="spinner"],[role="progressbar"],[aria-busy="true"]',
-        text: {
-          slow: [
-            'Establishing a connection to AutomateMind\u2026',
-            'Waiting for the network to respond\u2026',
-            'The connection is taking a little longer than usual\u2026',
-            'Still reaching the services needed to load your experience\u2026'
-          ],
-          long: 'Your connection may be taking longer than expected. We\u2019re still preparing AutomateMind \u2014 you can keep waiting or continue anyway.',
-          offline: 'You appear to be offline. Please reconnect to continue your AutomateMind experience.',
-          stuck: 'We\u2019re having trouble reaching AutomateMind. Please check your connection and try again.'
-        }
-      };
-      var user = window.AM_LOADER_CONFIG;
-      if (user) for (var k in user) if (Object.prototype.hasOwnProperty.call(user, k)) {
-        if (k === 'text' && typeof user.text === 'object') { for (var t in user.text) cfg.text[t] = user.text[t]; }
-        else cfg[k] = user[k];
-      }
+      var cfg = { reducedHold: 400 };
 
       var app = document.getElementById('root');
-      var noteEl = root.querySelector('.am-note__t');
-      var actionsEl = root.querySelector('.am-actions');
-      var contBtn = root.querySelector('[data-am="continue"]');
-      var reloadBtn = root.querySelector('[data-am="reload"]');
       var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-      var S = { ready: false, done: false, mounted: false, stuck: false, stage: 'draw', note: 0 };
+      var S = { done: false, stage: 'draw' };
       var timers = [];
-      var mo = null;
       var t0 = window.__amLoaderStartedAt || performance.now();
       var doneCbs = [];
 
       function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
-      function wait(ms) { return new Promise(function (r) { later(r, ms); }); }
 
       /* ---- keep visitors out of the page while the loader is up ---- */
       function block(e) {
         if (e.type === 'keydown') {
-          if (e.target && e.target.closest && e.target.closest('.am-actions')) return;   // keep the buttons usable
           if ([32, 33, 34, 35, 36, 37, 38, 39, 40].indexOf(e.keyCode) < 0) return;
         }
         e.preventDefault();
@@ -265,11 +215,8 @@
         S.done = true;
         release(); reveal();
         timers.forEach(clearTimeout);
-        if (mo) mo.disconnect();
         root.removeEventListener('animationend', onEnd);
         window.removeEventListener('pageshow', onShow);
-        window.removeEventListener('online', updateNote);
-        window.removeEventListener('offline', updateNote);
         if (root.parentNode) root.parentNode.removeChild(root);
         doneCbs.forEach(function (cb) { try { cb(); } catch (e) {} });
         window.dispatchEvent(new Event('amloader:done'));
@@ -284,7 +231,6 @@
       /* ---- timeline: advance after each mascot animation completes ---- */
       function go(stage) {
         S.stage = stage;
-        root.classList.remove('s-wait');
         root.classList.add('s-' + stage);
         if (stage === 'exit') { reveal(); release(); }   // site is usable as soon as the exit begins
       }
@@ -301,110 +247,6 @@
       }
       root.addEventListener('animationend', onEnd);
 
-      /* ---- what counts as "the site is here" ---- */
-      function isShown(el) {
-        if (el.closest && el.closest('[data-am-ignore]')) return false;
-        var r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0;
-      }
-      function hasSpinner() {
-        if (!app) return false;
-        var list;
-        try { list = app.querySelectorAll(cfg.spinnerSelectors); } catch (e) { return false; }
-        for (var i = 0; i < list.length; i++) if (isShown(list[i])) return true;
-        return false;
-      }
-      function rootHasContent() { return !app || (app.childElementCount > 0 && !hasSpinner()); }
-
-      function untilNoSpinner() {
-        return new Promise(function (res) {
-          (function poll() { if (S.done || !hasSpinner()) return res(); later(poll, 250); })();
-        });
-      }
-      function imagesReady() {
-        var vh = window.innerHeight || 800;
-        var imgs = [].slice.call(document.querySelectorAll('#root img, [data-am-critical]')).filter(function (el) {
-          if (el.hasAttribute('data-am-critical')) return true;
-          if (el.loading === 'lazy') return false;
-          var r = el.getBoundingClientRect();
-          return r.width > 0 && r.bottom > 0 && r.top < vh;
-        });
-        return Promise.all(imgs.map(function (img) {
-          if (img.complete) return Promise.resolve();
-          return new Promise(function (res) { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); });
-        }));
-      }
-
-      function markReady(force) {
-        if (S.ready || S.done) return;
-        if (!force && !rootHasContent()) return;          // nothing rendered yet, or only a spinner: keep waiting
-        S.ready = true;
-        updateNote();
-      }
-
-      // Called by the React app once its first screen is mounted (see loaderBridge.js).
-      function appMounted() {
-        if (S.mounted || S.done) return;
-        S.mounted = true;
-        var fonts = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, wait(cfg.fontsTimeout)]) : Promise.resolve();
-        var go2 = function () { markReady(false); };
-        fonts.then(function () { return Promise.race([imagesReady(), wait(cfg.imagesTimeout)]); })
-             .then(untilNoSpinner)
-             .then(go2, go2);
-      }
-
-      // Safety net if the bridge call is forgotten: real content in #root that stays put for a moment counts as mounted.
-      if (app && window.MutationObserver) {
-        var tid;
-        var check = function () { clearTimeout(tid); tid = setTimeout(function () { if (!S.done && rootHasContent()) appMounted(); }, 900); };
-        mo = new MutationObserver(check);
-        mo.observe(app, { childList: true, subtree: true });
-        check();
-      }
-
-      /* ---- slow / offline messages from the mascot ---- */
-      function tier() {
-        if (S.ready || S.done) return 0;
-        if (S.stuck) return 'stuck';
-        if (navigator.onLine === false) return 'offline';
-        var t = performance.now() - t0;
-        if (t >= cfg.longAfter) return 'long';
-        if (t >= cfg.slowAfter) return 'slow';
-        return 0;
-      }
-      function updateNote() {
-        var k = tier();
-        var slowMessages = Array.isArray(cfg.text.slow) ? cfg.text.slow : [cfg.text.slow];
-        var slowIndex = k === 'slow' ? Math.floor((performance.now() - t0 - cfg.slowAfter) / 4000) % slowMessages.length : 0;
-        var noteKey = k === 'slow' ? k + ':' + slowIndex : k;
-        if (noteKey === S.note) return;
-        S.note = noteKey;
-        root.classList.remove('s-note1', 's-note2');
-        if (!k) { noteEl.textContent = ''; actionsEl.hidden = true; return; }
-        root.classList.add('s-note1');
-        if (k !== 'slow') root.classList.add('s-note2');
-        noteEl.textContent = k === 'slow' ? slowMessages[slowIndex] : cfg.text[k];
-        actionsEl.hidden = (k === 'slow');
-        contBtn.hidden = (k === 'stuck');                 // nothing rendered yet: only "Try again" makes sense
-      }
-      function forceEnter() { if (!S.done) finish(); }
-      contBtn.addEventListener('click', forceEnter);
-      reloadBtn.addEventListener('click', function () { location.reload(); });
-      window.addEventListener('online', updateNote);
-      window.addEventListener('offline', updateNote);
-      later(updateNote, cfg.slowAfter);
-      later(function rotateSlowMessage() {
-        if (S.done || tier() !== 'slow') return;
-        updateNote();
-        later(rotateSlowMessage, 4000);
-      }, cfg.slowAfter + 4000);
-      later(updateNote, cfg.longAfter);
-      later(function () {                                  // never trap the visitor
-        if (S.ready || S.done) return;
-        if (rootHasContent()) forceEnter(); else { S.stuck = true; updateNote(); }
-      }, cfg.giveUpAfter);
-      updateNote();
-
       function onShow(e) { if (e.persisted && !S.done) finish(); }   // bfcache restore: never replay
       window.addEventListener('pageshow', onShow);
       if (reduce) {
@@ -413,8 +255,6 @@
       }
 
       window.AMLoader = {
-        appMounted: appMounted,
-        ready: function () { markReady(true); },
         onDone: function (cb) { if (S.done) cb(); else doneCbs.push(cb); },
         get active() { return !S.done; }
       };
