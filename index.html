@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F8F5EF" />
-    <script>document.documentElement.classList.add('am-boot')</script>
+    <script>window.__amLoaderStartedAt = performance.now(); document.documentElement.classList.add('am-boot')</script>
     <style id="am-loader-css">
       #am-loader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background-color:#F8F5EF;color:#102A3A;overflow:hidden;touch-action:none;overscroll-behavior:contain;animation:am-fs 0s linear 90s forwards}
       @keyframes am-fs{to{visibility:hidden;pointer-events:none}}
@@ -195,8 +195,6 @@
 
       /* ---- tuning (override with window.AM_LOADER_CONFIG before this script) ---- */
       var cfg = {
-        rateEarly: 1.35,       // smooth ~2s total intro when the site is ready early
-        rateLate: 1.25,        // slight speed-up if the site becomes ready later
         fontsTimeout: 2500,    // essential readiness: fonts, capped
         imagesTimeout: 3000,   // essential readiness: above-the-fold images, capped
         slowAfter: 5000,       // show a reassuring status line while the site is still loading
@@ -229,10 +227,10 @@
       var contBtn = root.querySelector('[data-am="continue"]');
       var reloadBtn = root.querySelector('[data-am="reload"]');
       var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-      var S = { ready: false, drawDone: false, done: false, mounted: false, stuck: false, forced: false, rate: 1, stage: 'draw', note: 0 };
+      var S = { ready: false, done: false, mounted: false, stuck: false, stage: 'draw', note: 0 };
       var timers = [];
       var mo = null;
-      var t0 = performance.now();
+      var t0 = window.__amLoaderStartedAt || performance.now();
       var doneCbs = [];
 
       function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
@@ -283,27 +281,21 @@
         later(finish, ms + 60);
       }
 
-      /* ---- timeline: one playback rate for every loader animation ---- */
-      function applyRate() {
-        if (!root.getAnimations) return;
-        root.getAnimations({ subtree: true }).forEach(function (a) { try { a.updatePlaybackRate(S.rate); } catch (e) {} });
-      }
+      /* ---- timeline: advance after each mascot animation completes ---- */
       function go(stage) {
         S.stage = stage;
         root.classList.remove('s-wait');
         root.classList.add('s-' + stage);
         if (stage === 'exit') { reveal(); release(); }   // site is usable as soon as the exit begins
-        applyRate();
       }
 
-      // draw -> detail -> color -> alive -> (wait, only while the site is not ready) -> wave -> exit
+      // The intro always completes its mascot animation before revealing the site.
       var NEXT = { draw: 'detail', detail: 'color', color: 'alive', wave: 'exit' };
       function onEnd(e) {
         var id = e.target && e.target.id;
         if (!id || id.indexOf('am-e-') !== 0 || S.done) return;
         var stage = id.slice(5);
-        if (stage === 'draw') S.drawDone = true;
-        if (stage === 'alive') go(S.ready ? 'wave' : 'wait');
+        if (stage === 'alive') go('wave');
         else if (stage === 'exit') finish();
         else if (NEXT[stage]) go(NEXT[stage]);
       }
@@ -348,13 +340,6 @@
         if (!force && !rootHasContent()) return;          // nothing rendered yet, or only a spinner: keep waiting
         S.ready = true;
         updateNote();
-        if (reduce) {
-          later(function () { fadeOutNow(280); }, Math.max(0, cfg.reducedHold - (performance.now() - t0)));
-          return;
-        }
-        S.rate = S.drawDone ? cfg.rateLate : cfg.rateEarly;   // before this moment the rate is always 1x
-        applyRate();
-        if (S.stage === 'wait') go('wave');
       }
 
       // Called by the React app once its first screen is mounted (see loaderBridge.js).
@@ -402,7 +387,7 @@
         actionsEl.hidden = (k === 'slow');
         contBtn.hidden = (k === 'stuck');                 // nothing rendered yet: only "Try again" makes sense
       }
-      function forceEnter() { if (!S.ready && !S.done) { S.forced = true; markReady(true); } }
+      function forceEnter() { if (!S.done) finish(); }
       contBtn.addEventListener('click', forceEnter);
       reloadBtn.addEventListener('click', function () { location.reload(); });
       window.addEventListener('online', updateNote);
@@ -422,7 +407,10 @@
 
       function onShow(e) { if (e.persisted && !S.done) finish(); }   // bfcache restore: never replay
       window.addEventListener('pageshow', onShow);
-      if (reduce) root.classList.add('s-static');
+      if (reduce) {
+        root.classList.add('s-static');
+        later(function () { fadeOutNow(280); }, Math.max(0, cfg.reducedHold - (performance.now() - t0)));
+      }
 
       window.AMLoader = {
         appMounted: appMounted,
